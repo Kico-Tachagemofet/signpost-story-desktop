@@ -1,0 +1,516 @@
+/* ==========================================================================
+   《路标台》Step 3（M3）· DND 当前手札主工作台构成化样式表
+   承接 Ada 已签核静帧（static_gate/01..04）× 鱼头第 9 块 × 六道硬锁
+   ========================================================================== */
+
+/* 窄屏默认隐藏桌面子午碑廊壳 */
+.journal-meridian-stele,
+.journal-marginalia-guide,
+.journal-right-spine {
+  display: none;
+}
+
+/* 全视口零圆角与去胶囊硬锁（覆盖 Journal 拍流、结算条、检定卡、能力盘、外应栓与同伴侧栏） */
+.app[data-active-view="journal"] *,
+.app[data-active-view="journal"] *::before,
+.app[data-active-view="journal"] *::after {
+  border-radius: 0 !important;
+}
+
+.app[data-active-view="journal"] .oracle-pill {
+  border-radius: 0 !important;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-mid);
+  padding: 3px 8px;
+  font-weight: 600;
+  color: var(--axis-ink);
+}
+.app[data-active-view="journal"] .oracle-pill.is-open {
+  background: var(--stele-bg);
+  color: var(--stele-ink);
+  border-bottom-color: var(--axis-ink);
+}
+.app[data-active-view="journal"] .oracle-pill-badge {
+  border-radius: 0 !important;
+  background: var(--step-deep);
+  color: var(--axis-ink);
+  border: 1px solid var(--axis-ink);
+  padding: 0 4px;
+  font-style: normal;
+}
+.app[data-active-view="journal"] .world-oracle-drawer {
+  background: var(--step-light);
+  border: 1px solid var(--axis-ink);
+  border-top: 2px solid var(--axis-ink);
+  box-shadow: none;
+}
+
+/* 引擎骰点结算刻度尺与规则动作生效回执去胶囊化 */
+.app[data-active-view="journal"] .settlement-strip {
+  background: var(--paper-pure);
+  border: 0;
+  border-top: 1px solid var(--axis-ink);
+  border-bottom: 1px solid var(--axis-ink);
+  padding: 6px 12px;
+  box-shadow: none;
+}
+.app[data-active-view="journal"] .settlement-chip {
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid var(--rule-hair) !important;
+  padding: 0 8px 0 0 !important;
+  border-radius: 0 !important;
+}
+.app[data-active-view="journal"] .compact-receipt {
+  background: var(--step-light);
+  border: 0;
+  border-left: 3px solid var(--axis-ink);
+  border-top: 1px solid var(--rule-hair);
+  border-bottom: 1px solid var(--rule-hair);
+  padding: 5px 10px;
+}
+
+/* CheckCard 交换法暖岩阶梯检定石牌（去双线套框与 50% 圆章） */
+.app[data-active-view="journal"] .special {
+  background: var(--step-mid);
+  border: 0;
+  border-top: 2px solid var(--axis-ink);
+  border-bottom: 1px solid var(--axis-ink);
+  border-left: 5px solid var(--axis-ink);
+  box-shadow: none;
+}
+.app[data-active-view="journal"] .special::before {
+  display: none !important;
+}
+.app[data-active-view="journal"] .special .seal {
+  border-radius: 0 !important;
+  border: 1.5px solid var(--axis-ink);
+  background: var(--paper-pure);
+  transform: rotate(45deg);
+}
+.app[data-active-view="journal"] .special .seal > * {
+  transform: rotate(-45deg);
+}
+
+/* 唯一大面积实心暗朱砂封缄主印：仅右下送出按钮 */
+.app[data-active-view="journal"] .composer .send {
+  background: var(--seal-bg, #8e1b22);
+  color: var(--seal-ink, #f6f0e3);
+  border: 2px solid var(--axis-ink);
+  outline: 1px solid rgba(246, 240, 227, 0.45);
+  outline-offset: -4px;
+  min-width: 92px;
+  padding: 0 16px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.app[data-active-view="journal"] .composer .send:disabled {
+  opacity: 0.52;
+}
+
+/* 桌面宽屏：启用骨架 A《偏轴碑廊·左锚长卷式》与分界线滑条 */
+@media (min-width: 1180.02px) and (pointer: fine) and (hover: hover) and (min-height: 560.02px),
+       (min-width: 1440.02px) and (pointer: fine) and (hover: hover) {
+  .app[data-active-view="journal"] {
+    padding: 0;
+    background: var(--paper-sea);
+  }
+  .app[data-active-view="journal"] > .topbar,
+  .app[data-active-view="journal"] > .app-footer,
+  .app[data-active-view="journal"] > .workspace > .divider {
+    display: none !important;
+  }
+  .app[data-active-view="journal"] > .workspace {
+    position: relative;
+    display: block;
+    margin-top: 0;
+    border: 0;
+    box-shadow: none;
+    height: 100%;
+    min-height: 0;
+  }
+  .app[data-active-view="journal"] > .workspace > .journal {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    background: var(--paper-sea);
+    box-shadow: none;
+  }
+  .app[data-active-view="journal"] .story-reading-layout {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  /* 左 252px 偏轴子午碑廊 */
+  .app[data-active-view="journal"] .journal-meridian-stele {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 252px;
+    background: var(--step-light);
+    border-right: 2px solid var(--axis-ink);
+    z-index: 16;
+    pointer-events: auto;
+  }
+  .app[data-active-view="journal"] .journal-meridian-stele::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -5px;
+    width: 1px;
+    background: var(--rule-mid);
+    pointer-events: none;
+  }
+
+  .jm-obsidian-head {
+    background: var(--stele-bg, #1a1613);
+    color: var(--stele-ink, #ebe2d0);
+    padding: 12px 14px 10px;
+    border-bottom: 2px solid var(--axis-ink);
+  }
+  .jm-brand-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--stele-rule, #4a4237);
+  }
+  .jm-brand-btn {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    padding: 0;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .jm-brand-zh {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+  .jm-brand-sigil {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    opacity: 0.76;
+  }
+  .jm-back-link {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--stele-rule, #4a4237);
+    color: var(--stele-ink-sub, rgba(235, 226, 208, 0.75));
+    font-size: 11px;
+    padding: 1px 2px;
+    cursor: pointer;
+  }
+
+  .jm-nav-list {
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .jm-nav-item {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    color: var(--stele-ink-sub, rgba(235, 226, 208, 0.76));
+    padding: 4px 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+  }
+  .jm-nav-item.is-active {
+    background: var(--paper-sea);
+    color: var(--axis-ink);
+    font-weight: 700;
+    border-top: 1px solid var(--axis-ink);
+    border-bottom: 1px solid var(--axis-ink);
+  }
+  .jm-idx {
+    font-style: normal;
+    font-family: monospace;
+    font-size: 10px;
+    opacity: 0.78;
+    margin-right: 6px;
+  }
+  .jm-pin {
+    font-style: normal;
+    color: var(--cinnabar-pin, #8e1b22);
+    margin-right: 4px;
+    font-size: 10px;
+  }
+  .jm-module-foot {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px solid var(--stele-rule, #4a4237);
+    font-size: 11px;
+    color: var(--stele-ink-sub, rgba(235, 226, 208, 0.72));
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .jm-module-foot > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .jm-meridian-lower {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .jm-astrolabe-ornament {
+    margin: 0 12px 8px;
+    padding: 7px 9px;
+    border-top: 1px solid var(--rule-hair);
+    border-bottom: 1px solid var(--rule-hair);
+    background: var(--step-mid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .jm-astrolabe-svg {
+    width: 48px;
+    height: 48px;
+    color: var(--axis-ink);
+    opacity: 0.8;
+  }
+  .jm-astrolabe-codes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-family: monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    color: var(--ink-sub);
+  }
+  .jm-cartouche {
+    padding: 1px 6px;
+    background: var(--stele-bg, #1a1613);
+    color: var(--stele-ink, #ebe2d0);
+    font-weight: 600;
+  }
+  .jm-engine-foot {
+    height: 40px;
+    padding: 0 12px;
+    border-top: 1px solid var(--axis-ink);
+    background: var(--step-mid);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-sub);
+  }
+  .jm-engine-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 140px;
+  }
+  .jm-help-link {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--rule-mid);
+    color: var(--ink-sub);
+    font-size: 11px;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  /* 多队友子午碑刻轨 PartyRail 嵌入左碑中段 (y=244..748px) */
+  .app[data-active-view="journal"] .party-rail-area {
+    position: absolute;
+    left: 0;
+    top: 244px;
+    bottom: 118px;
+    width: 250px;
+    margin: 0;
+    padding: 10px 12px;
+    background: transparent;
+    border: 0;
+    overflow-y: auto;
+    z-index: 18;
+  }
+  .app[data-active-view="journal"] .party-rail {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .app[data-active-view="journal"] .party-portrait {
+    width: 100%;
+    background: var(--paper-sea);
+    border: 0;
+    border-left: 3px solid var(--rule-mid);
+    border-bottom: 1px solid var(--rule-hair);
+    padding: 7px 9px;
+    text-align: left;
+  }
+  .app[data-active-view="journal"] .party-portrait.viewed {
+    background: var(--paper-pure);
+    border-left: 4px solid var(--axis-ink);
+    border-top: 1px solid var(--axis-ink);
+    border-bottom: 1px solid var(--axis-ink);
+  }
+  .app[data-active-view="journal"] .pinned-status {
+    background: var(--paper-pure);
+    border: 1px solid var(--rule-mid);
+    border-left: 3px solid var(--axis-ink);
+    margin-top: 8px;
+  }
+
+  /* 右缘 48px 竖脊（顶部留空 26px 避让无边框三联窗栓） */
+  .app[data-active-view="journal"] .journal-right-spine {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    right: 0;
+    top: 26px;
+    bottom: 0;
+    width: 48px;
+    background: var(--step-light);
+    border-left: 1px solid var(--axis-ink);
+    padding: 18px 0 14px;
+    z-index: 20;
+  }
+  .jm-spine-bolt {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.2em;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px 6px;
+    background: var(--step-mid);
+    color: var(--ink-heavy);
+    border: 0;
+    border-top: 1px solid var(--axis-ink);
+    border-bottom: 1px solid var(--axis-ink);
+    cursor: pointer;
+  }
+  .jm-spine-bolt.is-open {
+    background: var(--stele-bg, #1a1613);
+    color: var(--stele-ink, #ebe2d0);
+  }
+  .jm-spine-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .jm-spine-link {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.16em;
+    font-size: 11px;
+    background: transparent;
+    border: 0;
+    border-right: 1px solid var(--rule-mid);
+    color: var(--ink-sub);
+    padding: 0 2px 0 0;
+    cursor: pointer;
+  }
+  .jm-polarity-stamp {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--axis-ink);
+    background: var(--paper-pure);
+    color: var(--ink-heavy);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 中央主工作区（左起 256px 子午双实轴，右止 48px 竖脊；同伴侧匣展开时并排推让 356px） */
+  .app[data-active-view="journal"] .story-workspace {
+    position: absolute;
+    left: 256px;
+    right: 48px;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .app[data-active-view="journal"] > .workspace:not(.sidebar-hidden) .story-workspace {
+    right: 404px;
+  }
+
+  /* 顶部视图条避让右上 96×26px 窗栓 */
+  .app[data-active-view="journal"] .workspace-viewbar {
+    min-height: 44px;
+    padding: 6px 64px 6px 24px;
+    border-bottom: 2px solid var(--axis-ink);
+    background: var(--paper-sea);
+  }
+
+  /* 正文与右侧眉批竖向分界线 + 直角铜版滑条精准骑在线上 */
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-marginalia-guide {
+    display: block;
+    position: absolute;
+    right: 212px;
+    top: 44px;
+    bottom: 148px;
+    width: 1px;
+    background: var(--rule-mid);
+    z-index: 6;
+    pointer-events: none;
+  }
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-marginalia-guide::before,
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-marginalia-guide::after {
+    content: "◈";
+    position: absolute;
+    left: -5px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--axis-ink);
+    background: var(--paper-sea);
+  }
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-marginalia-guide::before { top: -6px; }
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-marginalia-guide::after { bottom: -6px; }
+
+  .app[data-active-view="journal"] > .workspace.sidebar-hidden .journal-scroll {
+    margin-right: 162px;
+    padding-right: 28px;
+  }
+  .app[data-active-view="journal"] .journal-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  .app[data-active-view="journal"] .journal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .app[data-active-view="journal"] .journal-scroll::-webkit-scrollbar-thumb {
+    background: var(--rule-mid);
+    border-radius: 0;
+  }
+  .app[data-active-view="journal"] .journal-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--axis-ink);
+  }
+
+  /* 底部紧凑能力栏与自由落笔卡尺底座 */
+  .app[data-active-view="journal"] .ability-dock.compact-hotbar {
+    background: var(--step-mid);
+    border-top: 2px solid var(--axis-ink);
+    border-bottom: 1px solid var(--axis-ink);
+  }
+  .app[data-active-view="journal"] .story-composer {
+    background: var(--step-light);
+    border-top: 1px solid var(--rule-mid);
+  }
+}

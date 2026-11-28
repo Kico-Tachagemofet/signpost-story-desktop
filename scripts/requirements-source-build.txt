@@ -1,0 +1,7 @@
+# Shared local PDF dependency for existing Stormwreck source authoring
+# and the module author tools (scripts/module_author*.py).
+# Not required to run the game; material candidates and game integration are tracked separately.
+PyMuPDF>=1.26,<2
+# M2 PDF/OCR module importer image & offline OCR support:
+Pillow>=10.0
+rapidocr-onnxruntime>=1.3

@@ -1,0 +1,1748 @@
+{
+  "format_version": "1.0.0",
+  "recipes": {
+    "bard_font": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "资源跨turn/战斗保留已用，合法休息才恢复；等待模型不算休息"
+      ],
+      "editorial_key": "bard_font",
+      "effect_sequence_notes": [
+        "来源grant与消耗ledger分离；恢复设回max，不把耗尽视为未初始化",
+        "同actor不同能力消费此池时一次合法消费事件只扣一次"
+      ],
+      "evidence_or_interface_gaps": [
+        "13至20容量保持5的可逆已获root作者批准已获root作者参数批准；不与旧CW削减对象规则捆绑成全Bard沿5e"
+      ],
+      "label": "吟游激励：等级骰与短休恢复",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "Bard等级1d6、5d8、10d10、15d12；不是总职业等级替代Bard等级"
+      ],
+      "rule_adoption": {
+        "author_extension_review": "ROOT_APPROVED_AUTHOR_PARAMETERS_2026-10-21_NOT_RUNTIME_VALIDATION",
+        "basis": "冻结普通BG3容量表，与保留旧版CW对象/时机分别采用；高等级15骰d12保留5e扩展",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Bardic_Inspiration_(resource)&oldid=433533",
+        "supporting_urls": [
+          "https://www.dndbeyond.com/classes/1-bard"
+        ]
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "恢复4且用d8，不因CHA+1仅恢复1",
+          "given": "Bard5 CHA+1也适用普通BG3池4，已用空",
+          "kind": "positive",
+          "when": "合法短休"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "仍空，不错按旧通用long或新开战满池",
+          "given": "Bard4池空，只换选/进入战斗",
+          "kind": "negative",
+          "when": "查看"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "容量仍5，不回切CHA或凭升级重置已用量",
+          "given": "Bard12/13基本容量5、激励d10",
+          "kind": "boundary",
+          "when": "跨12→13并保存恢复"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "容量仍5而激励骰变d12；19→20基础容量也5，真实新增来源另计",
+          "given": "Bard14激励d10、容量5",
+          "kind": "boundary",
+          "when": "合法升15"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.9583c0c673d0909477bec8f4220a22b7c7c228944720ff1f466d812e959e823e",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Bard/features/1/1",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"诗人的激励\"",
+          "value_fingerprint": "sha256:f6d664b3183b5220afbb17e1a28ddbce91d52ee1e76c8419474d2e3ec26b980e"
+        },
+        {
+          "bp_b_occurrence_id": "occ.2e61b4aa28aadfd5e6689f07a1bc6466dae011ff9d478ce3021215a463af37d3",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Bard/features/5/0",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"灵感泉源(激励短休回复)\"",
+          "value_fingerprint": "sha256:76cd5d6189388cfbbfaf387d0cf44d9d4463d45be66bfe22e886faf1d5bc9085"
+        },
+        {
+          "bp_b_occurrence_id": "occ.49841c7144f440bd62b5e5aded2476e9a2c9cd8db4cbe358dec0b4e4a066aa07",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Bard/bardic_die",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "{\"1\":\"d6\",\"10\":\"d10\",\"15\":\"d12\",\"5\":\"d8\"}",
+          "value_fingerprint": "sha256:5942aa6773a22553f327733a177c180b82e275a3c3eaa4be26ab73b62fd414bf"
+        }
+      ],
+      "target_and_required_choices": [
+        "具有该Bard来源者；激励授予/削词等共用同一本人池，不共用别人CHA"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "BG3容量Bard1=3/5=4/8=5，不依CHA；1至4长休、5起短长休恢复",
+        "本地BP-B沿CHA的原5e派生不等普通BG3完成；只提交版本化采用输入，不改现有局"
+      ],
+      "trigger_and_stack_notes": [
+        "切选共享组或浏览卡不刷新；非法反应不扣池",
+        "所列均为基础容量，未来真实装备/效果来源可合法增减；不把基础值写成不可修正硬上限"
+      ],
+      "upcast_level_changes": [
+        "骰1d6/5d8/10d10，15d12原5e高等级保留；已获root作者批准13至20容量沿已到达5，不因回接CHA表降档或免费增量，author_adaptation已审定，尚未机械验收"
+      ]
+    },
+    "channel_namespaces": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "跨turn不恢复；休息按各来源恢复；耗尽0不是缺省"
+      ],
+      "editorial_key": "channel_namespaces",
+      "effect_sequence_notes": [
+        "资源ID按来源命名空间；消费cleric不扣paladin，也不把同key变无限通用池",
+        "保留原始等级/恢复值供BP-B；最终BG3Cleric恢复/次数差异需该规则采用记录"
+      ],
+      "evidence_or_interface_gaps": [
+        "本地只开放Devotion子职，BG3Pal1 HolyRebuke等能力仍须逐条正式定义；提前有池不等所有誓言能力available"
+      ],
+      "label": "引导神力与引导誓言：同名不同池",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "纯grant/resource材料不造攻击/豁免"
+      ],
+      "rule_adoption": {
+        "basis": "BG3普通1至12来源/容量/恢复已核；Cleric18=3沿本地5e扩展",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Channel_Divinity_Charge&oldid=416988",
+        "supporting_urls": [
+          "https://bg3.wiki/w/index.php?title=Channel_Oath_Charge&oldid=437918"
+        ]
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "只扣cleric池，paladin来源仍可审计",
+          "given": "同角色Cleric6/Paladin3，两个来源可用",
+          "kind": "positive",
+          "when": "消耗Cleric专属引导"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "未授予拒绝；不能因同名resource key通过",
+          "given": "只有paladin来源却提交cleric能力",
+          "kind": "negative",
+          "when": "确认"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.5685f6b934e6f0c30c505195a439f53201e0d2d3a00664bb5cb21d6b6b1e32fb",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Cleric/resources/channel_divinity",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "{\"max\":\"by_level:{2:1,6:2,18:3}\",\"recover\":\"short\"}",
+          "value_fingerprint": "sha256:768663d5912e37fa3ea65485c3446256f3d212e69b495c76c95eafe78f2fd41d"
+        },
+        {
+          "bp_b_occurrence_id": "occ.58f6950294e5f6e23cc05397526eb395b133c6a55834860b02b981b9db067a31",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Paladin/resources/channel_divinity",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "{\"max\":\"by_level:{3:1}\",\"recover\":\"short\"}",
+          "value_fingerprint": "sha256:85c5e3830798d93b7e057367fffce4d9f4cbb8593725488760d1c34d036da416"
+        }
+      ],
+      "target_and_required_choices": [
+        "分别由实际Cleric/Paladin职业等级与已授予能力绑定，不按同名key合并"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "Cleric2→1/6→2，短长休；18→3保留本地5e扩展",
+        "Paladin ChannelOath容量1，短长休；BG3 Paladin1即有誓言能力来源，本地3级标签不作为BG3唯一grant门槛"
+      ],
+      "trigger_and_stack_notes": [
+        "换选/重发不刷新；职业升级保留已消费事实再按批准策略派生"
+      ],
+      "upcast_level_changes": [
+        "Cleric18的3次保留高等级来源"
+      ]
+    },
+    "cloud_daggers": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "采用10turns专注；断专注/到期/战斗结束家规正常清区域"
+      ],
+      "editorial_key": "cloud_daggers",
+      "effect_sequence_notes": [
+        "创建时对覆盖目标立即伤害",
+        "每次真实再次进入可再伤害；target turn_start另触发一次",
+        "统一环境伤害/专注/受伤跟进"
+      ],
+      "evidence_or_interface_gaps": [
+        "K3/BQ须实际验证地面、6ft高飞越、8ft楼层、3ft低平台楼板截断四案例；参数已审定但尚未运行"
+      ],
+      "label": "匕首之云",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "每次有效触发4d4slashing，无save"
+      ],
+      "rule_adoption": {
+        "basis": "冻结BG3普通默认，已核创建即伤/每次进入/10turns/半径；旧engine region并非采用授权",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://bg3.wiki/w/index.php?title=Cloud_of_Daggers&oldid=391280"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "两次entry分别伤害；创建/turn_start是各自事件，重发不重复",
+          "given": "同一target在本turn被推入、离开、再次推入；区域仍在",
+          "kind": "positive",
+          "when": "执行两次真实entry"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "零新骰/零重复伤害；不按旧region静默改回5ft立方",
+          "given": "只刷新预览或重放同一个已消费entry事件",
+          "kind": "negative",
+          "when": "再次请求"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.2df4d9012878b5266256e6b39425e46c2c05d8b56f52c9837c1f53e77a6dcedb",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/匕首之云",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1动作\",\"classes\":[\"Bard\",\"Sorcerer\",\"Wizard\",\"Warlock\"],\"components\":{\"m\":true,\"mat\":\"一小片玻璃\",\"s\":true,\"v\":true},\"conc\":true,\"desc\":\"你在施法距离内指定一点，以该点为中心将一处边长5尺的立方区域充满旋转的匕首。生物在区域内开始其回合，或者在一个回合内第一次进入该区域时将受到4d4的挥砍伤害。\\n升环施法效应：使用三环或更高法术位施展该法术时，你使用的法术位每比二环高一环，法术的伤害就增加2d4。\",\"dice\":\"4d4\",\"dmg\":\"挥砍\",\"duration\":\"至多1分钟\",\"effect\":\"旋刃区·5尺立方：每回合对仍在其中者 4d4（无豁免）\",\"en\":\"Cloud of Daggers\",\"level\":2,\"range\":\"60尺\",\"region\":{\"damage_type\":\"slashing\",\"precision_ft\":5,\"resolver\":\"spell_damage\",\"source_key\":\"cloud_of_daggers\",\"triggers\":[{\"event\":\"enter\",\"group\":\"entry_damage\",\"scope\":\"turn\"},{\"event\":\"turn_start\",\"group\":\"start_damage\",\"scope\":\"turn\"}]},\"ritual\":false,\"school\":\"咒法\",\"src\":\"PHB\",\"target_mode\":\"zone\",\"type\":\"utility\"}",
+          "value_fingerprint": "sha256:d2c4249945e639b03a55d35311feb5dea5eca71bce9da8fb98be59ce8499ebe5"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft点选半径7ft区域（wiki界面并列2m/7ft，采用其英尺值）；原5e的5ft立方仅作source，不沿用为最终shape",
+        "按真实体积/遮挡/层面覆盖任意生物，不按敌我标签过滤",
+        "ROOT已批准author_adaptation：支持面为底5ft厚，来源/四案例见decisions/cloud-daggers-height-proposal.json；不是BG3原生已证高度"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1action+≥2环slot；建立专注/来源实例"
+      ],
+      "trigger_and_stack_notes": [
+        "每次独立entry事件唯一ID去重，不施加旧5e每turn首次进入上限；起终点均外的穿越也处理；重发同事件不再伤害",
+        "BG3页未给垂直厚度：不可从图标半径猜无限高柱，须K3/BQ明确区域体积作者值"
+      ],
+      "upcast_level_changes": [
+        "每高于2环+2d4"
+      ]
+    },
+    "counterspell": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "即时；pending继续栈/已付费用/已掷骰随原root恢复"
+      ],
+      "editorial_key": "counterspell",
+      "effect_sequence_notes": [
+        "push反制frame→按冻结K3允许合法嵌套反制→内层解决后回外层",
+        "被打断原法术不得先生成伤害/召唤物"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "法术反制",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "目标环阶≤所用slot自动打断；否则施法属性检定DC10+目标环阶；采用BG3说明中的施法属性，不复制被wiki标为bug的固定INT"
+      ],
+      "rule_adoption": {
+        "basis": "BG3普通常规+冻结K3嵌套反制扩展；不复制INT bug或反制后卷轴退款例外",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://bg3.wiki/w/index.php?title=Counterspell&oldid=425369"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "自动打断原法术；无需verbal；原效果不发生，费用各一次",
+          "given": "原4环施法未生效，反制者用4环且自身沉默",
+          "kind": "positive",
+          "when": "接受反制"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "不能倒回撤销已完成事实，零新成本",
+          "given": "原法术已effect_committed或看不见施法者",
+          "kind": "negative",
+          "when": "试图反制"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.a33420c1c8db5d407153a6aed8132e5b899dbe3816b234dfd9437fbe4836535a",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/法术反制",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1反应，当你看见身边60尺内一个生物施展法术时执行\",\"classes\":[\"Sorcerer\",\"Wizard\",\"Warlock\",\"special\"],\"components\":{\"m\":false,\"s\":true,\"v\":false},\"conc\":false,\"desc\":\"你试图打断一个生物正在施展的一个法术。如果该生物正在施展三环或更低环阶法术，则其法术失败且不产生任何效应。如果该生物正在施展四环或更高环阶法术，则你以施法关键属性进行一次属性检定，其检定DC等于10+目标法术的环阶。检定成功则目标法术失败且不产生任何效应。\\n升环施法效应：使用四环或更高法术位施展该法术时，如果被打断法术的环阶不高于你所用的法术位环阶，则该目标法术直接被打断。\",\"duration\":\"立即\",\"en\":\"Counterspell\",\"level\":3,\"range\":\"60尺\",\"ritual\":false,\"school\":\"防护\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:aa1d5498e008eb71b7ae618aba0104ea6d064f7ac9d230c2468da1e74285f3d2"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内可见正在施法者；目标为未结算施法声明，包含戏法",
+        "自身沉默不禁止本无verbal的反制；仍检查其余施法资格"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1reaction+≥3环slot；已开始后被反制保留合法已付成本"
+      ],
+      "trigger_and_stack_notes": [
+        "BG3本体禁止反制反制；本项目按冻结可恢复嵌套反应扩展允许，保留这一明确差异"
+      ],
+      "upcast_level_changes": [
+        "升环提高自动打断阈值"
+      ]
+    },
+    "cutting_words_legacy": {
+      "aliases": [
+        "尖刻话语",
+        "锋锐言辞",
+        "Cutting Words"
+      ],
+      "duration_termination_and_restore": [
+        "事件一次；重开回到同一window/已掷骰"
+      ],
+      "editorial_key": "cutting_words_legacy",
+      "effect_sequence_notes": [
+        "合格事件暂停",
+        "扣减roll或damage；统一伤害链继续",
+        "不得把加值转成命中杯概率变化"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "锋锐言辞／尖刻话语",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "原骰掷出后、攻击/检定成败判定前，或伤害落账前；掷激励骰并从该roll减去；不重掷原骰"
+      ],
+      "rule_adoption": {
+        "basis": "冻结§3.3保留2014旧版；官方Legacy Bard的Cutting Words段已核2026-10-21",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://www.dndbeyond.com/classes/1-bard"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "支付reaction和激励一次；减后伤害再进统一管线",
+          "given": "60ft内可见且能听见、无魅惑免疫的生物伤害已掷、HP未提交",
+          "kind": "positive",
+          "when": "选择削伤害"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "资格拒绝零消耗；不误削其豁免",
+          "given": "目标聋或魅惑免疫，即便有reaction/激励",
+          "kind": "negative",
+          "when": "选择该窗口"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.c3a969a1ee79f6fabc7a62e05e16cadf00e703aeec9c3b7a118996952aef05bb",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Bard/subclasses/Lore/features/3/1",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"尖刻话语\"",
+          "value_fingerprint": "sha256:5e03770e2b7b2b11dc61cd2169a756c44819bc799d664165b6f2d7719bd88f20"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内本人可见的生物所作一次攻击/属性检定/伤害骰；不要求敌对；不能作用豁免",
+        "不能听见本人或免疫charmed的生物免疫该特性"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1reaction+1吟游激励；窗口打开不扣；接受后按阶段支付"
+      ],
+      "trigger_and_stack_notes": [
+        "可听/可见/60ft/魅惑免疫于真实反应资格核验；不能HP已扣才询问"
+      ],
+      "upcast_level_changes": [
+        "激励d6/d8/d10/d12读Bard等级；Bard5 Font恢复短/长休"
+      ]
+    },
+    "dagger_attack": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "本次攻击quota持续到该Attack终止/本人回合终止；保存恢复保留已掷结果"
+      ],
+      "editorial_key": "dagger_attack",
+      "effect_sequence_notes": [
+        "核持有/装备/体积/近战触及/效果线",
+        "命中才进入1d4+所选属性修正穿刺伤害",
+        "统一伤害→临时HP→HP→专注/受伤触发",
+        "Fighter5同一次Attack允许2击；移动穿插不刷新quota",
+        "本配方仅含近战；投掷另待准备与适配，不提供投掷选择；原物品投掷属性仍完整留在source_refs"
+      ],
+      "evidence_or_interface_gaps": [
+        "Throw另待准确BG3射程、重量、轨迹与物品转移参数制作；当前近战条目不开放投掷，原文20/60ft仅保留来源，不冒称投掷已完成"
+      ],
+      "label": "匕首近战攻击／多击",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "普通命中d20；具已授权命中杯的actor仅替代命中阶段；豁免不改杯"
+      ],
+      "rule_adoption": {
+        "adopted_attack_mode": "melee_only",
+        "basis": "匕首近战1d4+STR/DEX穿刺、5ft已核BG3；Fighter5 quota2读本地表；投掷独立适配，不混用5e20/60ft",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://bg3.wiki/wiki/Dagger"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "同一Attack两次近战命中/伤害，action只付一次，移动单列",
+          "given": "Fighter5持有并装备匕首且有action，每次攻击目标均在当时5ft触及内",
+          "kind": "positive",
+          "when": "先近战第一击，移动后近战第二目标"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "本配方只含近战，预检拒绝零费用；不按原物品20/60ft开放尚未准备的Throw，不自动改成近战",
+          "given": "actor持有匕首，但请求本条目向20ft目标投掷",
+          "kind": "negative",
+          "when": "以dagger_attack提交投掷请求"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.ab18010283fe7b8125218721e5ffffe84eeb476663f2e61d6e34a930763d4669",
+          "file_fingerprint": "sha256:0cf3542c6c52d3afc67f16d5ec43eb9c529d44b38f1caa6595c30bc4c3c9c83f",
+          "pointer": "/weapons/匕首",
+          "source_path": "equipment5e.json",
+          "source_value_canonical": "{\"dice\":\"1D4\",\"dmg_type\":\"穿刺\",\"price\":2,\"props\":\"灵巧，轻型，投掷（射程20/60）\",\"weight\":1}",
+          "value_fingerprint": "sha256:fd081935a7ef5f539cc1c98ccae25dab3fbab9e4997a75e1c4683562730ad07d"
+        },
+        {
+          "bp_b_occurrence_id": "occ.7189123e112a922c87006260a13a8205ca69956ea4daa0000ac2232084e37240",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Fighter/attacks_per_action/5",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "2",
+          "value_fingerprint": "sha256:d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+        }
+      ],
+      "target_and_required_choices": [
+        "稳定目标ID；本配方只选择5ft内近战目标，不提供投掷；灵巧允许力量/敏捷；不同击数可独立选择合法近战目标"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "Attack主动作建立quota；单击消费所属攻击quota；近战5ft；本地20/60ft投掷射程仅source，不当BG3普通采用"
+      ],
+      "trigger_and_stack_notes": [
+        "副手另付bonus；不因询问偷袭扣reaction；角色切选不刷新"
+      ],
+      "upcast_level_changes": [
+        "Fighter更多次数读各等级表，不跨职业同名叠加"
+      ]
+    },
+    "dissonant_whispers_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "Frightened2目标turns；非专注；回合/存档期限按来源实例续"
+      ],
+      "editorial_key": "dissonant_whispers_bg3",
+      "effect_sequence_notes": [
+        "失败3d6psychic并Frightened；成功半伤不挂失败状态",
+        "采用版恐惧限制移动并给攻击/检定劣势",
+        "禁止旧rider反应逃离/OA路径"
+      ],
+      "evidence_or_interface_gaps": [
+        "本地desc/rider仍旧5e逃跑语义；必须标override而不是静默照抄",
+        "聋哑/恐惧免疫等详细采用边界需K3完整规则复核"
+      ],
+      "label": "不谐低语 BG3",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "WIS save；成功一半伤害"
+      ],
+      "rule_adoption": {
+        "basis": "冻结§3.3明确BG3；网页核2026-10-21",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://bg3.wiki/w/index.php?title=Dissonant_Whispers&oldid=327988"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "3d6心理+2turns采用恐惧，目标位置不动、reaction不扣",
+          "given": "目标失败WIS且无恐惧免疫",
+          "kind": "positive",
+          "when": "提交1环不谐"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "成功半伤；免疫只阻状态，不把本来伤害全抹除",
+          "given": "对恐惧免疫目标或WIS成功",
+          "kind": "negative",
+          "when": "结算伤害"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.27c44be8d9ec6823c83f8af6e68ad443a41de8993834e089a611a48391c992a1",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/不谐低语",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1动作\",\"classes\":[\"Bard\",\"special\"],\"components\":{\"m\":false,\"s\":false,\"v\":true},\"conc\":false,\"desc\":\"你指定一个施法距离内能够听到你声音的生物，并对其说出只有他能听到的不谐低语，使其受强烈的痛苦折磨。目标必须进行一次感知豁免。豁免失败则受到3d6点心灵伤害，并立即执行反应往远离你的方向移动其速度所允许的距离。该生物不会进入明显危险的地域，如火堆或陷坑。豁免成功则伤害减半，且不会执行远离的反应。陷入耳聋状态的目标，进行该豁免时直接判定为成功。\\n升环施法效应：使用二环或更高法术位施展该法术，你使用的法术位每比一环高一环，伤害就提高1d6。\",\"dice\":\"3d6\",\"dmg\":\"心理\",\"duration\":\"立即\",\"en\":\"Dissonant Whispers\",\"half_on_save\":true,\"level\":1,\"range\":\"60尺\",\"rider\":\"豁免失败：立即用反应远离施法者（招借机攻击）\",\"ritual\":false,\"save\":\"Wis\",\"school\":\"附魔\",\"src\":\"PHB\",\"type\":\"save\"}",
+          "value_fingerprint": "sha256:f342cc90dedb7bd0e826d9debf2946f281ea8c0f022b2ce7919a004541666749"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内单体，保留目标选择和源听觉条件与采用版差异待核"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1action+所选≥1环slot"
+      ],
+      "trigger_and_stack_notes": [
+        "不可因目标reaction可用便强制移动；恐惧免疫须统一判断"
+      ],
+      "upcast_level_changes": [
+        "每高1环+1d6"
+      ]
+    },
+    "fire_bolt_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "立即，非专注；物件已点燃事实按物件生命周期保留"
+      ],
+      "editorial_key": "fire_bolt_bg3",
+      "effect_sequence_notes": [
+        "命中1d10fire；一般修正/抗性/生存走统一管线",
+        "真实可点燃物件受火伤后提交燃烧/光照环境状态；不凭正文生成新火面"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "火焰箭：法术攻击与戏法成长",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "远程法术命中；d20或明确获授权命中杯；失败无基础伤害"
+      ],
+      "rule_adoption": {
+        "basis": "BG3普通射程/成长，17级保留5e开放扩展",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Fire_Bolt&oldid=373237"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "3d10fire，不扣slot；不是沿source11级才成长",
+          "given": "总等级10，60ft合法目标",
+          "kind": "positive",
+          "when": "命中火焰箭"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "预检拒绝零费用，不用本地120ft替代采用范围",
+          "given": "只有70ft目标且无合法射程扩展",
+          "kind": "negative",
+          "when": "确认"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.749fc90c287ae6af8573b912e8b89b5bccfb875b26233d24b53280df8c10977f",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/火焰箭",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1动作\",\"classes\":[\"Sorcerer\",\"Wizard\",\"Artificer\",\"special\"],\"components\":{\"m\":false,\"s\":true,\"v\":true},\"conc\":false,\"desc\":\"你对施法距离内一个生物或物件掷出一把火焰，对目标进行一次远程法术攻击。若命中，则目标受到1d10点火焰伤害。未被着装或携带的可燃物件被该法术命中时将被点燃。\\n你到达5级时，该法术的伤害增加1d10（变为2d10）。11级时再加1d10（变为3d10），17级时再加1d10（变为4d10）。\",\"duration\":\"立即\",\"en\":\"Fire Bolt\",\"level\":0,\"range\":\"120尺\",\"ritual\":false,\"school\":\"塑能\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:d0b7f0b53a9878cc54c299c08478aa9a03ef4d1e8e2d4cb9fec5355808bdd677"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内生物或可破坏/可燃物件；不是本地120ft照抄",
+        "角色当前实际来源决定施法属性，种族法师戏法不自动改成本职属性"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1action；戏法不扣slot；spell来源与物品来源不能混算"
+      ],
+      "trigger_and_stack_notes": [
+        "无命中不能追加命中rider；一般受伤专注检查仍适用"
+      ],
+      "upcast_level_changes": [
+        "总角色等级5→2d10、10→3d10采用BG3；17→4d10保留原5e高等级扩展，区别于原文11阈值"
+      ]
+    },
+    "ghoul_claw": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "paralyzed最多1游戏分钟=60s真实游戏时钟；每个target本人turn_end再CON10成功结束",
+        "额外真实个人turn多一次合法end重试，但不让1分钟随Thief两turn加倍快过期",
+        "无concentration；不能一结束战斗便按清专注规则抹掉麻痹。来源期限/已掷save/恢复游标同root持久化"
+      ],
+      "editorial_key": "ghoul_claw",
+      "effect_sequence_notes": [
+        "合法爪attack→命中统一slashing伤害→若目标仍有效且非elf/undead，则CON10→失败施共享Paralyzed来源",
+        "elf/undead仍受本来爪伤害，但无本rider麻痹save；独立Paralyzed免疫也只挡状态",
+        "同一attack内伤害和状态是有序子事件，不用麻痹save成功抵消伤害、不消费第二次攻击费用"
+      ],
+      "evidence_or_interface_gaps": [
+        "原书完整来源已闭合+4/elf和undead排除/1min/本人end；本地压缩攻击+2原文保留为差异，未改冻结库",
+        "本材料不是全局Paralyzed已经安装或全怪物机械通过"
+      ],
+      "label": "食尸鬼爪：命中伤害与麻痹分开",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "原书Ghoul Claws attack bonus+4、reach5ft、2d4+2 slashing；Bite+2是另一动作，不能把压缩库+2沿用给Claws",
+        "命中后对合格生物CON DC10，失败paralyzed1游戏分钟；成功不影响已结算爪伤害"
+      ],
+      "rule_adoption": {
+        "author_semantics_revision": "ghoul-claw-source-correction-1",
+        "basis": "K4B2明确来源纠错：已实际读/目检Stormwreck2022原书物理75/印刷42，并经root独核；Claws+4，Bite+2。非家规、非从名字补值",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+        "source_difference": {
+          "book_bite_attack_bonus": 2,
+          "book_claws_attack_bonus": 4,
+          "compressed_attack_bonus": 2
+        }
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "+4 attack命中后2d4+2slashing，再paralyzed1游戏分钟；每本人end合法重试，费用1action一次",
+          "given": "真实Ghoul有action，非elf/undead目标在5ft，Claws命中且CON10失败",
+          "kind": "positive",
+          "when": "爪攻击"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "无伤害/无麻痹save，不因有on_hit数据就掷状态骰",
+          "given": "Claws未命中",
+          "kind": "negative",
+          "when": "结算"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "elf/undead只受原伤害无本rider麻痹；half-elf依真实其他抗免判断，不能因别名自动视elf",
+          "given": "elf/undead与half-elf各被爪命中",
+          "kind": "species_exception",
+          "when": "分开核状态"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "可第二次CON10结束save；若都失败仍未满60s，不能把两turn当12s或清战斗就去麻痹",
+          "given": "目标有首轮两个真实turn且已麻痹，当前游戏时间仅过6s",
+          "kind": "duration_extra_turn",
+          "when": "第二次本人end"
+        }
+      ],
+      "source_evidence": [
+        {
+          "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+          "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+          "physical_page": 75,
+          "printed_page": 42,
+          "section": "Ghoul",
+          "status": "actual PDF text read; relevant two-column pages visually checked separately"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.f76dfecdbbe1379e3758529b834bb04d99f80028b3dc743fb9262a7323c2ebb0",
+          "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+          "pointer": "/食尸鬼/attack",
+          "source_path": "packs/stormwreck/statblocks.json",
+          "source_value_canonical": "{\"bonus\":2,\"name\":\"爪(麻痹)\",\"weapon\":\"2d4+2\"}",
+          "value_fingerprint": "sha256:42398b71732e73d226d0d90229e28dda7808ad48102279fdf007771bb13212de"
+        },
+        {
+          "bp_b_occurrence_id": "occ.046ae1710e89c9340e0e2dd331b86b26b84b28f7a8f425443b0c46b8ad23dc36",
+          "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+          "pointer": "/食尸鬼",
+          "source_path": "packs/stormwreck/statblocks.json",
+          "source_value_canonical": "{\"ac\":12,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"nearest\"},\"attack\":{\"bonus\":2,\"name\":\"爪(麻痹)\",\"weapon\":\"2d4+2\"},\"behavior\":\"无脑\",\"cr\":\"1\",\"hp\":22,\"init\":2,\"note\":\"下层甲板；命中非精灵需 DC10 体豁，否则麻痹\",\"on_hit\":{\"cond\":\"麻痹\",\"dmg_save\":false,\"exempt_race\":[\"精灵\",\"High Elf\",\"Elf\",\"Wood Elf\",\"Drow\"],\"note\":\"爪击麻痹·精灵免疫(RAW·半精灵不免)\",\"save\":\"Con:10\",\"save_ends\":true}}",
+          "value_fingerprint": "sha256:80872dd1cf6303fbb37448a1cc353bdc8bb7246afcd56e23566ac76c4469d724"
+        }
+      ],
+      "target_and_required_choices": [
+        "真实Ghoul爪近战5ft内一个合法目标，伤害与麻痹资格分开",
+        "麻痹只对既非elf亦非undead的creature；half-elf不因名字含elf自动豁免，物种/生物类型来自可信身份"
+      ],
+      "template_dependencies": [
+        "templates/stormwreck/stormwreck_ghoul.json提供六属性/抗免/两个独立动作",
+        "共享Paralyzed、统一伤害/生命/时钟/target end-save执行器仍须真实实现"
+      ],
+      "timing_and_resource_notes": [
+        "此怪物1action选择一次Claws；没有Multiattack来源不免费连咬+爪",
+        "麻痹save/重复end save不是额外action/reaction费；不将怪物设Fighter配额"
+      ],
+      "trigger_and_stack_notes": [
+        "miss无麻痹save；已死亡目标不加麻痹",
+        "同事件ID重发不重新攻击、伤害或save；目标不同并发控制来源依共享叠加规则，不抹别来源"
+      ],
+      "upcast_level_changes": [
+        "固定怪物版本"
+      ]
+    },
+    "haste_bg3_normal": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "10turns或专注断；战后按家规清专注也须运行Lethargic结束后果；Lethargic1turn不能move/action/bonus/reaction"
+      ],
+      "editorial_key": "haste_bg3_normal",
+      "effect_sequence_notes": [
+        "普通BG3额外action可触发完整ExtraAttack，也可合法施法；不是再给无限攻击quota",
+        "读取真实速度×2，不照wiki明确bug固定+30ft",
+        "效果结束正常移除AC/速度/额外action并附Lethargic"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "加速术：普通额外action与正常结束",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "无攻击/save；AC+2、DEXsave优势、速度×2"
+      ],
+      "rule_adoption": {
+        "basis": "冻结§3.4明确普通BG3完整额外攻击，非原文单击/荣誉限制",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Haste&oldid=377239"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "该Attack允许2击；专注断时正常产生Lethargic",
+          "given": "Fighter5正常已选Haste来源，额外action未用",
+          "kind": "positive",
+          "when": "用Haste action选Attack"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "不重新补1action；不能当荣誉模式只剩单击也不能无限给",
+          "given": "Haste本turn额外action已花",
+          "kind": "negative",
+          "when": "重发状态刷新/换选"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.4045d1008c0fb4aa1559a52ba515af1ac86000c1ea73215e937cb5588512337a",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/加速术",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1动作\",\"classes\":[\"Sorcerer\",\"Wizard\",\"Artificer\",\"special\"],\"components\":{\"m\":true,\"mat\":\"一片甘草根切片\",\"s\":true,\"v\":true},\"conc\":true,\"desc\":\"指定施法距离内一个你能看见的自愿生物。直至法术终止前，你使目标速度翻倍；其AC获得+2加值；其进行敏捷豁免时具有优势；其每个回合都可作出一个额外的动作，但该动作只能发动攻击（只限一次武器攻击），或者疾行、撤离、躲藏和使用物件。\\n法术终止时，目标将泛起一阵倦意使其不能移动也无法执行动作，并持续至其下一回合结束。\",\"duration\":\"至多1分钟\",\"en\":\"Haste\",\"level\":3,\"range\":\"30尺\",\"ritual\":false,\"school\":\"变化\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:d5658360c42cf016e95ed1db2855d07045fde38f179ceab631e1c4fea6216822"
+        }
+      ],
+      "target_and_required_choices": [
+        "30ft内自己/合格友方；不沿source只有单击的额外action限制"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1action+≥3环位+专注；active时给额外1action来源"
+      ],
+      "trigger_and_stack_notes": [
+        "刷新/共享组选中不重新授额外action；已花额度不重置；荣誉单击变体不混"
+      ],
+      "upcast_level_changes": [
+        "升环无额外收益"
+      ]
+    },
+    "healing_potion": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "立即；重复请求不重复扣物品或治疗"
+      ],
+      "editorial_key": "healing_potion",
+      "effect_sequence_notes": [
+        "持有数量与治疗同笔提交",
+        "不可把“地图或卷轴匣”当魔法卷轴；卷轴须绑定具体spell和物品实例"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "治疗药水：喝／喂",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "2d4+2治疗，无技能检定；统一生存限制"
+      ],
+      "rule_adoption": {
+        "basis": "冻结§3.4喝bonus/喂action覆盖本地source",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "扣1bonus/1瓶，2d4+2HP；仍可继续主动作",
+          "given": "有一瓶药且bonus足、本人受伤",
+          "kind": "positive",
+          "when": "喝药"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "零费用/零治疗/不自动用slot",
+          "given": "物品不足或喂目标超触及",
+          "kind": "negative",
+          "when": "确认"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.f255586ae54a7a3569942e2aaabcb32d2a02b3c1824bf7175756a46e47c3090d",
+          "file_fingerprint": "sha256:0cf3542c6c52d3afc67f16d5ec43eb9c529d44b38f1caa6595c30bc4c3c9c83f",
+          "pointer": "/gear/治疗药水",
+          "source_path": "equipment5e.json",
+          "source_value_canonical": "{\"desc\":\"一种红色的魔力药剂，可以使饮用者恢复2d4+2的生命值。喝药或者喂人喝药需要使用一个动作\",\"price\":50,\"weight\":0.5}",
+          "value_fingerprint": "sha256:253eedae4f5e6a170908a625dadb077a45211ca2d42a9c1e30c516c1cb9a5c31"
+        }
+      ],
+      "target_and_required_choices": [
+        "喝=自己；喂=触及合法生物且持有具体药水实例"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "冻结喝1bonus+1物品，喂1action+1物品；源文两者1action只留source差异"
+      ],
+      "trigger_and_stack_notes": [
+        "投药单独throw定义，不默认所有药可范围治疗"
+      ],
+      "upcast_level_changes": [
+        "该条固定2d4+2；更高药另需来源"
+      ]
+    },
+    "healing_word": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "立即；非专注；重复请求复用同一结果"
+      ],
+      "editorial_key": "healing_word",
+      "effect_sequence_notes": [
+        "恢复1d4+施法属性mod HP，夹到当时最大HP",
+        "通过统一生存链处理苏醒，不凭正文加血"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "治疗真言",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "不进行命中检定/技能成功检定"
+      ],
+      "rule_adoption": {
+        "basis": "冻结主/附赠施法组合+本地5e治疗数值",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "2d4+mod治疗；仅扣1bonus和所选2环位",
+          "given": "活的0HP友方且60ft可见，bonus/slot充足",
+          "kind": "positive",
+          "when": "用2环治疗"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "预检拒绝零消耗；不掷骰",
+          "given": "目标死者或构装体，或无bonus",
+          "kind": "negative",
+          "when": "确认施法"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.1cb905766560741b9884284a58363e3ceb0c80e10eb54570a6430118b6ea38e0",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/治疗真言",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"action\":\"附赠\",\"add_mod\":true,\"cast\":\"1附赠动作\",\"classes\":[\"Bard\",\"Cleric\",\"Druid\",\"special\"],\"components\":{\"m\":false,\"s\":false,\"v\":true},\"conc\":false,\"desc\":\"你指定施法距离内一个你能看见的生物并恢复其生命值，恢复量等于1d4+你的施法关键属性调整值。该法术对构装体和不死生物无效。\\n升环施法效应：使用二环或更高法术位施展该法术时，你使用的法术位每比一环高一环，治疗量就增加1d4点。\",\"dice\":\"1d4\",\"duration\":\"立即\",\"en\":\"Healing Word\",\"level\":1,\"range\":\"60尺\",\"ritual\":false,\"school\":\"塑能\",\"src\":\"PHB\",\"type\":\"heal\"}",
+          "value_fingerprint": "sha256:d990552414b89a6461737f084a4c7ef2db81195aae787a49831f6d690ff2f923"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内可见生物；排除不死/构装；0HP存活目标可选"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1bonus+所选≥1环slot；卷轴入口不再扣普通slot"
+      ],
+      "trigger_and_stack_notes": [
+        "施法声明可触发合法反制；不能无来源加反应成本"
+      ],
+      "upcast_level_changes": [
+        "每高于1环+1d4"
+      ]
+    },
+    "lay_on_hands_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "立即非专注；池跨turn/战斗保留，长休恢复"
+      ],
+      "editorial_key": "lay_on_hands_bg3",
+      "effect_sequence_notes": [
+        "Lesser恢复2×PaladinLvHP；Greater恢复4×Lv；Cure移除可治疾病/毒，不凭名字清所有negative",
+        "不采用原5e5×level任意点分配；统一生命上限/生存与免疫规则"
+      ],
+      "evidence_or_interface_gaps": [
+        ">12级容量延伸已获root作者参数批准；完整可治condition标签由K3统一，不能名称匹配解毒"
+      ],
+      "label": "疗手：份额池、治疗与解毒分支",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "治疗固定数值，无技能/攻击骰；Cure无治疗骰"
+      ],
+      "rule_adoption": {
+        "author_extension_review": "ROOT_APPROVED_AUTHOR_PARAMETERS_2026-10-21_NOT_RUNTIME_VALIDATION",
+        "basis": "BG3普通份额池；本地只有疗手标签，原5e任意点池不作最终采用",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Lay_on_Hands&oldid=420251"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "扣2charge与1action，恢复16HP夹max；不是扣16个点池",
+          "given": "Paladin4有4charge、action足，合法受伤目标",
+          "kind": "positive",
+          "when": "Greater"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "预检拒绝零消耗；不偷偷改Lesser或扣1charge部分治疗",
+          "given": "仅余1charge却选择Cure或目标construct",
+          "kind": "negative",
+          "when": "确认"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "容量5，治疗26/52；19→20容量5，治疗38/76→40/80，Cure仍2charge",
+          "given": "Paladin12基础charge5",
+          "kind": "boundary",
+          "when": "升13后分别Lesser/Greater"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.d5899d36e74184360896f30e1520f566d0da186159b73922ec578e7d0f1be3f9",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Paladin/features/1/1",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"疗手\"",
+          "value_fingerprint": "sha256:72ad3ce3bb2dbac6a8108ddd9fa927eaa8f2eee87cad4b0990afc5bd8610ee20"
+        }
+      ],
+      "target_and_required_choices": [
+        "5ft触及合法生物；无效于undead/construct；选择Lesser/Greater/Cure互斥分支"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "均1action；Lesser1charge，Greater2charge，Cure2charge；池Pal1=3/4=4/10=5，长休恢复"
+      ],
+      "trigger_and_stack_notes": [
+        "同root只能选一个分支；解毒不能清非毒性curse或所有麻痹",
+        "所列均为基础容量，未来真实装备/效果来源可合法增减；不把基础值写成不可修正硬上限"
+      ],
+      "upcast_level_changes": [
+        "13至20：已获root作者批准保持已达5charge，治疗按2/4×实际PaladinLv继续；是author_proposed延伸，不宣称BG3有20级表"
+      ]
+    },
+    "magic_missile_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "立即，非专注；恢复保存每弹结果和已消费阶段"
+      ],
+      "editorial_key": "magic_missile_bg3",
+      "effect_sequence_notes": [
+        "每发1d4+1force，逐弹稳定subevent；目标组合在预检确定",
+        "每弹伤害通过统一链与真实hook，不能把总伤害正文分给未知敌人",
+        "反制在任何原弹生效前；Shield在伤害前可暂停"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "魔法飞弹：多发分配与自动命中",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "自动命中，不走攻击骰/命中杯/普通save；Shield可免伤"
+      ],
+      "rule_adoption": {
+        "basis": "BG3普通；source120ft保留原文不采用",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Magic_Missile&oldid=430998"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "四发独立既定归属，各1d4+1；成本只一次",
+          "given": "2环，合法A/B，分配A三发B一发",
+          "kind": "positive",
+          "when": "确认"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "整笔预检拒绝，无部分弹或成本",
+          "given": "五发分配却只选2环或某目标不合法",
+          "kind": "negative",
+          "when": "确认"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.e860596d1b40b6cc928fc296d79dc04ce25db5b878b32158f9116b7d841a0949",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/魔法飞弹",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1动作\",\"classes\":[\"Sorcerer\",\"Wizard\",\"special\"],\"components\":{\"m\":false,\"s\":true,\"v\":true},\"conc\":false,\"desc\":\"你创造三枚由魔法力场形成的闪光飞镖，并让每发飞镖命中施法距离内你能看见的指定生物。每发飞镖对目标造成1d4+1的力场伤害。所有飞镖同将时命中目标，而你还可以指定它们击中同一个目标或是分别击中几个目标。\\n升环施法效应：使用二环或更高法术位施展该法术时，你使用的法术位每比一环高一环，该法术就会多制造出一支飞镖。\",\"duration\":\"立即\",\"en\":\"Magic Missile\",\"level\":1,\"range\":\"120尺\",\"ritual\":false,\"school\":\"塑能\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:2ae4603ffb08888defaf23677e2ab062146b095ab7f2ef32d989c7780605a173"
+        }
+      ],
+      "target_and_required_choices": [
+        "60ft内合法生物；为每枚弹选择稳定目标，可同可异；不是120ft原5e"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1action+所选≥1环位，卷轴则物品替slot"
+      ],
+      "trigger_and_stack_notes": [
+        "不得把所有弹当一个attack获得额外命中骑乘；不同弹事件仍幂等"
+      ],
+      "upcast_level_changes": [
+        "1环3发，每高环+1发"
+      ]
+    },
+    "misty_step": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "即时；保留传送前后状态与回执，重复请求不再位移"
+      ],
+      "editorial_key": "misty_step",
+      "effect_sequence_notes": [
+        "传送到落点；不扫中途walking/OA区域",
+        "起/终点成员变化由同一触发链处理"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "迷踪步",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "不进行任意表达技能检定；BQ核采用60ft距离、落点与观测"
+      ],
+      "rule_adoption": {
+        "adopted_range_ft": 60,
+        "basis": "冻结BG3普通默认：迷踪步60ft；本地2014源30ft保留差异，非最终采用",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "local_source_range_ft": 30,
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Misty_Step&oldid=361982"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "按BG3普通60ft范围允许；准确surface/z落地，只付一次bonus和所选slot，不因原文30ft拒绝",
+          "given": "45ft处可见、空闲且体积/支持面均合法的同层落点，bonus和slot足",
+          "kind": "positive",
+          "when": "确认迷踪步"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "超采用60ft范围，预检拒绝零费用；不自动换近处落点",
+          "given": "未获射程扩展，61ft处虽可见、空闲且其他条件均合法",
+          "kind": "negative",
+          "when": "确认迷踪步"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.ff9f52617eed5e47c825a6f5b6f16998a645d2f0336aefd6c149835e6708ec05",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/迷踪步",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1附赠动作\",\"classes\":[\"Sorcerer\",\"Wizard\",\"Warlock\",\"special\"],\"components\":{\"m\":false,\"s\":false,\"v\":true},\"conc\":false,\"desc\":\"你短暂地被银白的雾气所笼罩，传送到至多30尺内一个你能看见且未被占据的位置。\",\"duration\":\"立即\",\"en\":\"Misty Step\",\"level\":2,\"range\":\"自身\",\"ritual\":false,\"school\":\"咒法\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:d164f355936dc12e6f93d6a4e3e89713aa0db12522b43165442e048e3e6a90e8"
+        }
+      ],
+      "target_and_required_choices": [
+        "自身；采用BG3普通60ft内可见且未占据的合法世界落点，核真实surface/layer/z和体积",
+        "本地5e原文30ft仅作source差异保留，不用于最终采用射程"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1bonus+2环以上slot；所选slot不能被静默降环"
+      ],
+      "trigger_and_stack_notes": [
+        "source=teleport，不把强制/步行触发混用"
+      ],
+      "upcast_level_changes": [
+        "BG3升环无额外收益；不用原5e30ft限制采用范围"
+      ]
+    },
+    "monk_ki_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "短休恢复；本人turn、战斗开始、选择变化都不补池"
+      ],
+      "editorial_key": "monk_ki_bg3",
+      "effect_sequence_notes": [
+        "授予容量与已用量分离，升级/恢复依明确来源",
+        "Flurry等未装正式效果不能因为有Ki便标可用"
+      ],
+      "evidence_or_interface_gaps": [
+        "13至20容量衔接已获root作者批准已获root作者参数批准；不自动新增BG3未有的21点成长"
+      ],
+      "label": "Monk气：1级即有池与高等级衔接",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "纯资源材料不补出所有Monk动作；每个动作仍有各自action/bonus/reaction与Ki费用"
+      ],
+      "rule_adoption": {
+        "author_extension_review": "ROOT_APPROVED_AUTHOR_PARAMETERS_2026-10-21_NOT_RUNTIME_VALIDATION",
+        "basis": "冻结BG3默认1至12；13至20明确原5e扩展建议，不变更BP-B当前基线",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Ki_Point&oldid=429134"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "剩余1再恢复2；不是等Monk2才有Ki",
+          "given": "Monk1获采用来源，Ki2，Flurry已正式安装",
+          "kind": "positive",
+          "when": "合法消耗1Ki后短休"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "必须显式版本化迁移为13并保存消耗事实，不能暗改正式局",
+          "given": "Monk12本地旧派生12但所用规则版本已选BG3",
+          "kind": "negative",
+          "when": "读取适配材料"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "容量13→13→14，不下降也不外推13级14；19→20为19→20",
+          "given": "Monk12基本Ki13",
+          "kind": "boundary",
+          "when": "合法升13再14"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.acbd0b6d5d37923feeb25facc9bbd6e100edb063b01dfa0443e0f75729bd99e6",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Monk/resources/ki",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "{\"max\":\"by_level:{2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,11:11,12:12,13:13,14:14,15:15,16:16,17:17,18:18,19:19,20:20}\",\"recover\":\"short\"}",
+          "value_fingerprint": "sha256:f2064d763a819e50fcd78ca5becaf2e70e00d501f8cefe5cb7d38a33d846bf31"
+        },
+        {
+          "bp_b_occurrence_id": "occ.8dda23cb6432d4c34c6a9f97248e720a45d457be29d98931a005bf9d90c8f519",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Monk/features/2/0",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"气\"",
+          "value_fingerprint": "sha256:61a0b8cc9f0874528e49ea246af265335858e7e158a55c8246751c9fd3d28c3d"
+        }
+      ],
+      "target_and_required_choices": [
+        "实际Monk等级，独立Ki来源；不能按总等级"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "采用BG3 Monk1=2，每级+1至12=13；短休全恢复，合法长休含其恢复",
+        "本地2级起level点只留source差异；不假定BP-B当前派生已适配BG3"
+      ],
+      "trigger_and_stack_notes": [
+        "明确恢复能力的half-max/floor与限次由能力来源另列，不默认所有短文字都恢复",
+        "所列均为基础容量，未来真实装备/效果来源可合法增减；不把基础值写成不可修正硬上限"
+      ],
+      "upcast_level_changes": [
+        "13至20：已获root作者批准沿本地13→13…20→20，12级13与13级13平台衔接，无降档；author_adaptation已审定，尚未机械验收，来源原值始终保留"
+      ]
+    },
+    "shield_bg3": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "至本人下一turn_start，非专注；不是所有人轮末清"
+      ],
+      "editorial_key": "shield_bg3",
+      "effect_sequence_notes": [
+        "挂AC+5直到本人下次turn_start",
+        "当前attack被挡则无该命中伤害；其他攻击后续均读同一AC实例",
+        "暂停/保存不重掷攻击或反复扣位"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "护盾术：命中前续算与飞弹免疫",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "保留原攻击骰，用AC+5重新判当次；MagicMissile免伤不是靠AC躲"
+      ],
+      "rule_adoption": {
+        "basis": "BG3普通；冻结统一可暂停反应链",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/wiki/Shield_(spell)"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "AC20令本次miss，保留18；下次本人turn_start解除",
+          "given": "原AC15、普通攻击18即将命中，reaction/slot足",
+          "kind": "positive",
+          "when": "用Shield"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "该反应不合法且零新成本",
+          "given": "火球save伤害或无reaction",
+          "kind": "negative",
+          "when": "试图Shield"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.9bfeb16be98bba468675054494efeebb9d878ba7a9ef23a39cc04002df2e51ed",
+          "file_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+          "pointer": "/护盾术",
+          "source_path": "spells5e.json",
+          "source_value_canonical": "{\"cast\":\"1反应，当你被攻击命中或作为魔法飞弹的目标时执行\",\"classes\":[\"Sorcerer\",\"Wizard\",\"special\"],\"components\":{\"m\":false,\"s\":true,\"v\":true},\"conc\":false,\"desc\":\"一道看不见的法力护盾浮现在你身边，保护着你。在你的下一回合开始前，你的AC具有+5加值（在触发该法术的攻击之前生效），并且不会受到魔法飞弹的伤害。\",\"duration\":\"1轮\",\"en\":\"Shield\",\"level\":1,\"range\":\"自身\",\"ritual\":false,\"school\":\"防护\",\"src\":\"PHB\"}",
+          "value_fingerprint": "sha256:445c8f819be0927b9f493a38db47d0841f36f647c8a342fa443b32fc087eea11"
+        }
+      ],
+      "target_and_required_choices": [
+        "自己将被attack命中或成为MagicMissile目标"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1reaction+≥1环位；询问本身免费"
+      ],
+      "trigger_and_stack_notes": [
+        "受纯区域save伤害不开放Shield挡火球；已有activeShield不重复叠AC"
+      ],
+      "upcast_level_changes": [
+        "升环无收益"
+      ]
+    },
+    "sneak_attack_bg3_quota": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "本人真实end_turn hook恢复capacity1；start_turn、round界与共享组选中均不刷新",
+        "Thief17两个真实end hook各自可恢复；档案保存当前剩余与触发消费"
+      ],
+      "editorial_key": "sneak_attack_bg3_quota",
+      "effect_sequence_notes": [
+        "基础武器命中保留，再选择合法偷袭附加；近战/远程/暴击/询问共用来源额度",
+        "无资格或拒绝追加不消费偷袭额度；重发同hit不追加两次"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "偷袭：命中后额度与真实end hook",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "追加ceil(RogueLv/2)d6，同武器伤害类型；暴击按统一骰规则"
+      ],
+      "rule_adoption": {
+        "basis": "root 2026-10-21按具体BG3观察事件审定；独立来源额度，不是新增reaction成本",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "observed_on": "2026-10-21",
+        "source_url": "https://bg3.wiki/w/index.php?title=Sneak_Attack_(Melee)&oldid=426290"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "start不补，当前无偷袭；extra turn实际end后才恢复1",
+          "given": "Thief17正常turn末恢复1，随后敌方turn借机已用偷袭",
+          "kind": "positive",
+          "when": "进入initiative-10的extra turn"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "不重掷、不重复伤害、不消reaction，也不刷新偷袭quota",
+          "given": "同一已命中追加机会重发或共享组选中变化",
+          "kind": "negative",
+          "when": "再次申请追加"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.adbf4cc83d53f9fdafbec62e0f885f5ddeba122860eac1710fb0e99aa660eff1",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Rogue/features/1/1",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"偷袭\"",
+          "value_fingerprint": "sha256:bc057bebe8b9424da3e163f3738d45705e278784cc9ca862b1fa66f0fa29b3fa"
+        },
+        {
+          "bp_b_occurrence_id": "occ.4c7717788a0c70563d5fde0dfc46bba75dbc48f1fa504f1ef7039dcd4fd53cb9",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Rogue/sneak_attack",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"ceil_half_d6\"",
+          "value_fingerprint": "sha256:7b4abdf6e99da67b94366b6f032b5c34ce68e8a55ef8e4aaa8dcf680be269710"
+        }
+      ],
+      "target_and_required_choices": [
+        "具finesse近战或合格远程武器的命中；有优势，或目标5ft内有合格威胁盟友且无劣势",
+        "来源资格/体积/威胁由真实状态核，不用看起来在旁边"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "独立capacity1偷袭额度；实际应用追加伤害时消耗；反应UI不消耗reaction；已有Attack仍付自己的成本"
+      ],
+      "trigger_and_stack_notes": [
+        "网页“once per round”与同round两次例子冲突；root按更具体end_turn事件审定，不再叠global-round cap",
+        "不采用2014每个creature turn重置；敌人turn借机可用但用了后本人下turn start不补"
+      ],
+      "upcast_level_changes": [
+        "3/5/7/9/11每奇数级+d6，13至19沿本地5e扩展，最高10d6"
+      ]
+    },
+    "thief_bonus_merge": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "当前turn；未用额度不跨turn积攒"
+      ],
+      "editorial_key": "thief_bonus_merge",
+      "effect_sequence_notes": [
+        "授予第二bonus；切选不刷新；本人新turn按授权刷新"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "快手／额外附赠不重复",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "来源命名空间/stacking key由BP-B/K3统一"
+      ],
+      "rule_adoption": {
+        "basis": "冻结Thief合并家规",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "总bonus2，来源记录仍可追溯",
+          "given": "同actor同时有旧house与BG3FastHands映射",
+          "kind": "positive",
+          "when": "derive当前turn"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "已花额度保持",
+          "given": "仅共享组切选回来",
+          "kind": "negative",
+          "when": "查看额度"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.a85adeaaf7a81a69ef8bb843b7d156423a7cf9a68d1268cca4ba85a2c15fe256",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Rogue/subclasses/Thief/features/3/0",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"快手\"",
+          "value_fingerprint": "sha256:ebd79f84bd464b665b70677111d7a2855cbf1e741e6d705846d25e8d441fb146"
+        }
+      ],
+      "target_and_required_choices": [
+        "获得Thief来源的本人turn"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "冻结基础1bonus+Thief1，总2；同来源与旧housegrant只计一次"
+      ],
+      "trigger_and_stack_notes": [
+        "同名来源不能两套自动叠成3bonus"
+      ],
+      "upcast_level_changes": [
+        "不在无特性角色上默认给2bonus"
+      ]
+    },
+    "thief_reflexes_17": {
+      "aliases": [],
+      "duration_termination_and_restore": [
+        "仅首轮；本战斗启动授权，存档恢复保留是否消费；下场新实例重新判断"
+      ],
+      "editorial_key": "thief_reflexes_17",
+      "effect_sequence_notes": [
+        "每turn开始依规则恢复个人预算/反应并触发start hooks",
+        "两个turn各自可作action/bonus/movement等，不合并进同一turn",
+        "来源一次授权防同round无限start_turn"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "盗贼反射：首轮额外个人turn",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "由K3调度两个turn token；K1受来源约束授权第二次start_turn"
+      ],
+      "rule_adoption": {
+        "basis": "冻结§3.1/§12保留本地已开放2014 Thief17能力；高等级5e扩展并非主审新增家规",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+        "source_url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/classes"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "两次真实个人turn与hook/额度；非一次turn增加1action",
+          "given": "Thief17非surprised首轮正常initiative18",
+          "kind": "positive",
+          "when": "排initiative18和8两个turn"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "拒绝，不能刷新预算",
+          "given": "surprised、第二轮或同授权已消费",
+          "kind": "negative",
+          "when": "再请求extra-turn"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.83816b0c776844ef81aaa9df5928749eeeea0d42ffd9eb5f13c47e383fca48ad",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Rogue/subclasses/Thief/features/17/0",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"盗贼反射\"",
+          "value_fingerprint": "sha256:671274151a6e132905bf8493a9b4627fbc3fd97926db8e256f4eaa8ab040ca27"
+        }
+      ],
+      "target_and_required_choices": [
+        "Rogue(Thief)17来源；本次战斗首轮且未surprised"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "授予正常initiative和initiative-10各一个真实personal turn；不是多给action"
+      ],
+      "trigger_and_stack_notes": [
+        "surprised时不可用；共享组换选不产生额外turn；initiative-10保留真实时序"
+      ],
+      "upcast_level_changes": [
+        "等级17扩展，不能按BG3 12级删掉"
+      ]
+    },
+    "uncanny_dodge": {
+      "aliases": [
+        "诡道闪避",
+        "诡谲闪避",
+        "Uncanny Dodge"
+      ],
+      "duration_termination_and_restore": [
+        "只作用当前attack事件；恢复原window结果"
+      ],
+      "editorial_key": "uncanny_dodge",
+      "effect_sequence_notes": [
+        "保留原roll→合法减伤→统一伤害",
+        "区域纯save伤害不能冒充attack触发"
+      ],
+      "evidence_or_interface_gaps": [],
+      "label": "诡谲闪避",
+      "mechanical_execution": "NOT_IMPLEMENTED_BY_THIS_PACKET",
+      "not_runtime_protocol": true,
+      "resolution_semantics": [
+        "本次该attack伤害减半；不能改攻击命中"
+      ],
+      "rule_adoption": {
+        "basis": "本地旧机械卡及冻结反应管线",
+        "frozen": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md"
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "该次attack伤害按规则减半，reaction只扣一次",
+          "given": "Rogue5看见攻击者且reaction可用",
+          "kind": "positive",
+          "when": "接受减伤"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "拒绝该反应且不扣",
+          "given": "只受到无attack的区域伤害",
+          "kind": "negative",
+          "when": "尝试闪避"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.3f3a2ced72efc6bd0bbb2c8515fe42b88a02c7f4a03528449b06367ba8b83d7b",
+          "file_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+          "pointer": "/Rogue/features/5/0",
+          "source_path": "classes5e.json",
+          "source_value_canonical": "\"诡道闪避\"",
+          "value_fingerprint": "sha256:1ca0be79ee578797c67074ed4b6c66c286707e0710d2cb7f5dfa0a06d3d94ca3"
+        }
+      ],
+      "target_and_required_choices": [
+        "自己受到一次看得见的攻击者命中的attack伤害；不是任何伤害通吃"
+      ],
+      "template_dependencies": [],
+      "timing_and_resource_notes": [
+        "1reaction；伤害落HP前询问"
+      ],
+      "trigger_and_stack_notes": [
+        "同次多伤害分量的合并/取整由统一减伤阶段，不逐入口各算"
+      ],
+      "upcast_level_changes": [
+        "Rogue5授予，不随总等级自动授予"
+      ]
+    }
+  },
+  "resource_adoption": {
+    "baseline_note": "1至12采用已核普通BG3；原本地1至20值永久保留source。高等级新能力按2014扩展，基本资源不因版本衔接倒退。",
+    "not_proposals": [
+      "Druid20无限WildShape/18 BeastSpells为官方2014明确来源事实，不是制作新增家规。",
+      "Rage20无限语义源已明确；99哨兵不直接编译。",
+      "Cleric18=3与Fighter20四击是本地已开放高等级明确数表，不截12。"
+    ],
+    "observed_on": "2026-10-21",
+    "proposals": [
+      {
+        "bg3_fact": "1=3/5=4/8=5，1至4长休、5起短长休；骰1d6/5d8/10d10",
+        "impact": "不随低CHA在13级突然缩池；高CHA也不凭回接旧表自动扩池。此不是BG3有20级表。",
+        "proposed_13_to_20": "保持已获得容量5；15级骰变d12沿本地2014来源；20 SuperiorInspiration等新来源另定义，不回切CHA容量。",
+        "resource": "BardicInspiration",
+        "url": "https://bg3.wiki/w/index.php?title=Bardic_Inspiration_(resource)&oldid=433533"
+      },
+      {
+        "bg3_fact": "1=2，每级+1至12=13，短休恢复",
+        "impact": "无等级提升反而减池；13级不额外加1，避免无依据外推成20级21点。",
+        "proposed_13_to_20": "回接本地显式13=13/14=14/.../20=20；12与13级同13，之后按源增长。",
+        "resource": "MonkKi",
+        "url": "https://bg3.wiki/w/index.php?title=Ki_Point&oldid=429134"
+      },
+      {
+        "bg3_fact": "1=3/4=4/10=5，长休；Lesser耗1治2×PaladinLv，Greater耗2治4×Lv，Cure耗2",
+        "impact": "延续同一交互分支；不新增未经来源支持的6/7charge，仍保留20级可合法治疗。",
+        "proposed_13_to_20": "池保持5，治疗按真实PaladinLv继续线性2/4倍；不混5e5×Lv任意点池。",
+        "resource": "LayOnHandsCharge",
+        "url": "https://bg3.wiki/w/index.php?title=Lay_on_Hands&oldid=420251"
+      }
+    ],
+    "review_note": "2026-10-21 root批准三项作者扩展；基础容量仍允许未来真实装备/效果来源增减，不冒称BG3原生13至20。",
+    "review_state": "ROOT_APPROVED_AUTHOR_EXTENSION_NOT_MECHANICALLY_TESTED",
+    "role": "AUTHOR_PROPOSED_REVERSIBLE_ADAPTATION_NOT_RUNTIME_GRANTS",
+    "validation_state": "AUTHOR_MATERIAL_ONLY_NOT_EXECUTED"
+  },
+  "templates": {
+    "stormwreck_zombie_2014": {
+      "actions": [
+        {
+          "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+          "attack_bonus": 3,
+          "damage_parts": [
+            {
+              "damage_type": "bludgeoning",
+              "dice": "1d6+1"
+            }
+          ],
+          "editorial_action_key": "slam",
+          "label": "猛击",
+          "on_miss": "no base damage or hit rider",
+          "ranged_ft": null,
+          "reach_ft": 5,
+          "sequence": [
+            "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+          ],
+          "target": "one target"
+        }
+      ],
+      "bonus_actions": [],
+      "defenses": {
+        "condition_immunities": [
+          "poisoned"
+        ],
+        "damage_immunities": [
+          "poison"
+        ],
+        "damage_resistances": [],
+        "damage_vulnerabilities": []
+      },
+      "editorial_template_key": "stormwreck_zombie_2014",
+      "english_name": "Zombie",
+      "execution_status": "NOT_RUN_K3_PENDING",
+      "growth_and_recovery": [
+        "固定该冒险怪物版本，无PC职业等级、法位或总等级戏法成长；HP/已用recharge/附着/免疫24h等实例事实须持久化",
+        "普通动作/bonus/reaction预算按统一生物基础规则；未列专属reaction不等于创建无来源职业能力",
+        "每个recharge在本人真实turn_start按源掷d6一次；已满不需重掷；短/长休恢复按原书附录B，不能共享组选中就刷新"
+      ],
+      "identity": {
+        "creature_type": "undead",
+        "pc_class": null,
+        "race_template": null,
+        "size_category": "Medium"
+      },
+      "label": "僵尸",
+      "languages": [
+        "understands languages known in life; cannot speak"
+      ],
+      "local_source_differences": [
+        "本地note笼统“倒地存活检定”不可用PC死亡豁免代替亡者坚韧",
+        "本地遗漏六属性/感知熟练save/两类毒免疫/触及/钝击类型/异质天性；这些由原书完整块补足，原始local value不改"
+      ],
+      "not_runtime_protocol": true,
+      "physical_body": {
+        "editorial_body_profile_key": "medium_biped",
+        "height_u": 6000,
+        "line_and_effect_origin": "默认沿已批BQ实际body中点，未自造眼高/俯仰/斜顶Area字段；具体breath有限厚度另走作者采用",
+        "movement_policy": "整次所选子动作同一个已钉包络；挤行每ft额外1ft、与困难地形加价相加，实际结束不得自愿重叠；改变姿态不能免费位移/恢复预算",
+        "not_runtime_body_protocol": true,
+        "radius_u": 1500,
+        "rationale": "来源Medium、双足尸体形态；用主审已批准Medium双足作者表，不从undead枚举推所有不死体积",
+        "request": "11个具体作者包络及固定挤行值已经主审批准；空间例仍NOT_RUN。正式使用须可信安装pin与实际入口核验，不由此status字符串授权；源size/速度/体重与行动权限不由包络反推。",
+        "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+        "source_fact": "来源size_category保留；下述是本软件碰撞包络，不是原书精确身高/宽度/占格，也不因creature_type自动套用",
+        "source_size_category": "Medium",
+        "squeezed_envelope": {
+          "height_u": 4500,
+          "radius_u": 1000
+        },
+        "status": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+        "versioned_values_file": "templates/physical-profiles/stormwreck-body-v1.json"
+      },
+      "reactions": [],
+      "reference_statistics": {
+        "ability_modifiers": {
+          "CHA": -3,
+          "CON": 3,
+          "DEX": -2,
+          "INT": -4,
+          "STR": 1,
+          "WIS": -2
+        },
+        "ability_scores": {
+          "CHA": 5,
+          "CON": 16,
+          "DEX": 6,
+          "INT": 3,
+          "STR": 13,
+          "WIS": 6
+        },
+        "armor_class": 8,
+        "challenge_rating": "1/4",
+        "explicit_proficient_saves": {
+          "WIS": 0
+        },
+        "hit_dice": "3d8+9",
+        "hit_points": 22,
+        "initiative_modifier": -2,
+        "proficiency_bonus": 2,
+        "saving_throw_totals": {
+          "CHA": -3,
+          "CON": 3,
+          "DEX": -2,
+          "INT": -4,
+          "STR": 1,
+          "WIS": 0
+        },
+        "skill_totals": {},
+        "speed_ft": {
+          "walk": 20
+        }
+      },
+      "rule_adoption": {
+        "basis": "Stormwreck scenario source-specific full block; supplements/corrects compressed local block, not a generic BG3 monster or player class",
+        "local_source_retained": true
+      },
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "DC13 CON+3；成功保留1HP、失败0HP死亡；不能先删实体再补回",
+          "given": "僵尸5HP、无tempHP；非暴击普通钝击实际8伤",
+          "kind": "positive",
+          "when": "伤害将到0"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "无亡者坚韧save，保持0并死亡",
+          "given": "僵尸5HP，8radiant或任一critical伤害将到0",
+          "kind": "negative",
+          "when": "结算"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "CON+3、WIS+0；不是全部0，也不是WIS-2",
+          "given": "僵尸分别作CON与WIS save",
+          "kind": "save_profile",
+          "when": "读取真实模板"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "毒伤0且中毒不挂；两项分别核验，不扩成所有状态免疫",
+          "given": "僵尸受poison伤害且有人试挂poisoned",
+          "kind": "immunity",
+          "when": "统一伤害/状态链"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_PENDING",
+          "expected": "仍1HP；不新掷、不再次扣攻击/slot",
+          "given": "DC13 save成功已落账，本root恢复",
+          "kind": "replay",
+          "when": "重放同damage event"
+        }
+      ],
+      "senses": {
+        "darkvision_ft": 60,
+        "passive_perception": 8
+      },
+      "source_evidence": [
+        {
+          "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+          "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+          "physical_page": 81,
+          "printed_page": 48,
+          "section": "Zombie",
+          "status": "actual PDF text read; relevant two-column pages visually checked separately"
+        },
+        {
+          "observed_on": "2026-10-21",
+          "purpose": "六属性/WIS总save/免疫/猛击/亡者坚韧与原书交叉核对",
+          "section": "Legacy Basic Rules (2014) p161, block only; comments excluded",
+          "url": "https://www.dndbeyond.com/monsters/17077-zombie"
+        }
+      ],
+      "source_refs": [
+        {
+          "bp_b_occurrence_id": "occ.daf233d088b014be34e228abcb9755706a0e3d00d67d0bc491fb393fba83ea62",
+          "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+          "pointer": "/僵尸",
+          "source_path": "packs/stormwreck/statblocks.json",
+          "source_value_canonical": "{\"ac\":8,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"nearest\"},\"attack\":{\"bonus\":3,\"name\":\"猛击\",\"weapon\":\"1d6+1\"},\"behavior\":\"无脑\",\"cr\":\"1/4\",\"hp\":22,\"init\":-2,\"note\":\"溺亡水手；慢、不放弃目标(倒地存活检定)\",\"speed\":20}",
+          "value_fingerprint": "sha256:f77ec45bfd05f6311ac2451ea6a4853be476832f7ae34e9dd9b9b9b45ef2f432"
+        }
+      ],
+      "stage": "SOURCE_BACKED_AUTHOR_TEMPLATE_NOT_MECHANICALLY_INSTALLED",
+      "traits": [
+        {
+          "eligibility": "实际受到非radiant且非critical damage，结算后本将到0HP；若免疫/临时HP使其未到0则不触发",
+          "exceptions": [
+            "radiant伤害或critical直接排除此trait，无CON骰",
+            "混合伤害中的radiant/critical标记须保留到统一零HP替换阶段，不能压成无类型总数后丢失"
+          ],
+          "failure": "保持0HP并按该怪物生存规则死亡",
+          "key": "undead_fortitude",
+          "label": "亡者坚韧",
+          "replay": "同damage event只一次save；恢复必须保留save结果及替换是否消费",
+          "resolution": "CON save，实际总加值+3；DC=5+本次实际damage taken，不是5+伤害骰原值或5+当前剩余HP",
+          "success": "该次到0替换为1HP；不是死后复活/治疗，不抹掉真实受伤/费用/来源",
+          "timing": "damage would reduce this zombie to0; before death/removal is committed"
+        },
+        {
+          "effect": "不需空气、食物、饮水或睡眠；不是所有undead无条件默认，来源为此怪物原书条款",
+          "key": "unusual_nature",
+          "label": "异质天性"
+        }
+      ]
+    }
+  }
+}

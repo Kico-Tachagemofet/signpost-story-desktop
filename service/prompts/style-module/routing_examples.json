@@ -1,0 +1,126 @@
+{
+  "schema": "style-module-routing-examples/1",
+  "status": "static-examples-not-model-results",
+  "cases": [
+    {
+      "id": "ordinary_moment_gpt_actor",
+      "mode": "modular",
+      "actor_model": "gpt-6-astra",
+      "director_model": "deepseek-flash",
+      "presentation": {
+        "schema": "actor-presentation/1",
+        "blocks": [],
+        "scale": "moment",
+        "length": "brief",
+        "narrative_stop": "回应当前动作，把下一步留给玩家。"
+      },
+      "expected": {
+        "base_file": "actor_base.md",
+        "scene_block_ids": [],
+        "actor_adapter_ids": ["gpt_positive_actor"],
+        "director_adapter_ids": []
+      }
+    },
+    {
+      "id": "first_anomalous_arrival_astra_medium",
+      "mode": "modular",
+      "actor_model": "gpt-6-astra",
+      "actor_reasoning_effort": "medium",
+      "director_model": "gpt-6-astra",
+      "director_reasoning_effort": "medium",
+      "presentation": {
+        "schema": "actor-presentation/1",
+        "blocks": ["place_arrival", "anomaly_recognition"],
+        "scale": "scene",
+        "length": "expanded",
+        "narrative_stop": "辨认出最反常的一项空间关系，尚未获得原理解释。"
+      },
+      "expected": {
+        "base_file": "actor_base.md",
+        "scene_block_ids": ["place_arrival", "anomaly_recognition"],
+        "actor_adapter_ids": ["gpt_positive_actor"],
+        "director_adapter_ids": ["gpt_positive_director"]
+      }
+    },
+    {
+      "id": "familiar_place_deepseek",
+      "mode": "modular",
+      "actor_model": "deepseek-flash",
+      "director_model": "deepseek-flash",
+      "presentation": {
+        "schema": "actor-presentation/1",
+        "blocks": ["place_revisit"],
+        "scale": "moment",
+        "length": "brief",
+        "narrative_stop": "看清本次新出现的变化，继续当前行动。"
+      },
+      "expected": {
+        "base_file": "actor_base.md",
+        "scene_block_ids": ["place_revisit"],
+        "actor_adapter_ids": [],
+        "director_adapter_ids": []
+      }
+    },
+    {
+      "id": "relationship_exchange_gpt",
+      "mode": "modular",
+      "actor_model": "gpt-5",
+      "director_model": "gpt-6-astra",
+      "presentation": {
+        "schema": "actor-presentation/1",
+        "blocks": ["relationship_interaction"],
+        "scale": "exchange",
+        "length": "standard",
+        "narrative_stop": "对方回应真实请求，把是否继续谈交给玩家。"
+      },
+      "expected": {
+        "base_file": "actor_base.md",
+        "scene_block_ids": ["relationship_interaction"],
+        "actor_adapter_ids": ["gpt_positive_actor"],
+        "director_adapter_ids": ["gpt_positive_director"]
+      }
+    },
+    {
+      "id": "travel_custom_alias_unmatched",
+      "mode": "modular",
+      "actor_model": "my-private-model-alias",
+      "director_model": "another-private-alias",
+      "presentation": {
+        "schema": "actor-presentation/1",
+        "blocks": ["travel_transition"],
+        "scale": "sequence",
+        "length": "brief",
+        "narrative_stop": "到达已授权的目的地入口。"
+      },
+      "expected": {
+        "base_file": "actor_base.md",
+        "scene_block_ids": ["travel_transition"],
+        "actor_adapter_ids": [],
+        "director_adapter_ids": [],
+        "model_match": "unmatched; do not infer family from provider kind"
+      }
+    }
+  ],
+  "invalid_cases": [
+    {
+      "id": "unknown_block",
+      "blocks": ["sunless_sea"],
+      "reason": "unknown ID is not a filename or alias"
+    },
+    {
+      "id": "exclusive_familiarity",
+      "blocks": ["place_arrival", "place_revisit"],
+      "reason": "same exclusive group"
+    },
+    {
+      "id": "too_many_blocks",
+      "blocks": ["place_arrival", "anomaly_recognition", "investigation"],
+      "reason": "more than two blocks"
+    },
+    {
+      "id": "duplicate_block",
+      "blocks": ["investigation", "investigation"],
+      "reason": "duplicate ID"
+    }
+  ]
+}

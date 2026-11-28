@@ -1,0 +1,15 @@
+{
+  "profile_id": "layered_2d.v1",
+  "scenario_id": "layered_2d_mechanism_training",
+  "title": "二维机关训练场 · 拉杆开门",
+  "source": "Explicit synthetic mechanism authoring sample; actual character bodies, budgets and installed interaction rule are retained.",
+  "layer_heights": {"lower": 0, "upper": 8000},
+  "connections": [],
+  "interactions": [
+    {"interaction_id": "training.pull_lever", "label": "拉动拉杆，打开栅门", "object_id": "training.lever", "door_id": "training.gate", "reach_u": 5000, "desired_state": "open"},
+    {"interaction_id": "training.far_lever", "label": "拉动远处拉杆", "object_id": "training.far_lever", "door_id": "training.gate", "reach_u": 5000, "desired_state": "open"},
+    {"interaction_id": "training.blocked_lever", "label": "拉动墙后拉杆", "object_id": "training.blocked_lever", "door_id": "training.gate", "reach_u": 5000, "desired_state": "open"},
+    {"interaction_id": "training.upper_lever", "label": "拉动上层拉杆", "object_id": "training.upper_lever", "door_id": "training.gate", "reach_u": 5000, "desired_state": "open"},
+    {"interaction_id": "training.hidden_lever", "label": "隐蔽拉杆", "object_id": "training.hidden_lever", "door_id": "training.gate", "reach_u": 5000, "desired_state": "open"}
+  ]
+}

@@ -1,0 +1,502 @@
+{
+  "contract_version": "common-world-adoptions/1",
+  "runtime_version": "2.2.0",
+  "authority": "root.stormwreck-gameplay-batch.20261027",
+  "source_refs": [
+    {
+      "path": "dnd_bridge.py",
+      "sha256": "sha256:24710e24c3772be56c932f069a245814e2456ff4cdcb4ec624db8bcba4df5197",
+      "lines": [
+        {
+          "line": 1049,
+          "text": "def _rest(data, kind):"
+        },
+        {
+          "line": 1050,
+          "text": "    longr = kind != \"short\"; notes = []"
+        },
+        {
+          "line": 1051,
+          "text": "    for name, u in data.get(\"party\", {}).items():"
+        },
+        {
+          "line": 1052,
+          "text": "        mx = int(u.get(\"max\", 0))"
+        },
+        {
+          "line": 1053,
+          "text": "        if longr:"
+        },
+        {
+          "line": 1054,
+          "text": "            if dnd_hub.is_dead(u):                 # T-038 RAW：长休不复活死者——HP/法位/dead 全不动（复活走 /dnd/revive）"
+        },
+        {
+          "line": 1055,
+          "text": "                notes.append(f\"{name} 已死亡·未复活\")"
+        },
+        {
+          "line": 1056,
+          "text": "                continue"
+        },
+        {
+          "line": 1057,
+          "text": "            u[\"hp\"] = mx; u[\"temp_hp\"] = 0; u[\"conditions\"] = {}"
+        },
+        {
+          "line": 1058,
+          "text": "            u.pop(\"concentration\", None); u.pop(\"down\", None); u.pop(\"death\", None)"
+        },
+        {
+          "line": 1059,
+          "text": "            for lv in (u.get(\"slots_max\") or {}):"
+        },
+        {
+          "line": 1060,
+          "text": "                u.setdefault(\"slots\", {})[lv] = u[\"slots_max\"][lv]"
+        },
+        {
+          "line": 1061,
+          "text": "            if u.get(\"bardic\"):"
+        },
+        {
+          "line": 1062,
+          "text": "                u[\"bardic\"][\"left\"] = u[\"bardic\"].get(\"max\", 0)"
+        },
+        {
+          "line": 1063,
+          "text": "            for pd in (u.get(\"pools\") or {}).values():              # Z 棒：长休全部资源池回满（不论 recover 是 short 还是 long）"
+        },
+        {
+          "line": 1064,
+          "text": "                pd[\"left\"] = pd.get(\"max\", 0)"
+        },
+        {
+          "line": 1065,
+          "text": "            if u.get(\"pact\"):                                        # X 棒遗留（Z 棒落地）：长休契约位回满"
+        },
+        {
+          "line": 1066,
+          "text": "                u[\"pact\"][\"left\"] = u[\"pact\"].get(\"max\", 0)"
+        },
+        {
+          "line": 1067,
+          "text": "        else:"
+        },
+        {
+          "line": 1068,
+          "text": "            u[\"hp\"] = min(mx, int(u.get(\"hp\", 0)) + mx // 2)"
+        },
+        {
+          "line": 1069,
+          "text": "            for pd in (u.get(\"pools\") or {}).values():               # Z 棒：短休只回 recover==\"short\" 的池"
+        },
+        {
+          "line": 1070,
+          "text": "                if pd.get(\"recover\") == \"short\":"
+        },
+        {
+          "line": 1071,
+          "text": "                    pd[\"left\"] = pd.get(\"max\", 0)"
+        },
+        {
+          "line": 1072,
+          "text": "            if u.get(\"pact\"):                                        # X 棒遗留（Z 棒落地）：短休契约位回满（邪术师 RAW）"
+        },
+        {
+          "line": 1073,
+          "text": "                u[\"pact\"][\"left\"] = u[\"pact\"].get(\"max\", 0)"
+        },
+        {
+          "line": 1074,
+          "text": "        notes.append(f\"{name} {u['hp']}/{mx}\")"
+        },
+        {
+          "line": 1075,
+          "text": "    if longr:"
+        },
+        {
+          "line": 1076,
+          "text": "        for f in data.get(\"foes\", {}).values():"
+        },
+        {
+          "line": 1077,
+          "text": "            f[\"conditions\"] = {}"
+        },
+        {
+          "line": 1078,
+          "text": "    return notes"
+        },
+        {
+          "line": 1079,
+          "text": ""
+        },
+        {
+          "line": 1080,
+          "text": ""
+        },
+        {
+          "line": 1081,
+          "text": "app = FastAPI(title=\"D&D 模组桥（引擎驱动·不碰救世之塔）\")"
+        },
+        {
+          "line": 1082,
+          "text": "app.add_middleware(CORSMiddleware, allow_origins=[\"*\"], allow_methods=[\"*\"], allow_headers=[\"*\"])"
+        }
+      ]
+    },
+    {
+      "path": "dnd5e.py",
+      "sha256": "sha256:ca128a5bc2c737247d49b160ea147f6cb0cbee2f91a3fd5cda867dc7e4e0d8b5",
+      "lines": [
+        {
+          "line": 80,
+          "text": ""
+        },
+        {
+          "line": 81,
+          "text": "def uses_jiaobei(u):"
+        },
+        {
+          "line": 82,
+          "text": "    \"\"\"该单位的判定是否走茭杯（与攻击同源：attack.mode == 'jiaobei'）。\"\"\""
+        },
+        {
+          "line": 83,
+          "text": "    return (u.get(\"attack\") or {}).get(\"mode\") == \"jiaobei\""
+        },
+        {
+          "line": 84,
+          "text": ""
+        },
+        {
+          "line": 85,
+          "text": "def check_mod(u, key):"
+        },
+        {
+          "line": 86,
+          "text": "    \"\"\"检定修正查表：技能→skills；属性→abilities；劝降→游说(alias)。返回 (mod, 实际key)。查不到→(0, key)。\"\"\""
+        },
+        {
+          "line": 87,
+          "text": "    if not key:"
+        },
+        {
+          "line": 88,
+          "text": "        return 0, key"
+        },
+        {
+          "line": 89,
+          "text": "    skills = u.get(\"skills\") or {}"
+        },
+        {
+          "line": 90,
+          "text": "    if key in skills:"
+        },
+        {
+          "line": 91,
+          "text": "        return int(skills[key]), key"
+        },
+        {
+          "line": 92,
+          "text": "    if key in ABILITIES:"
+        },
+        {
+          "line": 93,
+          "text": "        return int((u.get(\"abilities\") or {}).get(key, 0)), key"
+        },
+        {
+          "line": 94,
+          "text": "    alias = CHECK_ALIAS.get(key)"
+        },
+        {
+          "line": 95,
+          "text": "    if alias and alias in skills:"
+        },
+        {
+          "line": 96,
+          "text": "        return int(skills[alias]), alias"
+        },
+        {
+          "line": 97,
+          "text": "    return 0, key"
+        },
+        {
+          "line": 98,
+          "text": ""
+        },
+        {
+          "line": 99,
+          "text": "def jiaobei_check():"
+        },
+        {
+          "line": 100,
+          "text": "    \"\"\"走一次茭杯检定。Ada 定：圣杯+笑杯=成功、阴杯=失败（二档·DC 不门控）。返回 (cup_cn, success, code)。\"\"\""
+        },
+        {
+          "line": 101,
+          "text": "    code = _jiaobei()"
+        },
+        {
+          "line": 102,
+          "text": "    return CUPS.get(code, code), code != \"YIN_CUP\", code"
+        },
+        {
+          "line": 103,
+          "text": ""
+        },
+        {
+          "line": 104,
+          "text": "def resolve_check(data, actor=\"\", key=\"\", mod=None, dc=None, adv=False, dis=False, kind=\"check\"):"
+        },
+        {
+          "line": 105,
+          "text": "    \"\"\"统一检定/豁免解算（不含激励——激励由 CLI/桥层后加，免双算）。"
+        },
+        {
+          "line": 106,
+          "text": "    kind='check' 且 actor 判定走茭杯(他) → 茭杯二档(DC 仅显示不门控)；豁免(save)一律 d20。"
+        },
+        {
+          "line": 107,
+          "text": "    mod 缺省按 actor+key 查表(check→skills/abilities/劝降；save→saves)。返回 dict。\"\"\""
+        },
+        {
+          "line": 108,
+          "text": "    dnd_hub.assert_graph_write_ready(data)"
+        },
+        {
+          "line": 109,
+          "text": "    u = {}; aname = actor"
+        },
+        {
+          "line": 110,
+          "text": "    if actor:"
+        },
+        {
+          "line": 111,
+          "text": "        ns, k = dnd_hub.find_unit(data, actor)"
+        },
+        {
+          "line": 112,
+          "text": "        if k:"
+        },
+        {
+          "line": 113,
+          "text": "            u = data[ns][k]; aname = k"
+        },
+        {
+          "line": 114,
+          "text": "    dcv = int(dc) if dc is not None else None"
+        },
+        {
+          "line": 115,
+          "text": "    res = {\"actor\": aname, \"key\": key, \"kind\": kind, \"dc\": dcv}"
+        },
+        {
+          "line": 116,
+          "text": "    if kind == \"check\" and u and uses_jiaobei(u):"
+        },
+        {
+          "line": 117,
+          "text": "        cup, ok, _code = jiaobei_check()"
+        },
+        {
+          "line": 118,
+          "text": "        res.update(mode=\"jiaobei\", jiaobei=cup, success=ok)"
+        },
+        {
+          "line": 119,
+          "text": "        return res"
+        },
+        {
+          "line": 120,
+          "text": "    rk = key"
+        },
+        {
+          "line": 121,
+          "text": "    if mod is None:"
+        },
+        {
+          "line": 122,
+          "text": "        if kind == \"check\":"
+        },
+        {
+          "line": 123,
+          "text": "            mod, rk = check_mod(u, key)"
+        },
+        {
+          "line": 124,
+          "text": "        else:"
+        },
+        {
+          "line": 125,
+          "text": "            mod = (u.get(\"saves\") or {}).get(key)"
+        },
+        {
+          "line": 126,
+          "text": "            mod = 0 if mod is None else mod"
+        },
+        {
+          "line": 127,
+          "text": "    res[\"key\"] = rk"
+        },
+        {
+          "line": 128,
+          "text": "    die, detail = _d20(adv, dis)"
+        },
+        {
+          "line": 129,
+          "text": "    total = die + int(mod)"
+        },
+        {
+          "line": 130,
+          "text": "    res.update(mode=\"d20\", d20=die, detail=detail, mod=int(mod), total=total,"
+        },
+        {
+          "line": 131,
+          "text": "               success=(None if dcv is None else total >= dcv))"
+        },
+        {
+          "line": 132,
+          "text": "    return res"
+        },
+        {
+          "line": 133,
+          "text": ""
+        },
+        {
+          "line": 134,
+          "text": ""
+        },
+        {
+          "line": 135,
+          "text": "# ── 符号调色（纯 tone，不碰机制）──"
+        },
+        {
+          "line": 2012,
+          "text": "def _bardic_add(data, bard_name, total):"
+        },
+        {
+          "line": 2013,
+          "text": "    \"\"\"掷激励者的激励骰加进 total，扣一颗。返回 (新total, info|None)。\"\"\""
+        },
+        {
+          "line": 2014,
+          "text": "    ns, k = dnd_hub.find_unit(data, bard_name)"
+        },
+        {
+          "line": 2015,
+          "text": "    if not k:"
+        },
+        {
+          "line": 2016,
+          "text": "        return total, {\"error\": f\"找不到激励者 {bard_name}\"}"
+        },
+        {
+          "line": 2017,
+          "text": "    b = data[ns][k].get(\"bardic\") or {}"
+        },
+        {
+          "line": 2018,
+          "text": "    if int(b.get(\"left\", 0)) <= 0:"
+        },
+        {
+          "line": 2019,
+          "text": "        return total, {\"error\": f\"{k} 没有激励了\"}"
+        },
+        {
+          "line": 2020,
+          "text": "    bd = dice.roll(\"1\" + b.get(\"die\", \"d6\"))[\"total\"]"
+        },
+        {
+          "line": 2021,
+          "text": "    b[\"left\"] = int(b[\"left\"]) - 1"
+        },
+        {
+          "line": 2022,
+          "text": "    return total + bd, {\"bard\": k, \"die\": b.get(\"die\"), \"roll\": bd, \"left\": b[\"left\"]}"
+        },
+        {
+          "line": 2023,
+          "text": ""
+        },
+        {
+          "line": 2024,
+          "text": "def main():"
+        },
+        {
+          "line": 2025,
+          "text": "    args = sys.argv[1:]"
+        },
+        {
+          "line": 2026,
+          "text": "    as_json = \"--json\" in args; args = [a for a in args if a != \"--json\"]"
+        },
+        {
+          "line": 2074,
+          "text": "            if res.get(\"mode\") == \"d20\" and bardic:                 # 激励只加 d20（茭杯无骰可加）"
+        },
+        {
+          "line": 2075,
+          "text": "                nt, binfo = _bardic_add(data, bardic, res[\"total\"]); dnd_hub.save(data)"
+        },
+        {
+          "line": 2076,
+          "text": "                res[\"total\"] = nt"
+        },
+        {
+          "line": 2077,
+          "text": "                if res.get(\"dc\") is not None:"
+        },
+        {
+          "line": 2078,
+          "text": "                    res[\"success\"] = nt >= res[\"dc\"]"
+        },
+        {
+          "line": 2079,
+          "text": "            if binfo:"
+        },
+        {
+          "line": 2080,
+          "text": "                res[\"bardic\"] = binfo"
+        },
+        {
+          "line": 2081,
+          "text": "            if as_json:"
+        }
+      ]
+    }
+  ],
+  "ordinary_operation": {
+    "duration_seconds": 6,
+    "kind": "author_default",
+    "exceptions": "longer explicit source casting time and adopted rest durations remain separate"
+  },
+  "rest": {
+    "short_seconds": 3600,
+    "long_seconds": 28800,
+    "short_hp": "min(max, hp + max//2)",
+    "short_resources": "recover=short pools and pact; no Bard3 slots/bardic",
+    "long_resources": "full HP, slots, bardic, pools and pact for eligible living actors",
+    "survival": "tick first; dead/down cannot be revived by rest; ordinary legal healing can heal down",
+    "legacy_conditions": "eligible long rest clears bare legacy conditions; independent source effects settle by their own source"
+  },
+  "bardic": {
+    "grant_target": "other actual ally within60000u; no existing token",
+    "cost": "bonus_action1 + own shared bardic pool1",
+    "duration": "until_long_rest",
+    "usage": "attack/save actual d20 postroll; ability check explicit preroll use/toggle; consumes token and true source die only",
+    "symbolic": "Ast ability check and attack keep cups unchanged and token unspent",
+    "status": "adopted_source_not_yet_executor"
+  },
+  "song_of_rest": {
+    "minimum_bard_level": 2,
+    "charges": 1,
+    "recovery": "long_rest",
+    "duration_seconds": 6,
+    "time_kind": "author_default",
+    "effects": "actual same short-rest kernel; out of combat and verbal and short-rest-eligible; no extra d6",
+    "status": "adopted_source_not_yet_executor"
+  }
+}

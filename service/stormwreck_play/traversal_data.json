@@ -1,0 +1,3115 @@
+{
+  "schema": "stormwreck-traversal-policy/3",
+  "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+  "legacy_route_directions": 50,
+  "routes": [
+    {
+      "id": "room.A1>room.A2",
+      "from": "room.A1",
+      "to": "room.A2",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 30,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 150,
+      "path_nodes": [
+        "living_gallery",
+        "lower_switchback",
+        "winch_house"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A2>room.A1",
+      "from": "room.A2",
+      "to": "room.A1",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 30,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 150,
+      "path_nodes": [
+        "winch_house",
+        "lower_switchback",
+        "living_gallery"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A1>room.A3",
+      "from": "room.A1",
+      "to": "room.A3",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 39,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 195,
+      "path_nodes": [
+        "living_gallery",
+        "lower_switchback",
+        "winch_house",
+        "dining_hall"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A3>room.A1",
+      "from": "room.A3",
+      "to": "room.A1",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 39,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 195,
+      "path_nodes": [
+        "dining_hall",
+        "winch_house",
+        "lower_switchback",
+        "living_gallery"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A1>room.A4",
+      "from": "room.A1",
+      "to": "room.A4",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 50,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 250,
+      "path_nodes": [
+        "living_gallery",
+        "lower_switchback",
+        "winch_house",
+        "dining_hall",
+        "library"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A4>room.A1",
+      "from": "room.A4",
+      "to": "room.A1",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 50,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 250,
+      "path_nodes": [
+        "library",
+        "dining_hall",
+        "winch_house",
+        "lower_switchback",
+        "living_gallery"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A1>room.A5",
+      "from": "room.A1",
+      "to": "room.A5",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 22,
+          "pointer": "/entries/22/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 72,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 360,
+      "path_nodes": [
+        "living_gallery",
+        "lower_switchback",
+        "winch_house",
+        "dining_hall",
+        "library",
+        "upper_stairs",
+        "temple"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A5>room.A1",
+      "from": "room.A5",
+      "to": "room.A1",
+      "location_id": "dragons_rest",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 13,
+          "pointer": "/entries/13/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 18,
+          "pointer": "/entries/18/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 22,
+          "pointer": "/entries/22/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 72,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 360,
+      "path_nodes": [
+        "temple",
+        "upper_stairs",
+        "library",
+        "dining_hall",
+        "winch_house",
+        "lower_switchback",
+        "living_gallery"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A1>spot.brastos_grave",
+      "from": "room.A1",
+      "to": "spot.brastos_grave",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      },
+      "mode": "walk",
+      "gate": "grave_known",
+      "duration_seconds": 60,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "This version explicitly adopts60seconds each way after the source journal discovery. The source does not give this duration.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "spot.brastos_grave>room.A1",
+      "from": "spot.brastos_grave",
+      "to": "room.A1",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      },
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 60,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "This version explicitly adopts60seconds each way after the source journal discovery. The source does not give this duration.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.B1>room.B2",
+      "from": "room.B1",
+      "to": "room.B2",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 15,
+          "pointer": "/entries/15/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 23,
+          "pointer": "/entries/23/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "low_tide",
+      "duration_seconds": 8,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 40,
+      "path_nodes": [
+        "tide_mouth",
+        "tide_steps",
+        "fungus_south"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": "stormwreck.B2.violet_fungus",
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B2>room.B1",
+      "from": "room.B2",
+      "to": "room.B1",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 15,
+          "pointer": "/entries/15/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 23,
+          "pointer": "/entries/23/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "low_tide",
+      "duration_seconds": 8,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 40,
+      "path_nodes": [
+        "fungus_south",
+        "tide_steps",
+        "tide_mouth"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B2>room.B3",
+      "from": "room.B2",
+      "to": "room.B3",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 25,
+          "pointer": "/entries/25/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 11,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 55,
+      "path_nodes": [
+        "fungus_south",
+        "fungus_pool",
+        "larder_entry"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B3>room.B2",
+      "from": "room.B3",
+      "to": "room.B2",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 25,
+          "pointer": "/entries/25/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 11,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 55,
+      "path_nodes": [
+        "larder_entry",
+        "fungus_pool",
+        "fungus_south"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": "stormwreck.B2.violet_fungus",
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B3>room.B4",
+      "from": "room.B3",
+      "to": "room.B4",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 25,
+          "pointer": "/entries/25/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 9,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 45,
+      "path_nodes": [
+        "larder_entry",
+        "ring_south",
+        "ring_center"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B4>room.B3",
+      "from": "room.B4",
+      "to": "room.B3",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 25,
+          "pointer": "/entries/25/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 9,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 45,
+      "path_nodes": [
+        "ring_center",
+        "ring_south",
+        "larder_entry"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B4>room.B5",
+      "from": "room.B4",
+      "to": "room.B5",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 27,
+          "pointer": "/entries/27/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 8,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 40,
+      "path_nodes": [
+        "ring_center",
+        "sanctuary"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B5>room.B4",
+      "from": "room.B5",
+      "to": "room.B4",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 27,
+          "pointer": "/entries/27/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 8,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 40,
+      "path_nodes": [
+        "sanctuary",
+        "ring_center"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B4>room.B6",
+      "from": "room.B4",
+      "to": "room.B6",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 28,
+          "pointer": "/entries/28/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 14,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 70,
+      "path_nodes": [
+        "ring_center",
+        "crystal_entry",
+        "crystal_core"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": "stormwreck.B6.guards",
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B6>room.B4",
+      "from": "room.B6",
+      "to": "room.B4",
+      "location_id": "seagrow_caves",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 28,
+          "pointer": "/entries/28/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 14,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 70,
+      "path_nodes": [
+        "crystal_core",
+        "crystal_entry",
+        "ring_center"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "arrival_encounter": null,
+      "added_candidate": false,
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.C1>room.C2",
+      "from": "room.C1",
+      "to": "room.C2",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 30,
+          "pointer": "/entries/30/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "fore_stair",
+        "forecastle"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C2>room.C1",
+      "from": "room.C2",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 30,
+          "pointer": "/entries/30/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "forecastle",
+        "fore_stair",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C3",
+      "from": "room.C1",
+      "to": "room.C3",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 31,
+          "pointer": "/entries/31/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "aft_stair",
+        "quarterdeck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C3>room.C1",
+      "from": "room.C3",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 31,
+          "pointer": "/entries/31/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "quarterdeck",
+        "aft_stair",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C4",
+      "from": "room.C1",
+      "to": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 32,
+          "pointer": "/entries/32/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "captain_bar",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "captain_door",
+        "captain_quarters"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": "stormwreck.shipwreck.captain",
+      "added_candidate": false
+    },
+    {
+      "id": "room.C4>room.C1",
+      "from": "room.C4",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 32,
+          "pointer": "/entries/32/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "captain_bar",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "captain_quarters",
+        "captain_door",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C5",
+      "from": "room.C1",
+      "to": "room.C5",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 33,
+          "pointer": "/entries/33/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "galley_door",
+        "galley"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C5>room.C1",
+      "from": "room.C5",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 33,
+          "pointer": "/entries/33/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "galley",
+        "galley_door",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C6",
+      "from": "room.C1",
+      "to": "room.C6",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 34,
+          "pointer": "/entries/34/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "crew_door",
+        "crew_quarters"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C6>room.C1",
+      "from": "room.C6",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 34,
+          "pointer": "/entries/34/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "crew_quarters",
+        "crew_door",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C7",
+      "from": "room.C1",
+      "to": "room.C7",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 35,
+          "pointer": "/entries/35/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "mess_door",
+        "mess_hall"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C7>room.C1",
+      "from": "room.C7",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 35,
+          "pointer": "/entries/35/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "mess_hall",
+        "mess_door",
+        "main_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C4>room.C8",
+      "from": "room.C4",
+      "to": "room.C8",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 36,
+          "pointer": "/entries/36/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "climb",
+      "gate": "floor_hole",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "captain_quarters",
+        "captain_floor_hole",
+        "lower_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": "stormwreck.shipwreck.lower",
+      "added_candidate": false
+    },
+    {
+      "id": "room.C8>room.C4",
+      "from": "room.C8",
+      "to": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 32,
+          "pointer": "/entries/32/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "climb",
+      "gate": "floor_hole",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "lower_deck",
+        "captain_floor_hole",
+        "captain_quarters"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": "stormwreck.shipwreck.captain",
+      "added_candidate": false
+    },
+    {
+      "id": "room.C8>room.C9",
+      "from": "room.C8",
+      "to": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 37,
+          "pointer": "/entries/37/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "swim",
+      "gate": "submerged_stair",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "lower_deck",
+        "hold_stair_surface",
+        "submerged_stair",
+        "hold"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C9>room.C8",
+      "from": "room.C9",
+      "to": "room.C8",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 37,
+          "pointer": "/entries/37/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "mode": "swim",
+      "gate": "submerged_stair",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "hold",
+        "submerged_stair",
+        "hold_stair_surface",
+        "lower_deck"
+      ],
+      "block_code": null,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC.",
+      "arrival_encounter": "stormwreck.shipwreck.lower",
+      "added_candidate": false
+    },
+    {
+      "id": "room.C1>room.C9",
+      "from": "room.C1",
+      "to": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      },
+      "mode": "walk",
+      "gate": "wrong_layer_shortcut",
+      "duration_seconds": null,
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": "SHIP_CONNECTION_UNVERIFIED",
+      "adoption": "The source-map central stair passes C8. Select the actual two-segment stair, not this old direct shortcut.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.C9>room.C1",
+      "from": "room.C9",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      },
+      "mode": "walk",
+      "gate": "wrong_layer_shortcut",
+      "duration_seconds": null,
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": "SHIP_CONNECTION_UNVERIFIED",
+      "adoption": "The source-map central stair passes C8. Select the actual two-segment stair, not this old direct shortcut.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D2>room.D3",
+      "from": "room.D2",
+      "to": "room.D3",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 40,
+          "pointer": "/entries/40/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "ordinary",
+      "duration_seconds": 7,
+      "kind": "author_cost_derived",
+      "movement_cost_ft": 35,
+      "path_nodes": [
+        "rotunda_west",
+        "camp_bridge",
+        "camp_ruins"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored35ft weighted cost / normal5ft per second; not a source measurement or extra balance check.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D3>room.D2",
+      "from": "room.D3",
+      "to": "room.D2",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 40,
+          "pointer": "/entries/40/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "ordinary",
+      "duration_seconds": 7,
+      "kind": "author_cost_derived",
+      "movement_cost_ft": 35,
+      "path_nodes": [
+        "camp_ruins",
+        "camp_bridge",
+        "rotunda_west"
+      ],
+      "block_code": null,
+      "adoption": "Existing authored35ft weighted cost / normal5ft per second; not a source measurement or extra balance check.",
+      "arrival_encounter": "stormwreck.observatory.stirges",
+      "added_candidate": false
+    },
+    {
+      "id": "room.D2>room.D5",
+      "from": "room.D2",
+      "to": "room.D5",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 65,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "device",
+      "gate": "pulley_lift",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "rotunda_lift",
+        "tower_lift"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted current two-PC self/either-end rope operation, player operator; source15ft rise, no source load rating/Strength DC asserted.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D5>room.D2",
+      "from": "room.D5",
+      "to": "room.D2",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 65,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "device",
+      "gate": "pulley_lift",
+      "duration_seconds": 30,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "tower_lift",
+        "rotunda_lift"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted current two-PC self/either-end rope operation, player operator; source15ft rise, no source load rating/Strength DC asserted.",
+      "arrival_encounter": "stormwreck.observatory.stirges",
+      "added_candidate": false
+    },
+    {
+      "id": "room.D3>room.D6",
+      "from": "room.D3",
+      "to": "room.D6",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "unsupported",
+      "gate": "no_direct_route",
+      "duration_seconds": null,
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": "NO_DIRECT_PASSAGE",
+      "adoption": "D3 sees the caved-in wall; physical access is from D5 climb or sea swim plus climb, never this direct edge.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D6>room.D3",
+      "from": "room.D6",
+      "to": "room.D3",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "unsupported",
+      "gate": "no_direct_route",
+      "duration_seconds": null,
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": "NO_DIRECT_PASSAGE",
+      "adoption": "D3 sees the caved-in wall; physical access is from D5 climb or sea swim plus climb, never this direct edge.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D1>room.D2",
+      "from": "room.D1",
+      "to": "room.D2",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 38,
+          "pointer": "/entries/38/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 63,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "bridge_d1",
+      "duration_seconds": 10,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "overlook",
+        "west_bridge",
+        "rotunda"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted10s ordinary crossing while the original key really powers this bridge.",
+      "arrival_encounter": "stormwreck.observatory.stirges",
+      "added_candidate": false
+    },
+    {
+      "id": "room.D2>room.D1",
+      "from": "room.D2",
+      "to": "room.D1",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 38,
+          "pointer": "/entries/38/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 63,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "bridge_d1",
+      "duration_seconds": 10,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "rotunda",
+        "west_bridge",
+        "overlook"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted10s ordinary crossing while the original key really powers this bridge.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D2>room.D4",
+      "from": "room.D2",
+      "to": "room.D4",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 39,
+          "pointer": "/entries/39/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "bridge_d2",
+      "duration_seconds": 10,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "rotunda_southwest",
+        "study_bridge",
+        "study"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted10s ordinary crossing while the original key really powers this bridge.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D4>room.D2",
+      "from": "room.D4",
+      "to": "room.D2",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 39,
+          "pointer": "/entries/39/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "bridge_d2",
+      "duration_seconds": 10,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "study",
+        "study_bridge",
+        "rotunda_southwest"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted10s ordinary crossing while the original key really powers this bridge.",
+      "arrival_encounter": "stormwreck.observatory.stirges",
+      "added_candidate": false
+    },
+    {
+      "id": "room.D5>room.D6",
+      "from": "room.D5",
+      "to": "room.D6",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 66,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "secret_stair",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "tower_center",
+        "conditional_spiral_stair",
+        "library"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted15s only while the actual four-statue stair is open; no remote statue operation.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.D6>room.D5",
+      "from": "room.D6",
+      "to": "room.D5",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 66,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "secret_stair",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "library",
+        "conditional_spiral_stair",
+        "tower_center"
+      ],
+      "block_code": null,
+      "adoption": "Root-adopted15s only while the actual four-statue stair is open; no remote statue operation.",
+      "arrival_encounter": null,
+      "added_candidate": false
+    },
+    {
+      "id": "room.B2>room.B4",
+      "from": "room.B2",
+      "to": "room.B4",
+      "location_id": "seagrow_caves",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 19,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 95,
+      "path_nodes": [
+        "fungus_south",
+        "fungus_pool",
+        "fungus_upper",
+        "ring_south",
+        "ring_center"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.B4>room.B2",
+      "from": "room.B4",
+      "to": "room.B2",
+      "location_id": "seagrow_caves",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 24,
+          "pointer": "/entries/24/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 26,
+          "pointer": "/entries/26/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "myconid_escort",
+      "duration_seconds": 19,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 95,
+      "path_nodes": [
+        "ring_center",
+        "ring_south",
+        "fungus_upper",
+        "fungus_pool",
+        "fungus_south"
+      ],
+      "block_code": null,
+      "arrival_encounter": "stormwreck.B2.violet_fungus",
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      }
+    },
+    {
+      "id": "room.A2>room.A3",
+      "from": "room.A2",
+      "to": "room.A3",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 9,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 45,
+      "path_nodes": [
+        "winch_house",
+        "dining_hall"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A3>room.A2",
+      "from": "room.A3",
+      "to": "room.A2",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 19,
+          "pointer": "/entries/19/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 9,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 45,
+      "path_nodes": [
+        "dining_hall",
+        "winch_house"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A3>room.A4",
+      "from": "room.A3",
+      "to": "room.A4",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 11,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 55,
+      "path_nodes": [
+        "dining_hall",
+        "library"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A4>room.A3",
+      "from": "room.A4",
+      "to": "room.A3",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 20,
+          "pointer": "/entries/20/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 11,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 55,
+      "path_nodes": [
+        "library",
+        "dining_hall"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A4>room.A5",
+      "from": "room.A4",
+      "to": "room.A5",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 22,
+          "pointer": "/entries/22/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 22,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 110,
+      "path_nodes": [
+        "library",
+        "upper_stairs",
+        "temple"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.A5>room.A4",
+      "from": "room.A5",
+      "to": "room.A4",
+      "location_id": "dragons_rest",
+      "added_candidate": true,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 21,
+          "pointer": "/entries/21/content"
+        },
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 22,
+          "pointer": "/entries/22/content"
+        }
+      ],
+      "mode": "walk",
+      "gate": "open",
+      "duration_seconds": 22,
+      "kind": "authoring_movement_cost_time_estimate",
+      "movement_cost_ft": 110,
+      "path_nodes": [
+        "temple",
+        "upper_stairs",
+        "library"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "adoption": "Existing authored cost_ft weighted movement costs / normal indoor 300ft per minute, rounded up to integer seconds. This is this version's time estimate, not book/geometric distance or continuous C collision proof. Existing weights are not multiplied again.",
+      "spatial_source": {
+        "path": "packs/stormwreck/spatial.json",
+        "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+      },
+      "waypoint_semantics": "Public authored waypoints only; intermediate interiors are not automatically entered, visited or interacted with. Existing source gates remain required."
+    },
+    {
+      "id": "room.C1>room.C8",
+      "from": "room.C1",
+      "to": "room.C8",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 36,
+          "pointer": "/entries/36/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": 15,
+      "mode": "walk",
+      "gate": "open",
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "central_stair_upper",
+        "central_stair_lower",
+        "lower_deck"
+      ],
+      "block_code": null,
+      "arrival_encounter": "stormwreck.shipwreck.lower",
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "room.C8>room.C1",
+      "from": "room.C8",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 29,
+          "pointer": "/entries/29/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": 15,
+      "mode": "walk",
+      "gate": "open",
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "lower_deck",
+        "central_stair_lower",
+        "central_stair_upper",
+        "main_deck"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "spot.ship.approach>room.C1",
+      "from": "spot.ship.approach",
+      "to": "room.C1",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 16,
+          "pointer": "/entries/16/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": 30,
+      "mode": "climb",
+      "gate": "rigging",
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "tied_rowboat",
+        "starboard_rigging",
+        "main_deck"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "room.C1>spot.ship.approach",
+      "from": "room.C1",
+      "to": "spot.ship.approach",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 16,
+          "pointer": "/entries/16/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": 30,
+      "mode": "climb",
+      "gate": "rigging",
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "main_deck",
+        "starboard_rigging",
+        "tied_rowboat"
+      ],
+      "block_code": null,
+      "arrival_encounter": null,
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "spot.ship.approach>room.C9",
+      "from": "spot.ship.approach",
+      "to": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 16,
+          "pointer": "/entries/16/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": null,
+      "mode": "swim",
+      "gate": "stern_hole",
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "rowboat",
+        "stern_hole",
+        "hold"
+      ],
+      "block_code": "STERN_SWIM_TIME_REQUIRED",
+      "arrival_encounter": null,
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "room.C9>spot.ship.approach",
+      "from": "room.C9",
+      "to": "spot.ship.approach",
+      "location_id": "cursed_shipwreck",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 16,
+          "pointer": "/entries/16/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "duration_seconds": null,
+      "mode": "swim",
+      "gate": "stern_hole",
+      "kind": "source_incomplete",
+      "movement_cost_ft": null,
+      "path_nodes": [
+        "hold",
+        "stern_hole",
+        "rowboat"
+      ],
+      "block_code": "STERN_SWIM_TIME_REQUIRED",
+      "arrival_encounter": null,
+      "added_candidate": true,
+      "adoption": "Explicit this-version connector time; source proves connection/mode, not this duration. C8 difficult water is included once; no guessed floor height or DC."
+    },
+    {
+      "id": "room.D5>spot.observatory.cavein",
+      "from": "room.D5",
+      "to": "spot.observatory.cavein",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "climb",
+      "gate": "exterior_cavein",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "Root-adopted15s per direction over the source D5+45ft to general D6+30ft exterior; actual climb required, no extra ability DC.",
+      "arrival_encounter": null,
+      "added_candidate": true
+    },
+    {
+      "id": "spot.observatory.cavein>room.D5",
+      "from": "spot.observatory.cavein",
+      "to": "room.D5",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "climb",
+      "gate": "exterior_cavein",
+      "duration_seconds": 15,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "Root-adopted15s per direction over the source D5+45ft to general D6+30ft exterior; actual climb required, no extra ability DC.",
+      "arrival_encounter": null,
+      "added_candidate": true
+    },
+    {
+      "id": "spot.observatory.cavein>room.D6",
+      "from": "spot.observatory.cavein",
+      "to": "room.D6",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "rubble_cleared",
+      "duration_seconds": 6,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "Root-adopted6s threshold after actual clearance; clearing alone does not move the party.",
+      "arrival_encounter": null,
+      "added_candidate": true
+    },
+    {
+      "id": "room.D6>spot.observatory.cavein",
+      "from": "room.D6",
+      "to": "spot.observatory.cavein",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "mode": "walk",
+      "gate": "rubble_cleared",
+      "duration_seconds": 6,
+      "kind": "author_default",
+      "movement_cost_ft": null,
+      "path_nodes": [],
+      "block_code": null,
+      "adoption": "Root-adopted6s threshold after actual clearance; clearing alone does not move the party.",
+      "arrival_encounter": null,
+      "added_candidate": true
+    }
+  ],
+  "movement_contract": "common-party-traversal/1",
+  "timing": {
+    "kind": "authoring_movement_cost_time_estimate",
+    "normal_ft_per_minute": 300,
+    "normal_ft_per_second": 5,
+    "rounding": "ceil integer seconds",
+    "official_rule": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring",
+    "adoption": "Room anchors/path selection and cost_ft weights are authored. Enabled modes are ordinary Hub walking and low-tide B1 walking. Existing weighted costs are not multiplied again; swim/climb and any unknown difficult-terrain cost remain separate pending modes. All movement uses the sole world_clock; unresolved links have no general zero or sixty-second default; only the discovered grave path explicitly adopts60seconds each way."
+  },
+  "entry_encounters": {
+    "seagrow_caves": "stormwreck.B1.octopus"
+  },
+  "encounters": [
+    {
+      "id": "stormwreck.B1.octopus",
+      "location_id": "seagrow_caves",
+      "room_id": "room.B1",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 23,
+        "pointer": "/entries/23/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_spore_servant_octopus",
+          "template_fingerprint": "sha256:8dde91a669041a8da9d89cf9bcefa7bde80b3f03c9408b52a21e46201dc5dfbf",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_spore_servant_octopus.json",
+            "sha256": "82956a8a3744e26efd9dee902ed9e1ab70a45f6062245fe1e198853543654d38"
+          },
+          "count": 1
+        }
+      ],
+      "trigger": "source entry by non-myconid; no tide exemption",
+      "effect": null,
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.B2.violet_fungus",
+      "location_id": "seagrow_caves",
+      "room_id": "room.B2",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 24,
+        "pointer": "/entries/24/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_violet_fungus",
+          "template_fingerprint": "sha256:49cd6b912986def0381a61c5e281a9c6cebd7822ea4d9f92a0487b32ba774751",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_violet_fungus.json",
+            "sha256": "2eff4eed1cc045359ca66b5a9face8111c138cfd1520ce6d9284f5a0b798ac7c"
+          },
+          "count": 1
+        }
+      ],
+      "trigger": "potential close approach in room domain; pending is not an automatic attack/victory",
+      "effect": "myconid_escort",
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.B6.guards",
+      "location_id": "seagrow_caves",
+      "room_id": "room.B6",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_fume_drake",
+          "template_fingerprint": "sha256:39a524223bd27f22dcac5daf3f0257aed23871870ec74e0c53b297e28d1f275b",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_fume_drake.json",
+            "sha256": "4fe6e231266da74edf11d65f614c1f10ea413585a04ee472f9ee953252480ac9"
+          },
+          "count": 2
+        }
+      ],
+      "trigger": "source crystal-cave arrival",
+      "effect": "B6_guards_cleared",
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.shipwreck.captain",
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C4",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_zombie_2014",
+          "template_fingerprint": "sha256:2cc41fa0656e1615ac448f73865a19e2fd15cb18d49c14fc4f5efe493b9e6bf4",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_zombie_2014.json",
+            "sha256": "2a0dc7b7246e5da8c345dd87e83c5535220861f746a26560a7c3ea5714873e91"
+          },
+          "count": 2
+        }
+      ],
+      "trigger": "source room arrival",
+      "effect": null,
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.shipwreck.lower",
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C8",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 36,
+        "pointer": "/entries/36/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_zombie_2014",
+          "template_fingerprint": "sha256:2cc41fa0656e1615ac448f73865a19e2fd15cb18d49c14fc4f5efe493b9e6bf4",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_zombie_2014.json",
+            "sha256": "2a0dc7b7246e5da8c345dd87e83c5535220861f746a26560a7c3ea5714873e91"
+          },
+          "count": 1
+        },
+        {
+          "template_key": "stormwreck_ghoul",
+          "template_fingerprint": "sha256:8085630ff47aade76efe74565bc6799ba2f30506d30f8e2c305e0b724e200145",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_ghoul.json",
+            "sha256": "4820a11801c4ebfb7268e13dd412201a17370d482ee5acb47bed65967fb3d7ba"
+          },
+          "count": 1
+        }
+      ],
+      "trigger": "source room arrival",
+      "effect": null,
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.shipwreck.harpy",
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C1",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content"
+      },
+      "roster": [
+        {
+          "template_key": "stormwreck_harpy",
+          "template_fingerprint": "sha256:620fcfe3fd6c51b4d67a218d67b583a42570f6b8764a595fead4c343fd69f44a",
+          "source": {
+            "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_harpy.json",
+            "sha256": "647b1da1fa6bde6c4cdac246cb71c8ade507d8068714f9c80aa77e61a24d2d0b"
+          },
+          "count": 1
+        }
+      ],
+      "trigger": "after finding chest then surfacing toC8, only visible C1 handoff",
+      "effect": "harpy_resolved",
+      "count_source": {
+        "path": "packs/stormwreck/encounters.json",
+        "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+      }
+    },
+    {
+      "id": "stormwreck.observatory.stirges",
+      "location_id": "clifftop",
+      "room_id": "room.D2",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 39,
+          "pointer": "/entries/39/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "trigger": "source-defined first rotunda entry; six stirges turn toward PC while two remain with Mek/Minn",
+      "roster": [
+        {
+          "template_key": "stormwreck_stirge",
+          "template_fingerprint": "sha256:b3a2338d6b5c4577f2bd1e22ea570777e9562293733b18577ab7e77556717bde",
+          "count": 8,
+          "source_path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_stirge.json",
+          "source_sha256": "ca2cf5d9c2e9f22be2816ab11805e6154d91bd1561714d1f2c52d0d279d70646"
+        }
+      ],
+      "third_party": [
+        {
+          "actor_id": "D2.Mek",
+          "npc_ref": "npc.mek",
+          "source_variant": "winged_kobold",
+          "faction": "independent_kobolds",
+          "foe_of_PC": false
+        },
+        {
+          "actor_id": "D2.Minn",
+          "npc_ref": "npc.minn",
+          "source_variant": "winged_kobold",
+          "faction": "independent_kobolds",
+          "foe_of_PC": false
+        }
+      ],
+      "initial_attention": {
+        "PC": [
+          "D2.stirge.0",
+          "D2.stirge.1",
+          "D2.stirge.2",
+          "D2.stirge.3",
+          "D2.stirge.4",
+          "D2.stirge.5"
+        ],
+        "Mek_and_Minn": [
+          "D2.stirge.6",
+          "D2.stirge.7"
+        ]
+      },
+      "effect": "observatory.D2.stirges_resolved",
+      "runtime_required_code": "D2_ENCOUNTER_RUNTIME_REQUIRED",
+      "consumer_frontier": "actual third-party survival, target ownership and post-combat relation producer is not yet installed"
+    }
+  ],
+  "pending": [
+    {
+      "id": "actual_movement_producer",
+      "code": "TRAVERSAL_CAPABILITY_REQUIRED",
+      "detail": "C currently has no published walk/swim/climb producer; action capability is insufficient."
+    },
+    {
+      "id": "legitimate_nonvictory",
+      "code": "ENCOUNTER_RESOLUTION_REQUIRED",
+      "detail": "Future real escape/peace results must retain a handled-but-present threat; this consumer does not label them cleared."
+    },
+    {
+      "id": "captain_force_check",
+      "code": "DOOR_RESULT_REQUIRED",
+      "detail": "SourcePDF57 requires real DC10 Strength ability check, producer not yet connected; inner unbar and hole route are separate."
+    },
+    {
+      "id": "stern_swim_time",
+      "code": "STERN_SWIM_TIME_REQUIRED",
+      "detail": "Source proves entry, exact duration not yet adopted; central-stair route remains available."
+    },
+    {
+      "id": "suffocation_world_tick",
+      "code": "WORLD_TICK_REQUIRED",
+      "detail": "No new drowning timer/DC; actual C world/conditions must honor return to stairs for air. This consumer does not implement physiology."
+    }
+  ],
+  "extra_points": [
+    {
+      "id": "spot.ship.approach",
+      "name": "罗盘玫瑰号船边",
+      "location_id": "cursed_shipwreck",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content"
+      },
+      "visibility": "discovered"
+    },
+    {
+      "id": "spot.observatory.cavein",
+      "name": "塔下坍塌口",
+      "location_id": "clifftop",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ],
+      "visibility": "secret"
+    }
+  ],
+  "extra_objects": [
+    {
+      "id": "object.C4.door",
+      "name": "船长室门杠",
+      "room_id": "room.C4",
+      "visibility": "discovered",
+      "public_text": "船长室门从这一侧被木杠顶住；可以明确取下门杠。",
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content"
+      }
+    },
+    {
+      "id": "object.D2.west_key_socket",
+      "name": "西侧桥锚凹槽",
+      "room_id": "room.D2",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "西侧两尊龙像的基座也有六角凹槽，朝向崖边平台。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 39,
+          "pointer": "/entries/39/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 64,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ]
+    },
+    {
+      "id": "object.D3.cavein_view",
+      "name": "塔下的坍塌墙口",
+      "room_id": "room.D3",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "从这里能望见高塔下方的一处塌墙口；这里没有桥直接通向那里。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 40,
+          "pointer": "/entries/40/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 63,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ]
+    },
+    {
+      "id": "object.observatory.rubble",
+      "name": "堵住塔下入口的碎石",
+      "room_id": "spot.observatory.cavein",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "碎石堵住了塔下墙口，可以实际清理；进入室内是另一次通行。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 67,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ]
+    },
+    {
+      "id": "object.D2.lift",
+      "name": "通往高塔的滑轮升降",
+      "room_id": "room.D2",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "简易滑轮装置通向高出圆厅十五英尺的主塔；升降操作由你明确执行。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 65,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ]
+    },
+    {
+      "id": "object.D5.lift",
+      "name": "返回圆厅的滑轮升降",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "滑轮升降可以返回下方圆厅；下方与这里相差十五英尺。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 42,
+          "pointer": "/entries/42/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 65,
+          "kind": "source_text_observation_no_media_copy"
+        }
+      ]
+    },
+    {
+      "id": "object.D5.cavein_view",
+      "name": "塔下的外侧墙口",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "塔下外壁有一处被碎石封住的墙口；接近它要沿真实外壁攀下。",
+      "take": null,
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 43,
+          "pointer": "/entries/43/content"
+        },
+        {
+          "path": "original_source_pdf",
+          "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 66,
+          "kind": "source_fixed_exterior_access_observation"
+        }
+      ]
+    }
+  ],
+  "site_entries": {
+    "cursed_shipwreck": "spot.ship.approach"
+  },
+  "operations": [
+    {
+      "id": "door.C4.unbar",
+      "action_id": "object.unbar",
+      "target_id": "object.C4.door",
+      "from": "room.C4",
+      "to": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "duration_seconds": 6,
+      "mode": "interaction",
+      "gate": "inside_only",
+      "source": [
+        {
+          "path": "packs/stormwreck/worldbook.json",
+          "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+          "uid": 32,
+          "pointer": "/entries/32/content"
+        },
+        {
+          "path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+          "sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+          "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+          "physical_page": 58,
+          "kind": "private_source_map_observation_no_raster_publication"
+        }
+      ],
+      "kind": "author_default",
+      "path_nodes": [],
+      "arrival_encounter": null,
+      "block_code": null,
+      "adoption": "Explicit6-second internal unbar operation; no room movement, Strength roll or resource restoration."
+    }
+  ],
+  "source_pdf": {
+    "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+    "physical_pages": [
+      56,
+      57,
+      58,
+      59
+    ],
+    "map_path": "authoring/stormwreck/combat_v1/evidence/private-source/compass_rose-p58.png",
+    "map_sha256": "198ac5a042fc5cfe12826633681d83d725bbfe06091407ff4a114d70c97747b1",
+    "captain_force": {
+      "ability": "STR",
+      "dc": 10,
+      "kind": "ability_check",
+      "physical_page": 57,
+      "producer": "actual_C_check_required"
+    },
+    "counts_adoption": "Use current pack captain2zombies and lower1zombie+1ghoul. PDF 2nd-level expansion is documented, not automatically applied.",
+    "terrain_adoption": "PDF58 makes whole C8 difficult; fixed connector times include it once, without inferring geometry."
+  },
+  "observatory": {
+    "key_groups": {
+      "object.D1.key_socket": "west",
+      "object.D2.west_key_socket": "west",
+      "object.D2.key_socket": "study"
+    },
+    "key_seconds": 6,
+    "statue_seconds": 6,
+    "lift_seconds": 30,
+    "lift_party_limit": 2,
+    "lift_operator": "current_player_actor",
+    "solo_clear_seconds": 1800,
+    "assisted_clear_seconds": 900,
+    "quiet_multiplier": 2,
+    "quiet_dc": 14,
+    "stair_target_semantics": "southeast_floor_target_sector",
+    "source_constellation": "Dragon of Dawn",
+    "unimplemented_actual_sources": [
+      "world_check",
+      "companion_assistance",
+      "friendly_winged_kobold_key_transfer"
+    ],
+    "source_bound_frontiers": [
+      {
+        "id": "D2_stirges",
+        "source": [
+          {
+            "path": "packs/stormwreck/worldbook.json",
+            "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+            "uid": 39,
+            "pointer": "/entries/39/content"
+          },
+          {
+            "path": "original_source_pdf",
+            "sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+            "physical_page": 64,
+            "kind": "source_text_observation_no_media_copy"
+          }
+        ],
+        "detail": "Source8stirges,6PC/2kobold initial attention; precise C encounter/factions need an explicit content adoption, not silently generated."
+      }
+    ],
+    "D2_encounter_id": "stormwreck.observatory.stirges",
+    "D2_pending_fact": "observatory.D2.pending",
+    "external_climb_seconds": 15,
+    "cleared_threshold_seconds": 6
+  }
+}

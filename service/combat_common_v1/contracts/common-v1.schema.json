@@ -1,0 +1,2344 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dnd:common-combat:1",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/CommonActionFrame"
+    },
+    {
+      "$ref": "#/$defs/CommonActionIntent"
+    },
+    {
+      "$ref": "#/$defs/CommonActionPreview"
+    },
+    {
+      "$ref": "#/$defs/CommonActionReceipt"
+    },
+    {
+      "$ref": "#/$defs/CommonBudgetContext"
+    },
+    {
+      "$ref": "#/$defs/CommonBudgetQuote"
+    },
+    {
+      "$ref": "#/$defs/CommonClockState"
+    },
+    {
+      "$ref": "#/$defs/CommonCombatEvent"
+    },
+    {
+      "$ref": "#/$defs/CommonCombatState"
+    },
+    {
+      "$ref": "#/$defs/CommonContinuationFrame"
+    },
+    {
+      "$ref": "#/$defs/CommonDamageResolution"
+    },
+    {
+      "$ref": "#/$defs/CommonEffect"
+    },
+    {
+      "$ref": "#/$defs/CommonEventTransaction"
+    },
+    {
+      "$ref": "#/$defs/CommonNarrativeSpatialFacts"
+    },
+    {
+      "$ref": "#/$defs/CommonPublicSpatialPlan"
+    },
+    {
+      "$ref": "#/$defs/CommonPublicView"
+    },
+    {
+      "$ref": "#/$defs/CommonReactionResponse"
+    },
+    {
+      "$ref": "#/$defs/CommonReactionResponseReceipt"
+    },
+    {
+      "$ref": "#/$defs/CommonReactionWindow"
+    },
+    {
+      "$ref": "#/$defs/CommonSpatialCursor"
+    },
+    {
+      "$ref": "#/$defs/CommonSpatialIdentity"
+    },
+    {
+      "$ref": "#/$defs/CommonSpatialPlan"
+    },
+    {
+      "$ref": "#/$defs/CommonSpatialState"
+    },
+    {
+      "$ref": "#/$defs/CommonTurnState"
+    }
+  ],
+  "$defs": {
+    "CommonActionFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "context",
+        "contract_version",
+        "cursor",
+        "facts",
+        "frame_id",
+        "intent",
+        "kind",
+        "operation",
+        "outcome",
+        "paid_costs",
+        "parent_frame_id",
+        "parent_window_id",
+        "phase",
+        "processed_event_ids",
+        "root_action_id",
+        "step",
+        "waiting_boundary"
+      ],
+      "properties": {
+        "frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "parent_frame_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "facts": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "waiting_boundary": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "CommonActionFrame"
+        },
+        "operation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "processed_event_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "context": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "paid_costs": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "intent": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "parent_window_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "succeeded",
+                "interrupted"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonActionIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "choices",
+        "contract_version",
+        "definition_id",
+        "definition_version",
+        "expected_revision",
+        "kind",
+        "movement",
+        "order",
+        "request_id",
+        "rules",
+        "scene_revision",
+        "scope",
+        "target",
+        "turn_token"
+      ],
+      "properties": {
+        "scene_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "target": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "order": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "movement": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "definition_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "turn_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "choices": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "definition_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonActionIntent"
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonActionPreview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area",
+        "based_on_revision",
+        "budget_quote",
+        "check_methods",
+        "contract_version",
+        "costs",
+        "definition_id",
+        "identity",
+        "intent_fingerprint",
+        "kind",
+        "known_risks",
+        "legal",
+        "legal_object_ids",
+        "legal_target_ids",
+        "missing_choices",
+        "preview_id",
+        "reasons",
+        "side_effects",
+        "spatial_plan"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "costs": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "area": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "missing_choices": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "preview_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "budget_quote": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legal": {
+          "type": "boolean"
+        },
+        "known_risks": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "kind": {
+          "const": "CommonActionPreview"
+        },
+        "intent_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "legal_object_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "reasons": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "legal_target_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "definition_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "check_methods": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "spatial_plan": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "side_effects": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonActionReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "budget_quote",
+        "continuation_stack",
+        "contract_version",
+        "event_range",
+        "executed_phases",
+        "intent",
+        "kind",
+        "outcome",
+        "paid_costs",
+        "pending_window_ids",
+        "request_fingerprint",
+        "revision",
+        "roll_refs",
+        "spatial_plan",
+        "status"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "paid_costs": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "event_range": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "continuation_stack": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "budget_quote": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pending_window_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "executed_phases": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "roll_refs": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "intent": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "kind": {
+          "const": "CommonActionReceipt"
+        },
+        "spatial_plan": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonBudgetContext": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "based_on_revision",
+        "budget",
+        "context_id",
+        "contract_version",
+        "item_resources",
+        "kind",
+        "movement_profile",
+        "movement_speed_u",
+        "path",
+        "path_request",
+        "proof",
+        "rules",
+        "scene_identity",
+        "scope",
+        "slot_resources"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "scene_identity": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "path": {
+          "type": "null"
+        },
+        "path_request": {
+          "type": "null"
+        },
+        "slot_resources": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "budget": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "proof": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "item_resources": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "movement_speed_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "kind": {
+          "const": "CommonBudgetContext"
+        },
+        "movement_profile": {
+          "type": "null"
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonBudgetQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "based_on_revision",
+        "bindings",
+        "budget_fingerprint",
+        "context_fingerprint",
+        "contract_version",
+        "definition_content_fingerprint",
+        "definition_id",
+        "definition_version",
+        "intent_fingerprint",
+        "interpreter",
+        "kind",
+        "path_fingerprint",
+        "quote_fingerprint",
+        "quote_id",
+        "rules",
+        "scene_identity",
+        "scope",
+        "turn_token"
+      ],
+      "properties": {
+        "path_fingerprint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scene_identity": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "turn_token": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "interpreter": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "definition_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "budget_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "context_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "intent_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "bindings": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "kind": {
+          "const": "CommonBudgetQuote"
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "definition_content_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "quote_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "quote_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "definition_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonClockState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "elapsed_ms",
+        "kind",
+        "round_duration_ms",
+        "rules",
+        "scope",
+        "slices"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "slices": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "round_duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "kind": {
+          "const": "CommonClockState"
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonCombatEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "event_id",
+        "kind",
+        "payload",
+        "request_id",
+        "root_action_id",
+        "rules",
+        "scope",
+        "seq"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "payload": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonCombatEvent"
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonCombatState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_inputs",
+        "actor_origins",
+        "actors",
+        "budget_history",
+        "budget_origins",
+        "clock",
+        "combat",
+        "command_records",
+        "contract_version",
+        "cost_contexts",
+        "damage_resolutions",
+        "effects",
+        "events",
+        "execution_profile",
+        "format_version",
+        "frame_history",
+        "frames",
+        "initial_resource_import",
+        "kind",
+        "narrative_generation_id",
+        "pending_turn_hooks",
+        "presentations",
+        "random_facts",
+        "reaction_policies",
+        "receipts",
+        "recovery_status",
+        "responses",
+        "revision",
+        "round_first_seq",
+        "rules",
+        "scope",
+        "spatial",
+        "windows"
+      ],
+      "properties": {
+        "effects": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "budget_history": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "frames": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "random_facts": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "windows": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "actors": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "cost_contexts": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "presentations": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "receipts": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "format_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "pending_turn_hooks": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "execution_profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "action_inputs": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "kind": {
+          "const": "CommonCombatState"
+        },
+        "command_records": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "spatial": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "damage_resolutions": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "initial_resource_import": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "clock": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "narrative_generation_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recovery_status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "actor_origins": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "round_first_seq": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "frame_history": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "combat": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "responses": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "reaction_policies": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "budget_origins": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonContinuationFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "contract_version",
+        "cursor",
+        "frame_id",
+        "kind",
+        "parent_frame_id",
+        "phase",
+        "processed_event_ids",
+        "root_action_id"
+      ],
+      "properties": {
+        "frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "processed_event_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "parent_frame_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "cursor": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonContinuationFrame"
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonDamageResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "amount",
+        "attack_roll_ref",
+        "contract_version",
+        "critical",
+        "damage_id",
+        "damage_roll_ref",
+        "damage_type",
+        "event_id",
+        "hp_after",
+        "hp_before",
+        "kind",
+        "raw_amount",
+        "request_id",
+        "root_action_id",
+        "source_actor_id",
+        "target_id",
+        "temp_after",
+        "temp_before",
+        "weapon"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "hp_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "source_actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "temp_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "attack_roll_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "weapon": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "damage_roll_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "critical": {
+          "type": "boolean"
+        },
+        "raw_amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "kind": {
+          "const": "CommonDamageResolution"
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "temp_before": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "hp_after": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "damage_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "damage_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonEffect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied_event_id",
+        "condition",
+        "contract_version",
+        "effect_id",
+        "expires_elapsed_ms",
+        "kind",
+        "remaining_turns",
+        "removed_event_id",
+        "source_actor_id",
+        "source_fingerprint",
+        "source_ref",
+        "status",
+        "target_id"
+      ],
+      "properties": {
+        "expires_elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "source_actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "effect_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "removed_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "remaining_turns": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "applied_event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "source_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonEffect"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonEventTransaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "after_fingerprint",
+        "before_fingerprint",
+        "budget_fingerprints",
+        "committed_revision",
+        "contract_version",
+        "events",
+        "expected_revision",
+        "kind",
+        "receipt_after",
+        "request_id",
+        "root_action_id",
+        "rules",
+        "scope",
+        "spatial_fingerprint",
+        "transaction_id"
+      ],
+      "properties": {
+        "before_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "after_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "budget_fingerprints": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "committed_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "transaction_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "receipt_after": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "CommonEventTransaction"
+        },
+        "spatial_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonNarrativeSpatialFacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "entities",
+        "geometry_omitted",
+        "kind",
+        "knowledge_revision",
+        "observer_id",
+        "profile_id",
+        "regions",
+        "relations",
+        "units_per_ft"
+      ],
+      "properties": {
+        "entities": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "relations": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "knowledge_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "units_per_ft": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "observer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "regions": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "geometry_omitted": {
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "CommonNarrativeSpatialFacts"
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonPublicSpatialPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "distance_u",
+        "identity",
+        "kind",
+        "known_boundaries",
+        "map_path",
+        "movement_cost_u",
+        "plan_fingerprint",
+        "profile_id"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "plan_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "map_path": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_boundaries": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "movement_cost_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "kind": {
+          "const": "CommonPublicSpatialPlan"
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonPublicView": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "combat_id",
+        "contract_version",
+        "kind",
+        "knowledge",
+        "known_spells",
+        "map_display",
+        "mechanical_log",
+        "observer_id",
+        "own_body",
+        "own_budget",
+        "participants",
+        "pending_options",
+        "phase",
+        "read_gate",
+        "revision",
+        "round",
+        "scope",
+        "selected_actor_id",
+        "selection_authority",
+        "spatial",
+        "spatial_profile",
+        "stage"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "own_body": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "selection_authority": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mechanical_log": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "combat_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "observer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "selected_actor_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spatial_profile": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "own_budget": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "knowledge": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "kind": {
+          "const": "CommonPublicView"
+        },
+        "spatial": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "read_gate": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "map_display": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "participants": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "pending_options": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "known_spells": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonReactionResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "decision",
+        "expected_revision",
+        "kind",
+        "option_id",
+        "responder_id",
+        "response_id",
+        "root_action_id",
+        "window_id"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "responder_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "option_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "response_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonReactionResponse"
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonReactionResponseReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "child_action_id",
+        "contract_version",
+        "event_id",
+        "kind",
+        "response",
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "response": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "kind": {
+          "const": "CommonReactionResponseReceipt"
+        },
+        "child_action_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonReactionWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closed_event_id",
+        "continuation_frame_id",
+        "contract_version",
+        "kind",
+        "opened_event_id",
+        "responders",
+        "root_action_id",
+        "rules",
+        "scope",
+        "selected_response",
+        "status",
+        "trigger",
+        "window_id"
+      ],
+      "properties": {
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "trigger": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "root_action_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "closed_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "continuation_frame_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "window_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "selected_response": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "opened_event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "responders": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "kind": {
+          "const": "CommonReactionWindow"
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonSpatialCursor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_fingerprint",
+        "contract_version",
+        "cursor_fingerprint",
+        "distance_u",
+        "kind",
+        "map_cursor",
+        "movement_spent_u",
+        "plan_fingerprint",
+        "processed_boundary_event_ids",
+        "profile_id",
+        "request_id",
+        "scope"
+      ],
+      "properties": {
+        "processed_boundary_event_ids": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "cursor_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "plan_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "map_cursor": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "movement_spent_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "checkpoint_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonSpatialCursor"
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonSpatialIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "kind",
+        "knowledge_revision",
+        "observer_id",
+        "profile_id",
+        "rules",
+        "scene_revision",
+        "scope",
+        "source_fingerprint",
+        "spatial_fingerprint"
+      ],
+      "properties": {
+        "scene_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "knowledge_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "observer_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "source_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonSpatialIdentity"
+        },
+        "spatial_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonSpatialPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "authority_before",
+        "boundaries",
+        "command",
+        "contract_version",
+        "distance_u",
+        "kind",
+        "map_path",
+        "movement_cost_u",
+        "plan_fingerprint",
+        "profile_id",
+        "public_identity",
+        "request_id",
+        "scene_revision",
+        "scope",
+        "source_fingerprint",
+        "target_id"
+      ],
+      "properties": {
+        "scene_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "plan_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "public_identity": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "map_path": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authority_before": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "boundaries": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "kind": {
+          "const": "CommonSpatialPlan"
+        },
+        "distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "movement_cost_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "source_fingerprint": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "command": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonSpatialState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "authority",
+        "contract_version",
+        "kind",
+        "map_runtime",
+        "movement_records",
+        "profile_id",
+        "revision",
+        "scope",
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "movement_records": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "kind": {
+          "const": "CommonSpatialState"
+        },
+        "profile_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "map_runtime": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "authority": {
+          "oneOf": [
+            {
+              "type": "object",
+              "maxProperties": 100000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    },
+    "CommonTurnState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active_group_id",
+        "budgets",
+        "combat_id",
+        "contract_version",
+        "kind",
+        "participants",
+        "pending_root_action_id",
+        "phase",
+        "round",
+        "round_read_gate",
+        "rules",
+        "scope",
+        "selected_actor_id",
+        "selection_authority",
+        "shared_groups"
+      ],
+      "properties": {
+        "active_group_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scope": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "participants": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "contract_version": {
+          "const": "common-combat/1"
+        },
+        "selection_authority": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "round_read_gate": {
+          "type": "object",
+          "maxProperties": 100000
+        },
+        "combat_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "shared_groups": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "selected_actor_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budgets": {
+          "type": "array",
+          "maxItems": 100000
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000000
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "kind": {
+          "const": "CommonTurnState"
+        },
+        "pending_root_action_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rules": {
+          "type": "object",
+          "maxProperties": 100000
+        }
+      },
+      "x-semantic-owner": "combat_common_v1.validation plus owning source/replay validator"
+    }
+  }
+}

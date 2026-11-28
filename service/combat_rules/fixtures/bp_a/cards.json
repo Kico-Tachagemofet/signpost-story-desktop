@@ -1,0 +1,1202 @@
+{
+  "status": "contract_examples_only_not_budget_engine_or_live_proof",
+  "move_attack_bonus_move": {
+    "steps": [
+      "start",
+      "move 10ft",
+      "attack (main action spent)",
+      "bonus action",
+      "move 15ft"
+    ],
+    "budget_snapshots": [
+      {
+        "kind": "TurnBudget",
+        "contract_version": "1.2.0",
+        "actor_id": "hero",
+        "turn_token": "hero.round1",
+        "round": 1,
+        "phase": "active",
+        "start_hook_event_id": "hero.start",
+        "end_hook_event_id": null,
+        "grants": [
+          {
+            "grant_id": "hero.main",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "action",
+            "stacking_key": "hero.main",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.bonus",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "bonus_action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "hero.bonus",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.reaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "reaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "reaction",
+            "stacking_key": "hero.reaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.move",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "movement",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "movement",
+            "stacking_key": "hero.move",
+            "capacity": 30000,
+            "remaining": 30000,
+            "eligibility": "movement_only",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.interaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "interaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "interaction",
+            "stacking_key": "hero.interaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.fast_hands",
+            "resource": {
+              "namespace": "subclass.thief",
+              "resource_id": "bonus_action",
+              "source_scope": "subclass",
+              "source_instance_id": "thief.hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "bonus.thief.fast_hands",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          }
+        ],
+        "attack_sequences": [],
+        "limits": []
+      },
+      {
+        "kind": "TurnBudget",
+        "contract_version": "1.2.0",
+        "actor_id": "hero",
+        "turn_token": "hero.round1",
+        "round": 1,
+        "phase": "active",
+        "start_hook_event_id": "hero.start",
+        "end_hook_event_id": null,
+        "grants": [
+          {
+            "grant_id": "hero.main",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "action",
+            "stacking_key": "hero.main",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.bonus",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "bonus_action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "hero.bonus",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.reaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "reaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "reaction",
+            "stacking_key": "hero.reaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.move",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "movement",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "movement",
+            "stacking_key": "hero.move",
+            "capacity": 30000,
+            "remaining": 20000,
+            "eligibility": "movement_only",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.interaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "interaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "interaction",
+            "stacking_key": "hero.interaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.fast_hands",
+            "resource": {
+              "namespace": "subclass.thief",
+              "resource_id": "bonus_action",
+              "source_scope": "subclass",
+              "source_instance_id": "thief.hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "bonus.thief.fast_hands",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          }
+        ],
+        "attack_sequences": [],
+        "limits": []
+      },
+      {
+        "kind": "TurnBudget",
+        "contract_version": "1.2.0",
+        "actor_id": "hero",
+        "turn_token": "hero.round1",
+        "round": 1,
+        "phase": "active",
+        "start_hook_event_id": "hero.start",
+        "end_hook_event_id": null,
+        "grants": [
+          {
+            "grant_id": "hero.main",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "action",
+            "stacking_key": "hero.main",
+            "capacity": 1,
+            "remaining": 0,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.bonus",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "bonus_action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "hero.bonus",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.reaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "reaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "reaction",
+            "stacking_key": "hero.reaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.move",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "movement",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "movement",
+            "stacking_key": "hero.move",
+            "capacity": 30000,
+            "remaining": 20000,
+            "eligibility": "movement_only",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.interaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "interaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "interaction",
+            "stacking_key": "hero.interaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.fast_hands",
+            "resource": {
+              "namespace": "subclass.thief",
+              "resource_id": "bonus_action",
+              "source_scope": "subclass",
+              "source_instance_id": "thief.hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "bonus.thief.fast_hands",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          }
+        ],
+        "attack_sequences": [],
+        "limits": []
+      },
+      {
+        "kind": "TurnBudget",
+        "contract_version": "1.2.0",
+        "actor_id": "hero",
+        "turn_token": "hero.round1",
+        "round": 1,
+        "phase": "active",
+        "start_hook_event_id": "hero.start",
+        "end_hook_event_id": null,
+        "grants": [
+          {
+            "grant_id": "hero.main",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "action",
+            "stacking_key": "hero.main",
+            "capacity": 1,
+            "remaining": 0,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.bonus",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "bonus_action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "hero.bonus",
+            "capacity": 1,
+            "remaining": 0,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.reaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "reaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "reaction",
+            "stacking_key": "hero.reaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.move",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "movement",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "movement",
+            "stacking_key": "hero.move",
+            "capacity": 30000,
+            "remaining": 20000,
+            "eligibility": "movement_only",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.interaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "interaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "interaction",
+            "stacking_key": "hero.interaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.fast_hands",
+            "resource": {
+              "namespace": "subclass.thief",
+              "resource_id": "bonus_action",
+              "source_scope": "subclass",
+              "source_instance_id": "thief.hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "bonus.thief.fast_hands",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          }
+        ],
+        "attack_sequences": [],
+        "limits": []
+      },
+      {
+        "kind": "TurnBudget",
+        "contract_version": "1.2.0",
+        "actor_id": "hero",
+        "turn_token": "hero.round1",
+        "round": 1,
+        "phase": "active",
+        "start_hook_event_id": "hero.start",
+        "end_hook_event_id": null,
+        "grants": [
+          {
+            "grant_id": "hero.main",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "action",
+            "stacking_key": "hero.main",
+            "capacity": 1,
+            "remaining": 0,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.bonus",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "bonus_action",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "hero.bonus",
+            "capacity": 1,
+            "remaining": 0,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.reaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "reaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "reaction",
+            "stacking_key": "hero.reaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.move",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "movement",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "movement",
+            "stacking_key": "hero.move",
+            "capacity": 30000,
+            "remaining": 5000,
+            "eligibility": "movement_only",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.interaction",
+            "resource": {
+              "namespace": "base",
+              "resource_id": "interaction",
+              "source_scope": "actor",
+              "source_instance_id": "hero"
+            },
+            "kind": "interaction",
+            "stacking_key": "hero.interaction",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          },
+          {
+            "grant_id": "hero.fast_hands",
+            "resource": {
+              "namespace": "subclass.thief",
+              "resource_id": "bonus_action",
+              "source_scope": "subclass",
+              "source_instance_id": "thief.hero"
+            },
+            "kind": "bonus_action",
+            "stacking_key": "bonus.thief.fast_hands",
+            "capacity": 1,
+            "remaining": 1,
+            "eligibility": "any_action",
+            "allowed_action_ids": [],
+            "refresh": {
+              "on": "turn_start",
+              "owner_id": "hero"
+            },
+            "expires_at_turn_end": true
+          }
+        ],
+        "attack_sequences": [],
+        "limits": []
+      }
+    ],
+    "expected": "movement 30→20→20→20→5ft; main 1→1→0→0→0; base bonus 1→1→1→0→0; Fast Hands bonus remains 1"
+  },
+  "cutting_words": {
+    "event_snapshots": [
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.1",
+        "seq": 1,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "request.attack.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "cost_paid",
+          "cost_id": "cost.main",
+          "grant_id": "enemy.main",
+          "amount": 1
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.2",
+        "seq": 2,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "request.attack.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "roll_recorded",
+          "roll_ref": "roll.attack",
+          "action_id": "action.attack.1",
+          "method": "d20",
+          "phase": "attack_roll",
+          "result": {
+            "method": "d20",
+            "faces": [
+              14
+            ],
+            "selection": "single",
+            "kept_index": 0,
+            "modifier": 3,
+            "total": 17
+          },
+          "result_fingerprint": "sha256:fb4393973738cfc7ac7797b5d28833164c1b5ba315ed195e25c38a2aa2c45072",
+          "producer": "engine.dice"
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.3",
+        "seq": 3,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "request.attack.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "roll_recorded",
+          "roll_ref": "roll.damage",
+          "action_id": "action.attack.1",
+          "method": "dice",
+          "phase": "damage_roll",
+          "result": {
+            "method": "dice",
+            "groups": [
+              {
+                "sides": 6,
+                "faces": [
+                  6,
+                  6
+                ],
+                "modifier": 0
+              }
+            ],
+            "total": 12
+          },
+          "result_fingerprint": "sha256:36330230261e02eb6f9f92cbc0d2e7d9934c6de67c0fe0b16bca24e998f47f53",
+          "producer": "engine.dice"
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.4",
+        "seq": 4,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "request.attack.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "reaction_opened",
+          "window_id": "window.damage",
+          "phase": "before_hp_commit"
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.5",
+        "seq": 5,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "cost_paid",
+          "cost_id": "cost.reaction",
+          "grant_id": "hero.reaction",
+          "amount": 1
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.6",
+        "seq": 6,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "cost_paid",
+          "cost_id": "cost.inspiration",
+          "grant_id": "hero.inspiration",
+          "amount": 1
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.response",
+        "seq": 7,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "reaction_responded",
+          "window_id": "window.damage",
+          "response_id": "reply.cutting.1",
+          "decision": "accept"
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.7",
+        "seq": 8,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "damage_modified",
+          "damage_id": "damage.1",
+          "target_id": "hero",
+          "damage_before": 12,
+          "damage_after": 7,
+          "reason_ability_id": "reaction.cutting_words.legacy"
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.8",
+        "seq": 9,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "hp_committed",
+          "damage_id": "damage.1",
+          "target_id": "hero",
+          "hp_before": 24,
+          "hp_after": 17,
+          "damage": 7
+        }
+      },
+      {
+        "kind": "CombatEvent",
+        "contract_version": "1.2.0",
+        "event_id": "event.9",
+        "seq": 10,
+        "scope": {
+          "game_id": "fixture.game",
+          "branch_id": "main",
+          "scene_id": "fixture.scene"
+        },
+        "rules": {
+          "ruleset_id": "dnd.bg3",
+          "version": "1.0.0",
+          "variant": "normal",
+          "contract_version": "1.2.0",
+          "interpreter_version": "1.0.0",
+          "spatial_contract_version": "1.2.0",
+          "content_fingerprint": "sha256:59a8f758bb9407b594a7d3e5152e006f25e5fe7e7b4df8939e5c0ff51e64109b"
+        },
+        "root_action_id": "action.attack.1",
+        "request_id": "reply.cutting.1",
+        "causation_event_id": null,
+        "payload": {
+          "type": "action_completed",
+          "outcome": "succeeded"
+        }
+      }
+    ],
+    "expected": "reaction+inspiration are separate costs; damage 12→7 before HP 24→17; saved pending receipt is the same window, not rerolled"
+  },
+  "extra_sources": {
+    "snapshot": {
+      "kind": "TurnBudget",
+      "contract_version": "1.2.0",
+      "actor_id": "hero",
+      "turn_token": "hero.round1",
+      "round": 1,
+      "phase": "active",
+      "start_hook_event_id": "hero.start",
+      "end_hook_event_id": null,
+      "grants": [
+        {
+          "grant_id": "hero.main",
+          "resource": {
+            "namespace": "base",
+            "resource_id": "action",
+            "source_scope": "actor",
+            "source_instance_id": "hero"
+          },
+          "kind": "action",
+          "stacking_key": "hero.main",
+          "capacity": 1,
+          "remaining": 0,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.bonus",
+          "resource": {
+            "namespace": "base",
+            "resource_id": "bonus_action",
+            "source_scope": "actor",
+            "source_instance_id": "hero"
+          },
+          "kind": "bonus_action",
+          "stacking_key": "hero.bonus",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.reaction",
+          "resource": {
+            "namespace": "base",
+            "resource_id": "reaction",
+            "source_scope": "actor",
+            "source_instance_id": "hero"
+          },
+          "kind": "reaction",
+          "stacking_key": "hero.reaction",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.move",
+          "resource": {
+            "namespace": "base",
+            "resource_id": "movement",
+            "source_scope": "actor",
+            "source_instance_id": "hero"
+          },
+          "kind": "movement",
+          "stacking_key": "hero.move",
+          "capacity": 30000,
+          "remaining": 30000,
+          "eligibility": "movement_only",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.interaction",
+          "resource": {
+            "namespace": "base",
+            "resource_id": "interaction",
+            "source_scope": "actor",
+            "source_instance_id": "hero"
+          },
+          "kind": "interaction",
+          "stacking_key": "hero.interaction",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.fast_hands",
+          "resource": {
+            "namespace": "subclass.thief",
+            "resource_id": "bonus_action",
+            "source_scope": "subclass",
+            "source_instance_id": "thief.hero"
+          },
+          "kind": "bonus_action",
+          "stacking_key": "bonus.thief.fast_hands",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.surge",
+          "resource": {
+            "namespace": "class.fighter",
+            "resource_id": "action",
+            "source_scope": "class",
+            "source_instance_id": "fighter.hero"
+          },
+          "kind": "action",
+          "stacking_key": "hero.surge",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        },
+        {
+          "grant_id": "hero.haste",
+          "resource": {
+            "namespace": "effect.haste",
+            "resource_id": "action",
+            "source_scope": "effect",
+            "source_instance_id": "haste.hero"
+          },
+          "kind": "action",
+          "stacking_key": "hero.haste",
+          "capacity": 1,
+          "remaining": 1,
+          "eligibility": "any_action",
+          "allowed_action_ids": [],
+          "refresh": {
+            "on": "turn_start",
+            "owner_id": "hero"
+          },
+          "expires_at_turn_end": true
+        }
+      ],
+      "attack_sequences": [
+        {
+          "sequence_id": "hero.attack_seq",
+          "attack_action_id": "action.attack.1",
+          "source_action_grant_id": "hero.main",
+          "turn_token": "hero.round1",
+          "capacity": 2,
+          "remaining": 1,
+          "eligible_action_tags": [
+            "weapon_attack",
+            "unarmed_attack",
+            "throw_attack"
+          ]
+        }
+      ],
+      "limits": []
+    },
+    "expected": "Extra Attack remaining 1 is not a spell action; Action Surge and normal Haste remain separate main-action grants"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "editorial_template_key": "stormwreck_harpy",
+  "label": "鹰身女妖",
+  "english_name": "Harpy",
+  "not_runtime_protocol": true,
+  "stage": "SOURCE_BACKED_AUTHOR_TEMPLATE_NOT_MECHANICALLY_INSTALLED",
+  "source_evidence": [
+    {
+      "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+      "physical_page": 75,
+      "printed_page": 42,
+      "section": "Harpy",
+      "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+      "status": "actual PDF text read; relevant two-column pages visually checked separately"
+    }
+  ],
+  "rule_adoption": {
+    "basis": "Stormwreck scenario source-specific full block; supplements/corrects compressed local block, not a generic BG3 monster or player class",
+    "local_source_retained": true
+  },
+  "identity": {
+    "size_category": "Medium",
+    "creature_type": "monstrosity",
+    "pc_class": null,
+    "race_template": null
+  },
+  "reference_statistics": {
+    "armor_class": 11,
+    "hit_points": 38,
+    "hit_dice": "7d8+7",
+    "proficiency_bonus": 2,
+    "ability_scores": {
+      "STR": 12,
+      "DEX": 13,
+      "CON": 12,
+      "INT": 7,
+      "WIS": 10,
+      "CHA": 13
+    },
+    "ability_modifiers": {
+      "STR": 1,
+      "DEX": 1,
+      "CON": 1,
+      "INT": -2,
+      "WIS": 0,
+      "CHA": 1
+    },
+    "saving_throw_totals": {
+      "STR": 1,
+      "DEX": 1,
+      "CON": 1,
+      "INT": -2,
+      "WIS": 0,
+      "CHA": 1
+    },
+    "explicit_proficient_saves": {},
+    "skill_totals": {},
+    "speed_ft": {
+      "walk": 20,
+      "fly": 40
+    },
+    "initiative_modifier": 1,
+    "challenge_rating": "1"
+  },
+  "defenses": {
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": []
+  },
+  "senses": {
+    "passive_perception": 10
+  },
+  "languages": [
+    "Common"
+  ],
+  "traits": [],
+  "actions": [
+    {
+      "editorial_action_key": "multiattack",
+      "label": "多重攻击",
+      "action_cost": "1action",
+      "sequence": "一Claw和一Club，不是任意两次Claw",
+      "children": [
+        "claw",
+        "club"
+      ]
+    },
+    {
+      "editorial_action_key": "claw",
+      "label": "爪",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 3,
+      "reach_ft": 5,
+      "ranged_ft": null,
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "2d4+1",
+          "damage_type": "slashing"
+        }
+      ],
+      "sequence": [
+        "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+      ],
+      "on_miss": "no base damage or hit rider"
+    },
+    {
+      "editorial_action_key": "club",
+      "label": "木棒",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 3,
+      "reach_ft": 5,
+      "ranged_ft": null,
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "1d4+1",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "sequence": [
+        "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+      ],
+      "on_miss": "no base damage or hit rider"
+    },
+    {
+      "editorial_action_key": "luring_song",
+      "label": "诱惑歌声",
+      "action_cost": "1action；后续本人turn须1bonus维持，可随时停",
+      "eligibility": "300ft内能听到的Humanoid或Giant；不要求看见；该harpy的24h免疫者排除",
+      "save": "WIS DC11；失败charmed直到song结束；成功免疫本harpy歌24h",
+      "effect": [
+        "charmed者incapacitated且忽略其他harpy歌",
+        "若距该harpy超过5ft，本人turn用最直接路线向其移动，试到5ft内；不规避OA",
+        "进入有害地形/洞前，以及受到非此harpy来源damage时可重试save；必须在实际危险进入前暂停，成功解除后停止被迫行路",
+        "每本人turn_end还可重试save；任一成功解除并获本harpy24h免疫"
+      ],
+      "termination": "harpy停止/未付后续bonus/harpy incapacitated时源结束并清其依附状态；不是专注法术",
+      "dependencies": [
+        "实际听觉/300ft真实距离与来源识别",
+        "BQ真实路线/危险入口/暗洞知识投影；不得因魅惑先自动避开原书要求save的坑",
+        "incapacitated通常阻action但本特性指定的movement仍执行；不能全局禁止所有移动"
+      ]
+    }
+  ],
+  "bonus_actions": [
+    {
+      "editorial_action_key": "continue_song",
+      "action_cost": "1bonus on each subsequent own turn",
+      "requires": "该harpy活跃song实例",
+      "effect": "延续既有song，不重开全新施放/root、不刷新24h免疫或已成功save"
+    }
+  ],
+  "reactions": [],
+  "growth_and_recovery": [
+    "固定该冒险怪物版本，无PC职业等级、法位或总等级戏法成长；HP/已用recharge/附着/免疫24h等实例事实须持久化",
+    "普通动作/bonus/reaction预算按统一生物基础规则；未列专属reaction不等于创建无来源职业能力",
+    "每个recharge在本人真实turn_start按源掷d6一次；已满不需重掷；短/长休恢复按原书附录B，不能共享组选中就刷新"
+  ],
+  "physical_body": {
+    "status": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+    "editorial_body_profile_key": "medium_biped_winged_core",
+    "not_runtime_body_protocol": true,
+    "source_fact": "来源size_category保留；下述是本软件碰撞包络，不是原书精确身高/宽度/占格，也不因creature_type自动套用",
+    "radius_u": 1500,
+    "height_u": 6000,
+    "squeezed_envelope": {
+      "radius_u": 1000,
+      "height_u": 4500
+    },
+    "source_size_category": "Medium",
+    "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+    "versioned_values_file": "templates/physical-profiles/stormwreck-body-v1.json",
+    "rationale": "Medium有翼双足，站/飞均以该核心圆柱作为真实碰撞近似，羽尖不另建刚体。核心可过且本模板flight来源合法时按同包络核飞行；其他飞行禁限必须另有明确来源，不能藏于形容中",
+    "movement_policy": "整次所选子动作同一个已钉包络；挤行每ft额外1ft、与困难地形加价相加，实际结束不得自愿重叠；改变姿态不能免费位移/恢复预算",
+    "line_and_effect_origin": "默认沿已批BQ实际body中点，未自造眼高/俯仰/斜顶Area字段；具体breath有限厚度另走作者采用",
+    "request": "11个具体作者包络及固定挤行值已经主审批准；空间例仍NOT_RUN。正式使用须可信安装pin与实际入口核验，不由此status字符串授权；源size/速度/体重与行动权限不由包络反推。"
+  },
+  "local_source_differences": [
+    "旧单“爪/木棒”2d4+1遗漏木棒1d4+1及一爪一棒多攻",
+    "旧WIS11引向危险note省略300ft/听觉/类型/后续bonus/伤害或坑前重试/24h免疫，不能只挂通用Charmed"
+  ],
+  "semantic_cases": [
+    {
+      "kind": "positive",
+      "given": "humanoid能听歌且WIS失败，下一路径将入真实洞",
+      "when": "执行本人朝harpy移动",
+      "expected": "坑前开来源save，失败才按真BQ支撑/坠落；成功解除而非强送入坑",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "negative",
+      "given": "deafened目标或beast目标即便在300ft内",
+      "when": "song初始资格",
+      "expected": "不选中，不挂charm；不能按ALL_FOES",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "stacking",
+      "given": "目标已受A harpy魅惑，B开始唱歌",
+      "when": "处理B",
+      "expected": "忽略B；成功脱A后A专属24h免疫不自动扩给B",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "sustain",
+      "given": "后续harpy turn没有bonus可付或incapacitated",
+      "when": "推进维持窗口",
+      "expected": "song结束，原依附解除；不凭叙述无限唱",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    }
+  ],
+  "execution_status": "NOT_RUN_K3_PENDING",
+  "source_refs": [
+    {
+      "source_path": "packs/stormwreck/statblocks.json",
+      "pointer": "/鹰身女妖",
+      "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+      "value_fingerprint": "sha256:1f1d2f8d99296ee3616f0c1f937aa99bacfda3d909673ddca5f9b7a78829352f",
+      "bp_b_occurrence_id": "occ.176995e90501c15a1c12257916da21859e03019aaf93628006268f6fa88a7f54",
+      "source_value_canonical": "{\"ac\":11,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"softest\"},\"attack\":{\"bonus\":3,\"name\":\"爪/木棒\",\"weapon\":\"2d4+1\"},\"behavior\":\"战术\",\"cr\":\"1\",\"hp\":38,\"init\":1,\"note\":\"桅顶；蛊惑歌声 DC11 感知豁否则被引向危险；可谈判(还赃/挑拨两妖相斗)\"}"
+    }
+  ]
+}

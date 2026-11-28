@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 40" width="188" height="40">
+  <rect x="0" y="0" width="188" height="40" fill="#161412"/>
+  <rect x="164" y="0" width="24" height="40" fill="#1d1a17"/>
+  <rect x="0" y="0" width="28" height="40" fill="#0b0a09"/>
+  <line x1="31" y1="0" x2="31" y2="40" stroke="#dfd4c0" stroke-width="0.75"/>
+  <line x1="28" y1="35" x2="188" y2="35" stroke="#4a4136" stroke-width="0.75"/>
+  <rect x="0.6" y="0.6" width="186.8" height="38.8" fill="none" stroke="#dfd4c0" stroke-width="1.2"/>
+  <text x="14" y="24.5" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua','Times New Roman',Georgia,serif" font-size="11.5" font-weight="700" fill="#dfd4c0" letter-spacing="0.8">IV</text>
+  <text x="39" y="23.5" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="12" font-weight="700" fill="#dfd4c0" letter-spacing="0.5">教学桌理念</text>
+  <text x="108" y="23" font-family="'Palatino Linotype','Book Antiqua','Times New Roman',Georgia,serif" font-size="9.2" font-weight="700" fill="#8d7e67" letter-spacing="1.2">· IDEA</text>
+  <polygon points="176,17.2 178.8,20 176,22.8 173.2,20" fill="#dfd4c0"/>
+</svg>

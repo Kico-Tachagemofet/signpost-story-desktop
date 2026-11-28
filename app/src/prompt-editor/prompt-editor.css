@@ -1,0 +1,74 @@
+.continuous-prompt-editor { --pe-actor: #8c6c9b; --pe-style: #9b7c39; color: var(--panel-text, #292e27); background: var(--panel-bg, #f5eddc); font: 13px/1.55 var(--sans, system-ui, sans-serif); min-width: 0; }
+.continuous-prompt-editor *, .pe-leave-dialog * { box-sizing: border-box; }
+.continuous-prompt-editor button, .pe-leave-dialog button { min-height: 32px; padding: 5px 10px; border: 1px solid var(--panel-line, #b7a883); border-radius: 5px; color: inherit; background: var(--panel-bg, #f5eddc); font: inherit; cursor: pointer; }
+.continuous-prompt-editor button:hover:not(:disabled), .pe-leave-dialog button:hover:not(:disabled) { background: var(--panel-raised, #e6dcc5); }
+.continuous-prompt-editor button:disabled, .pe-leave-dialog button:disabled { opacity: .48; cursor: default; }
+.continuous-prompt-editor button:focus-visible, .pe-leave-dialog button:focus-visible { outline: 2px solid var(--panel-accent, #31513f); outline-offset: 2px; }
+.continuous-prompt-editor .pe-primary, .pe-leave-dialog .pe-primary { color: var(--on-accent, #f5eddc); background: var(--theme-accent, #31513f); border-color: var(--theme-accent, #31513f); }
+.pe-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; padding-bottom: 16px; }
+.pe-heading h1 { font-size: 23px; font-weight: 600; line-height: 1.3; margin: 0 0 5px; }
+.pe-heading p, .pe-context-note { color: var(--panel-muted, #726b57); font-size: 12px; margin: 0; }
+.pe-navigation, .pe-edit-actions, .pe-save-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.pe-navigation { flex-shrink: 0; }
+.pe-toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 11px 0; border-block: 1px solid var(--panel-line); }
+.pe-save-actions { margin-left: auto; }
+.pe-token-estimate { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pe-token-estimate small { color: var(--panel-muted); }
+.pe-version-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+.pe-version-row nav { display: flex; gap: 4px; }
+.pe-version-row nav button { border-color: transparent; background: transparent; }
+.pe-version-row nav button[aria-pressed="true"] { color: var(--panel-accent); background: var(--panel-selected); border-color: var(--panel-line); }
+.pe-version-row > span { color: var(--panel-muted); font-size: 12px; }
+.pe-version-row .pe-reload { margin-left: auto; }
+.pe-context-note { margin-bottom: 10px; overflow-wrap: anywhere; }
+.pe-document-layout { display: grid; grid-template-columns: minmax(0, 1fr) 225px; gap: 10px; min-width: 0; }
+.pe-provenance { min-width: 0; max-height: clamp(260px, calc(100dvh - 285px), 760px); overflow: auto; padding: 10px; border: 1px solid var(--panel-line); border-radius: 7px; background: var(--panel-raised); font-size: 11px; overflow-wrap: anywhere; }
+.pe-provenance h3 { margin: 0 0 10px !important; font: 600 13px/1.5 var(--sans, system-ui) !important; }
+.pe-provenance > code, .pe-provenance > strong { display: block; margin-block: 6px; }
+.pe-provenance label { display: grid; gap: 4px; }
+.pe-provenance select { max-width: 100%; color: inherit; background: var(--panel-bg); font: inherit; }
+.pe-provenance dl { margin: 10px 0; }
+.pe-provenance dt { color: var(--panel-muted); margin-top: 7px; }
+.pe-provenance dd { margin: 1px 0 0; white-space: pre-wrap; }
+.pe-provenance ul { padding-left: 16px; }
+.pe-provenance li { margin-bottom: 7px; }
+.continuous-prompt-editor .pe-provenance button { font-size: 11px; padding: 3px 5px; margin-top: 4px; }
+.continuous-prompt-editor .pe-source-select { padding: 0; min-height: 16px; height: 16px; text-align: left; font: 600 12px/16px var(--sans, system-ui); background: transparent; border: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pe-document-frame { display: flex; height: clamp(260px, calc(100dvh - 285px), 760px); min-width: 0; border: 1px solid var(--panel-line); border-radius: 7px; overflow: hidden; }
+.pe-source-rail { position: relative; flex: 0 0 clamp(112px, 18vw, 210px); width: clamp(112px, 18vw, 210px); overflow: hidden; border-right: 1px solid var(--panel-line); background: var(--panel-raised); }
+.pe-source-label { position: absolute; left: 4px; right: 4px; height: 44px; padding: 2px 4px; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: 16px 12px 12px; column-gap: 5px; align-items: center; border-left: 2px solid var(--panel-accent); background: var(--panel-raised); }
+.pe-source-label[hidden] { display: none; }
+.pe-source-label strong { font-size: 12px; line-height: 16px; font-weight: 600; }
+.pe-source-label code { font-size: 9px; line-height: 12px; }
+.pe-source-label span { font-size: 10px; line-height: 12px; color: var(--panel-muted); }
+.pe-source-label strong, .pe-source-label code, .pe-source-label span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continuous-prompt-editor .pe-fold-toggle { grid-column: 1; grid-row: 1 / 4; width: 32px; height: 32px; min-height: 32px; padding: 0; font-size: 19px; background: transparent; }
+.pe-label-actor { border-color: var(--pe-actor); }
+.pe-label-style { border-color: var(--pe-style); }
+.pe-label-generated { border-color: var(--panel-muted); }
+.pe-code-host { min-width: 0; flex: 1; background: var(--panel-bg); }
+.pe-code-host .cm-editor { height: 100%; outline: none; }
+.pe-code-host .cm-scroller { overflow: auto; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 13px; line-height: 24px; }
+.pe-code-host .cm-content { padding: 12px 0; caret-color: var(--panel-accent); }
+.pe-code-host .cm-line { line-height: 24px; padding: 0 12px; }
+.pe-code-host .cm-gutters { color: var(--panel-muted); background: var(--panel-bg); border-right: 1px solid var(--panel-line); }
+.pe-code-host .cm-lineNumbers .cm-gutterElement { min-width: 32px; padding-inline: 5px; }
+.pe-code-host .cm-selectionBackground { background: color-mix(in srgb, var(--panel-accent) 24%, transparent) !important; }
+.pe-code-host .cm-cursor { border-left-color: var(--panel-accent); }
+.pe-tone-base { background: color-mix(in srgb, var(--panel-selected) 45%, transparent); }
+.pe-tone-actor { background: color-mix(in srgb, var(--pe-actor) 9%, transparent); }
+.pe-tone-style { background: color-mix(in srgb, var(--pe-style) 11%, transparent); }
+.pe-tone-generated { background: color-mix(in srgb, var(--panel-raised) 65%, transparent); color: var(--panel-muted); }
+.continuous-prompt-editor .pe-fold-summary, .continuous-prompt-editor .pe-empty-source { padding: 3px 8px; margin: 0 2px; min-height: 30px; font: 11px/22px var(--sans, system-ui); color: var(--panel-muted); }
+.pe-status { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; padding-top: 10px; color: var(--panel-muted); font-size: 11px; overflow-wrap: anywhere; }
+.pe-error, .pe-failures { color: var(--panel-danger, #8f413b); font-size: 12px; overflow-wrap: anywhere; }
+.pe-pending { padding: 12px; margin-bottom: 12px; border: 1px solid var(--panel-line); background: var(--panel-raised); overflow-wrap: anywhere; }
+.pe-pending p { margin: 0 0 8px; }
+.pe-empty-state { padding: 30px 12px; border-block: 1px solid var(--panel-line); }
+.pe-leave-dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 22px; border: 1px solid var(--panel-line, #b7a883); border-radius: 10px; color: var(--panel-text); background: var(--panel-bg); font: 13px/1.6 var(--sans, system-ui); }
+.pe-leave-dialog::backdrop { background: #17261d66; }
+.pe-leave-dialog h2 { font-size: 18px; margin: 0 0 8px; }
+.pe-leave-dialog > div { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+@media (max-width: 700px) { .pe-heading { gap: 8px; } .pe-heading h1 { font-size: 20px; } .pe-toolbar { gap: 8px; } .pe-save-actions { margin-left: 0; width: 100%; } .pe-document-frame { height: max(280px, calc(100dvh - 320px)); } .pe-code-host .cm-line { padding-inline: 7px; } }
+@media (max-width: 1100px) { .pe-document-layout { grid-template-columns: minmax(0, 1fr); } .pe-provenance { max-height: 220px; } }
+@media (prefers-reduced-motion: reduce) { .continuous-prompt-editor * { scroll-behavior: auto; } }

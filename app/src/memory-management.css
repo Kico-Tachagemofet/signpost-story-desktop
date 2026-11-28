@@ -1,0 +1,26 @@
+.memory-management { display: grid; gap: 1rem; min-width: 0; }
+.memory-management p { line-height: 1.65; margin: .5rem 0; }
+.memory-management h3, .memory-management h4 { margin: .3rem 0 .7rem; }
+.memory-management label { display: grid; gap: .35rem; margin: .6rem 0; }
+.memory-management label:has(input[type="checkbox"]) { display: flex; align-items: flex-start; gap: .5rem; }
+.memory-management input[type="checkbox"] { flex: 0 0 auto; margin-top: .3rem; }
+.memory-management textarea, .memory-management input:not([type="checkbox"]), .memory-management select { width: 100%; box-sizing: border-box; font: inherit; color: inherit; background: var(--field-bg, #191a20); border: 1px solid var(--line, #55515f); border-radius: .4rem; padding: .6rem; }
+.memory-management textarea { min-height: 5rem; resize: vertical; }
+.mm-import textarea { min-height: 10rem; }
+.mm-action, .mm-fields { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; }
+.mm-fields > label { flex: 1 1 12rem; }
+.mm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.mm-list li { overflow-wrap: anywhere; }
+.mm-list .button { margin-right: .45rem; text-align: left; white-space: normal; }
+.mm-receipt, .mm-source, .mm-import, .mm-fact { padding: 1rem; border: 1px solid var(--line, #55515f); border-radius: .6rem; min-width: 0; }
+.mm-fact { margin: 1rem 0; }
+.mm-source pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.7; max-height: 24rem; overflow: auto; }
+.mm-source small, .mm-knowledge small, .mm-evidence small { display: block; opacity: .75; overflow-wrap: anywhere; }
+.mm-origin, .mm-muted { opacity: .75; font-size: .9em; overflow-wrap: anywhere; }
+.mm-error { color: var(--danger, #ffb6ae); }
+.mm-knowledge { display: flex; gap: 1rem; flex-wrap: wrap; }
+.memory-management details { margin: .6rem 0; }
+.memory-management summary { cursor: pointer; padding: .35rem 0; }
+.mm-evidence { max-height: 14rem; overflow: auto; }
+.mm-library-layout { display: grid; grid-template-columns: minmax(9rem, .8fr) minmax(0, 2fr); gap: 1rem; }
+@media (max-width: 800px) { .mm-library-layout { grid-template-columns: 1fr; } }

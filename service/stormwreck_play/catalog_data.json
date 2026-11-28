@@ -1,0 +1,1828 @@
+{
+  "schema": "stormwreck-catalog/1",
+  "module_id": "stormwreck",
+  "pack_version": "4.0",
+  "sources": {
+    "manifest.json": {
+      "path": "packs/stormwreck/manifest.json",
+      "sha256": "a042511db372060f0ee3a1f3d91639161af8f495c7bc4a4031c67a2f02592917"
+    },
+    "map.json": {
+      "path": "packs/stormwreck/map.json",
+      "sha256": "1d446f7cd2db96b06b1c4c9df0b0f226774804a30c7a1495689b4beeb5e77ad4"
+    },
+    "world.md": {
+      "path": "packs/stormwreck/world.md",
+      "sha256": "123355e9949f5461f12c73cf36eb777a2541322c80e144d2c5b35d241001ad6e"
+    },
+    "track.md": {
+      "path": "packs/stormwreck/track.md",
+      "sha256": "ce5c16e8e87b4f6908bb867e48e77de61c0d789b7e958c322ba68430f6a5a2ff"
+    },
+    "hooks.json": {
+      "path": "packs/stormwreck/hooks.json",
+      "sha256": "19e93854e4f9bc88ec1449060cb3f034129072b29b00817d7e4f5c11638ad632"
+    },
+    "encounters.json": {
+      "path": "packs/stormwreck/encounters.json",
+      "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+    },
+    "worldbook.json": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321"
+    },
+    "spatial.json": {
+      "path": "packs/stormwreck/spatial.json",
+      "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+    },
+    "scene-view.json": {
+      "path": "packs/stormwreck/scene-view.json",
+      "sha256": "c90156b8f314555a6e2b7fce4291811fa9b4eeca14c0bd95eb7d5ecaba21619d"
+    }
+  },
+  "locations": [
+    {
+      "id": "dragons_rest",
+      "name": "巨龙憩所 Dragon's Rest",
+      "exits": [
+        "drowned_sailors",
+        "seagrow_caves",
+        "cursed_shipwreck",
+        "clifftop"
+      ],
+      "entry_room_id": "room.A1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Fixed site identity; no narrative scheduling or auto-rescue instructions adopted."
+      }
+    },
+    {
+      "id": "drowned_sailors",
+      "name": "溺亡水手滩 Drowned Sailors",
+      "exits": [
+        "dragons_rest"
+      ],
+      "entry_room_id": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 14,
+        "pointer": "/entries/14/content",
+        "adoption": "Fixed site identity; no narrative scheduling or auto-rescue instructions adopted."
+      }
+    },
+    {
+      "id": "seagrow_caves",
+      "name": "海藻洞窟 Seagrow Caves",
+      "exits": [
+        "dragons_rest"
+      ],
+      "entry_room_id": "room.B1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 15,
+        "pointer": "/entries/15/content",
+        "adoption": "Fixed site identity; no narrative scheduling or auto-rescue instructions adopted."
+      }
+    },
+    {
+      "id": "cursed_shipwreck",
+      "name": "诅咒沉船 Cursed Shipwreck",
+      "exits": [
+        "dragons_rest"
+      ],
+      "entry_room_id": "room.C1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Fixed site identity; no narrative scheduling or auto-rescue instructions adopted."
+      }
+    },
+    {
+      "id": "clifftop",
+      "name": "崖顶观星台 Clifftop Observatory",
+      "exits": [
+        "dragons_rest"
+      ],
+      "entry_room_id": "room.D1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 17,
+        "pointer": "/entries/17/content",
+        "adoption": "Fixed site identity; no narrative scheduling or auto-rescue instructions adopted."
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "id": "room.A1",
+      "key": "A1",
+      "name": "路径与僧房",
+      "original_name": "Path and Monastic Cells",
+      "location_id": "dragons_rest",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 18,
+        "pointer": "/entries/18/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.A2",
+      "key": "A2",
+      "name": "绞盘屋",
+      "original_name": "Winch House",
+      "location_id": "dragons_rest",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 19,
+        "pointer": "/entries/19/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.A3",
+      "key": "A3",
+      "name": "厨房与餐厅",
+      "original_name": "Kitchen & Dining",
+      "location_id": "dragons_rest",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 20,
+        "pointer": "/entries/20/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.A4",
+      "key": "A4",
+      "name": "图书室",
+      "original_name": "Library",
+      "location_id": "dragons_rest",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 21,
+        "pointer": "/entries/21/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.A5",
+      "key": "A5",
+      "name": "巴哈姆特神殿",
+      "original_name": "Temple of Bahamut",
+      "location_id": "dragons_rest",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 22,
+        "pointer": "/entries/22/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B1",
+      "key": "B1",
+      "name": "入口水道",
+      "original_name": "Entrance Tunnel",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 23,
+        "pointer": "/entries/23/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B2",
+      "key": "B2",
+      "name": "菌圃",
+      "original_name": "Fungus Farm",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 24,
+        "pointer": "/entries/24/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B3",
+      "key": "B3",
+      "name": "储藏洞",
+      "original_name": "Larder",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 25,
+        "pointer": "/entries/25/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B4",
+      "key": "B4",
+      "name": "菌环大厅",
+      "original_name": "Circle Chamber",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 26,
+        "pointer": "/entries/26/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B5",
+      "key": "B5",
+      "name": "Sinensa静室",
+      "original_name": "Sinensa's Sanctum",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 27,
+        "pointer": "/entries/27/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.B6",
+      "key": "B6",
+      "name": "水晶洞",
+      "original_name": "Crystal Cave",
+      "location_id": "seagrow_caves",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C1",
+      "key": "C1",
+      "name": "主甲板与瞭望台",
+      "original_name": "Main Deck & Crow's Nest",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C2",
+      "key": "C2",
+      "name": "艏楼",
+      "original_name": "Forecastle",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 30,
+        "pointer": "/entries/30/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C3",
+      "key": "C3",
+      "name": "艉甲板",
+      "original_name": "Quarterdeck",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 31,
+        "pointer": "/entries/31/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C4",
+      "key": "C4",
+      "name": "船长室",
+      "original_name": "Captain's Quarters",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C5",
+      "key": "C5",
+      "name": "厨房",
+      "original_name": "Galley",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 33,
+        "pointer": "/entries/33/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C6",
+      "key": "C6",
+      "name": "船员舱",
+      "original_name": "Crew Quarters",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 34,
+        "pointer": "/entries/34/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C7",
+      "key": "C7",
+      "name": "餐厅",
+      "original_name": "Mess Hall",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 35,
+        "pointer": "/entries/35/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C8",
+      "key": "C8",
+      "name": "下层甲板",
+      "original_name": "Lower Deck",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 36,
+        "pointer": "/entries/36/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.C9",
+      "key": "C9",
+      "name": "货舱",
+      "original_name": "Hold",
+      "location_id": "cursed_shipwreck",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D1",
+      "key": "D1",
+      "name": "崖边平台",
+      "original_name": "Overlook",
+      "location_id": "clifftop",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 38,
+        "pointer": "/entries/38/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D2",
+      "key": "D2",
+      "name": "圆厅废墟",
+      "original_name": "Rotunda Ruins",
+      "location_id": "clifftop",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 39,
+        "pointer": "/entries/39/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D3",
+      "key": "D3",
+      "name": "狗头人营地",
+      "original_name": "Kobold Camp",
+      "location_id": "clifftop",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 40,
+        "pointer": "/entries/40/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D4",
+      "key": "D4",
+      "name": "孤立书房",
+      "original_name": "Isolated Study",
+      "location_id": "clifftop",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pointer": "/entries/41/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D5",
+      "key": "D5",
+      "name": "观星塔",
+      "original_name": "Observatory Tower",
+      "location_id": "clifftop",
+      "visibility": "discovered",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    },
+    {
+      "id": "room.D6",
+      "key": "D6",
+      "name": "秘密图书室",
+      "original_name": "Secret Library",
+      "location_id": "clifftop",
+      "visibility": "secret",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pointer": "/entries/43/content",
+        "adoption": "Fixed room identity only. Player material is curated below; full original body is private provenance."
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc.runara",
+      "name": "Runara 卢纳拉",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 6,
+        "pointer": "/entries/6/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.tarak",
+      "name": "Tarak 塔拉克",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 7,
+        "pointer": "/entries/7/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.varnoth",
+      "name": "Varnoth 瓦诺斯",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 8,
+        "pointer": "/entries/8/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.myla",
+      "name": "Myla 与狗头人",
+      "location_id": "dragons_rest",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 9,
+        "pointer": "/entries/9/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.sinensa",
+      "name": "Sinensa 与真菌人",
+      "location_id": "seagrow_caves",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 10,
+        "pointer": "/entries/10/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.sparkrender",
+      "name": "Sparkrender",
+      "location_id": "clifftop",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 11,
+        "pointer": "/entries/11/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    },
+    {
+      "id": "npc.aidron",
+      "name": "Aidron",
+      "location_id": "clifftop",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 12,
+        "pointer": "/entries/12/content",
+        "adoption": "Identity and fixed quest associations only; hidden biography, pacing and autonomous decisions are not runtime instructions."
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "object.A1.dragon_statue",
+      "name": "石龙雕像",
+      "room_id": "room.A1",
+      "location_id": "dragons_rest",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "路径旁立着一尊石龙像，六扇门通向僧房。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 18,
+        "pointer": "/entries/18/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.A2.winch",
+      "name": "绞盘与锁定杆",
+      "room_id": "room.A2",
+      "location_id": "dragons_rest",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "铁链连着崖外木托盘，绞盘旁有锁定杆。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 19,
+        "pointer": "/entries/19/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.A4.books",
+      "name": "岛上的历史藏书",
+      "room_id": "room.A4",
+      "location_id": "dragons_rest",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "书架收藏神学与历史书籍。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 21,
+        "pointer": "/entries/21/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.B2.heart_caps",
+      "name": "心帽菇",
+      "room_id": "room.B2",
+      "location_id": "seagrow_caves",
+      "visibility": "hidden",
+      "condition": "search_heart_caps",
+      "public_text": "菌圃中可能找到可交给 Tarak 的心帽菇。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 24,
+        "pointer": "/entries/24/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.B5.ruby_morel",
+      "name": "红羊肚菌",
+      "room_id": "room.B5",
+      "location_id": "seagrow_caves",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "真菌人正用红色大菇的孢子照料 Sinensa。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 27,
+        "pointer": "/entries/27/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.B6.orange_crystal",
+      "name": "发光橙水晶",
+      "room_id": "room.B6",
+      "location_id": "seagrow_caves",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "发光的橙水晶堵在岩隙中，附近布满烟尘。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C4.desk",
+      "name": "船长的书桌",
+      "room_id": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "斜靠的书桌里有抽屉，桌面嵌着精巧罗盘。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C4.cartographers_tools",
+      "name": "制图工具",
+      "room_id": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "visibility": "condition",
+      "condition": "captain_desk_open",
+      "public_text": "抽屉内有一套制图工具。",
+      "take": {
+        "item": "制图工具",
+        "qty": 1
+      },
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C4.dagger",
+      "name": "匕首",
+      "room_id": "room.C4",
+      "location_id": "cursed_shipwreck",
+      "visibility": "condition",
+      "condition": "captain_desk_open",
+      "public_text": "抽屉内有一把匕首。",
+      "take": {
+        "item": "匕首",
+        "qty": 1
+      },
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C6.floorboard",
+      "name": "略微翘起的地板",
+      "room_id": "room.C6",
+      "location_id": "cursed_shipwreck",
+      "visibility": "hidden",
+      "condition": "crew_floorboard_found",
+      "public_text": "一块地板略微翘起。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 34,
+        "pointer": "/entries/34/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C9.chest",
+      "name": "船长的沉铁箱",
+      "room_id": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "沉铁箱躺在货舱水下；原文未声明它上锁。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C9.journal",
+      "name": "船长日志",
+      "room_id": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "visibility": "condition",
+      "condition": "captain_chest_open",
+      "public_text": "蜡封包裹中是船长的日志。",
+      "take": {
+        "item": "船长日志",
+        "qty": 1
+      },
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C9.talisman",
+      "name": "诅咒护符",
+      "room_id": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "visibility": "condition",
+      "condition": "captain_chest_open",
+      "public_text": "发辫与指骨结成的护符。",
+      "take": {
+        "item": "诅咒护符",
+        "qty": 1
+      },
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.C9.boots",
+      "name": "精灵之靴",
+      "room_id": "room.C9",
+      "location_id": "cursed_shipwreck",
+      "visibility": "condition",
+      "condition": "captain_chest_open",
+      "public_text": "铁箱中有一双精灵之靴。",
+      "take": {
+        "item": "精灵之靴",
+        "qty": 1
+      },
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.grave.brastos",
+      "name": "Brastos的墓",
+      "room_id": "spot.brastos_grave",
+      "location_id": "dragons_rest",
+      "visibility": "condition",
+      "condition": "captain_journal_read",
+      "public_text": "Brastos 的墓位于憩所西北崖顶墓地。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D1.key_socket",
+      "name": "月光石凹槽",
+      "room_id": "room.D1",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "两尊龙像的基座上各有一个小型六角凹槽。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 38,
+        "pointer": "/entries/38/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D2.key_socket",
+      "name": "西南桥锚凹槽",
+      "room_id": "room.D2",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "西南侧龙像可用月光石钥匙连接孤立书房。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 39,
+        "pointer": "/entries/39/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D4.scholar_journal",
+      "name": "学者日志",
+      "room_id": "room.D4",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "黑色小日志带着精巧的锁，锁孔上方有符文。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pointer": "/entries/41/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D5.statue.1",
+      "name": "学者像1",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "高大的学者像指向星图的一个方向。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D5.statue.2",
+      "name": "学者像2",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "高大的学者像指向星图的一个方向。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D5.statue.3",
+      "name": "学者像3",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "高大的学者像指向星图的一个方向。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D5.statue.4",
+      "name": "学者像4",
+      "room_id": "room.D5",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "高大的学者像指向星图的一个方向。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    },
+    {
+      "id": "object.D6.aidron",
+      "name": "被困的Aidron",
+      "room_id": "room.D6",
+      "location_id": "clifftop",
+      "visibility": "room",
+      "condition": null,
+      "public_text": "这间密室中困着一条青铜幼龙。",
+      "take": null,
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pointer": "/entries/43/content",
+        "adoption": "Only this curated observable object, stated effect and exact count are adopted; no unstated DC/HP/lock/price is inferred."
+      }
+    }
+  ],
+  "routes": [
+    {
+      "from": "room.A1",
+      "to": "room.A2",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A2",
+      "to": "room.A1",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A1",
+      "to": "room.A3",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A3",
+      "to": "room.A1",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A1",
+      "to": "room.A4",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A4",
+      "to": "room.A1",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A1",
+      "to": "room.A5",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A5",
+      "to": "room.A1",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 13,
+        "pointer": "/entries/13/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.A1",
+      "to": "spot.brastos_grave",
+      "gate": "grave_known",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "spot.brastos_grave",
+      "to": "room.A1",
+      "gate": "open",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.B1",
+      "to": "room.B2",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 23,
+        "pointer": "/entries/23/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.B2",
+      "to": "room.B1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 23,
+        "pointer": "/entries/23/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.B2",
+      "to": "room.B3",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 25,
+        "pointer": "/entries/25/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.B3",
+      "to": "room.B2",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 25,
+        "pointer": "/entries/25/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.B3",
+      "to": "room.B4",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 26,
+        "pointer": "/entries/26/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.B4",
+      "to": "room.B3",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 26,
+        "pointer": "/entries/26/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.B4",
+      "to": "room.B5",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 27,
+        "pointer": "/entries/27/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.B5",
+      "to": "room.B4",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 27,
+        "pointer": "/entries/27/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.B4",
+      "to": "room.B6",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.B6",
+      "to": "room.B4",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C2",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C2",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C3",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C3",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C4",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C4",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C5",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 33,
+        "pointer": "/entries/33/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C5",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 33,
+        "pointer": "/entries/33/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C6",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 34,
+        "pointer": "/entries/34/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C6",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 34,
+        "pointer": "/entries/34/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C7",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 35,
+        "pointer": "/entries/35/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C7",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 35,
+        "pointer": "/entries/35/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C4",
+      "to": "room.C8",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C8",
+      "to": "room.C4",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pointer": "/entries/32/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C8",
+      "to": "room.C9",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 36,
+        "pointer": "/entries/36/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C9",
+      "to": "room.C8",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 36,
+        "pointer": "/entries/36/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.C1",
+      "to": "room.C9",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.C9",
+      "to": "room.C1",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 29,
+        "pointer": "/entries/29/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.D2",
+      "to": "room.D3",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 40,
+        "pointer": "/entries/40/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.D3",
+      "to": "room.D2",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 40,
+        "pointer": "/entries/40/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.D2",
+      "to": "room.D5",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.D5",
+      "to": "room.D2",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.D3",
+      "to": "room.D6",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 40,
+        "pointer": "/entries/40/content",
+        "adoption": "Referenced route; physical access/obstacle/tide/stealth is not resolved by this first slice."
+      }
+    },
+    {
+      "from": "room.D6",
+      "to": "room.D3",
+      "gate": "mechanical_entry",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 40,
+        "pointer": "/entries/40/content",
+        "adoption": "Reverse requires the same real access proof, not automatic teleportation."
+      }
+    },
+    {
+      "from": "room.D1",
+      "to": "room.D2",
+      "gate": "bridge_d1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 38,
+        "pointer": "/entries/38/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.D2",
+      "to": "room.D1",
+      "gate": "bridge_d1",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 38,
+        "pointer": "/entries/38/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.D2",
+      "to": "room.D4",
+      "gate": "bridge_d2",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 39,
+        "pointer": "/entries/39/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.D4",
+      "to": "room.D2",
+      "gate": "bridge_d2",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 39,
+        "pointer": "/entries/39/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.D5",
+      "to": "room.D6",
+      "gate": "secret_stair",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    },
+    {
+      "from": "room.D6",
+      "to": "room.D5",
+      "gate": "secret_stair",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pointer": "/entries/42/content",
+        "adoption": "Explicit ordinary room connection; no travel time or attack cost is inferred."
+      }
+    }
+  ],
+  "quests": [
+    {
+      "id": "quest.seagrow",
+      "name": "调查海藻洞窟",
+      "giver": "npc.tarak",
+      "accept_location": "dragons_rest",
+      "conditions": [
+        "seagrow_vented"
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 7,
+        "pointer": "/entries/7/content",
+        "adoption": "Explicit Tarak quest and supplies; no automatic start or NPC pacing."
+      }
+    },
+    {
+      "id": "quest.shipwreck",
+      "name": "调查诅咒沉船",
+      "giver": "npc.varnoth",
+      "accept_location": "dragons_rest",
+      "conditions": [
+        "harpy_resolved",
+        "shipwreck_curse_broken"
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Two independent fixed conditions, neither implied by leaving combat."
+      }
+    },
+    {
+      "id": "quest.observatory",
+      "name": "救出Aidron",
+      "giver": "npc.runara",
+      "accept_location": "dragons_rest",
+      "conditions": [
+        "aidron_freed",
+        "aidron_returned"
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pointer": "/entries/43/content",
+        "adoption": "Ordinary and ritual variants kept separate; no automatic companion decision."
+      }
+    }
+  ],
+  "entitlements": [
+    {
+      "id": "supplies.tarak",
+      "name": "Tarak的出发物资",
+      "location_id": "dragons_rest",
+      "requires_quest": "quest.seagrow",
+      "requires_facts": [],
+      "items": [
+        {
+          "item": "治疗药水",
+          "qty": 2
+        },
+        {
+          "item": "供品食物袋",
+          "qty": 1
+        }
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 7,
+        "pointer": "/entries/7/content",
+        "adoption": "Two potions and one foul-smelling sack are a single party supply, not per-member grants."
+      }
+    },
+    {
+      "id": "reward.moonstone_key",
+      "name": "月光石钥匙",
+      "location_id": "dragons_rest",
+      "requires_quest": null,
+      "requires_facts": [
+        "seagrow_vented",
+        "harpy_resolved",
+        "shipwreck_curse_broken"
+      ],
+      "requires_party_level": 3,
+      "requires_grant": "npc.runara",
+      "items": [
+        {
+          "item": "月光石钥匙",
+          "qty": 1
+        }
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 17,
+        "pointer": "/entries/17/content",
+        "adoption": "Necessary conditions only; actual NPC grant proof is still required, not inferred from eligibility."
+      }
+    },
+    {
+      "id": "reward.ending",
+      "name": "Runara的回报",
+      "location_id": "dragons_rest",
+      "requires_quest": null,
+      "requires_facts": [
+        "aidron_freed",
+        "aidron_returned"
+      ],
+      "requires_grant": "npc.runara",
+      "per_member": true,
+      "items": [
+        {
+          "item": "治疗药水",
+          "qty": 1
+        },
+        {
+          "item": "珍珠",
+          "qty": 1,
+          "value_gp": 100
+        }
+      ],
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pointer": "/entries/43/content",
+        "adoption": "Exact item count from ending; pearl value also pinned to track.md. Grant requires actual eligible return/acknowledgement, not fake model prose."
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "spot.brastos_grave",
+      "name": "Brastos墓地",
+      "location_id": "dragons_rest",
+      "visibility": "secret",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 16,
+        "pointer": "/entries/16/content",
+        "adoption": "Explicit grave site, separate from 26 keyed rooms."
+      }
+    }
+  ],
+  "pending": [
+    {
+      "id": "crystal_resolver",
+      "code": "MECHANICAL_EVIDENCE_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 28,
+        "pointer": "/entries/28/content",
+        "adoption": "One strong blow has no installed object result producer/AC/HP/DC; no invented mechanical numbers."
+      }
+    },
+    {
+      "id": "sinensa_morning",
+      "code": "CLOCK_EVIDENCE_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 10,
+        "pointer": "/entries/10/content",
+        "adoption": "By next morning is not the immediate venting fact."
+      }
+    },
+    {
+      "id": "heart_cap_search",
+      "code": "SOURCE_RULE_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 24,
+        "pointer": "/entries/24/content",
+        "adoption": "Careful search has no authored DC/count; no free random mushroom stock."
+      }
+    },
+    {
+      "id": "object_traversal",
+      "code": "ROOM_TRAVERSAL_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 23,
+        "pointer": "/entries/23/content",
+        "adoption": "Tide, swimming, climbing, barricade and stealth results need real access adapters."
+      }
+    },
+    {
+      "id": "travel_rest",
+      "code": "SOURCE_RULE_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 15,
+        "pointer": "/entries/15/content",
+        "adoption": "Initial tide phase/full route times and common rest resource adapter remain subsequent slices."
+      }
+    },
+    {
+      "id": "unquantified_rewards",
+      "code": "SOURCE_RULE_REQUIRED",
+      "source": {
+        "source": "worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 37,
+        "pointer": "/entries/37/content",
+        "adoption": "No guessed coin/gem values or automatic milestone/XP grant."
+      }
+    }
+  ]
+}

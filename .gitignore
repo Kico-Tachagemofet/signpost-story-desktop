@@ -1,0 +1,45 @@
+# Local runtime state and credentials
+.local/
+.env
+.env.*
+!.env.example
+**/.local/
+**/.devdata*/
+**/.testdata*/
+**/settings/
+**/games/
+**/model_calls/
+**/logs/
+**/profiles/
+**/exports/
+**/backups/
+**/auth.json
+**/secrets.json
+**/settings.json
+**/*.apb
+**/*.bak
+**/*.bak-*
+
+# Dependencies and local build output
+.venv/
+venv/
+node_modules/
+**/node_modules/
+app/dist/
+**/__pycache__/
+**/*.pyc
+**/.deps/
+**/.deps-rebuild/
+**/wheels/
+*.log
+*.tmp
+*.pid
+
+# Development/private material is never a release input
+handoffs/
+brainstorms/
+private/
+private-source/
+**/private-source/
+AGENTS.md
+CLAUDE.md

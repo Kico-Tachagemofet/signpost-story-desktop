@@ -1,0 +1,23 @@
+{
+  "schema": "session-direction-notes/1",
+  "game_id": null,
+  "branch_id": null,
+  "notes_revision": 0,
+  "prep_id": "stormwreck-handwritten-director-prep",
+  "prep_version": "2026-10-29.v1",
+  "checked_through": {
+    "at_seq": 0,
+    "engine_revision": 0
+  },
+  "judgment_entries": [
+    {
+      "entry_id": "initial-tone",
+      "kind": "style",
+      "text": "保留由温和探索渐入阴异的气氛层次；低致命度不等于替玩家抹去选择的分量。",
+      "evidence_refs": ["module_source:packs/stormwreck/manifest.json"],
+      "status": "active"
+    }
+  ],
+  "uncertainties": [],
+  "supersedes": []
+}

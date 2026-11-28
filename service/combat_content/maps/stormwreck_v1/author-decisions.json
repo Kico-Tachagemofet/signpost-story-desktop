@@ -1,0 +1,13 @@
+{
+  "status": "APPROVED_AUTHOR_MODELLING_NOT_SOURCE_FACT_NOT_PUBLISHED",
+  "original_choices": {"review": "handoffs/2026-10-21-T057-K4A-独验记录.md", "count": 21, "source_files_unchanged": true},
+  "additional_commander_approvals": {
+    "observatory_gap_alignment": {"fixed": "rotunda", "camp_minimum_gap_u": 15000, "study_minimum_gap_u": 22000, "transform": "rigid XY translations of each dependent component; source trace retained"},
+    "furniture_height_u": {"compass_rose.mess_table": 3000, "observatory.orrery_plinth": 3000, "observatory.rubble": 3000, "observatory.camp_ruined_stair": 3000, "observatory.archive_desk": 3000, "dragons_rest.library_table": 3000, "dragons_rest.dining_table": 3000, "dragons_rest.winch": 3000, "dragons_rest.shelf1": 6000, "dragons_rest.shelf2": 6000, "dragons_rest.shelf3": 6000},
+    "orrery": {"total_height_u": 15000, "plinth_height_u": 3000, "post_radius_u": 500, "post_bottom_u": 3000, "cross_arm_z_u": [7000,12000], "arm_thickness_u": 200, "arm_length": "source plinth inscribed diameter", "outer_rings": "visual open decoration; never a filled solid wall"},
+    "inclined_mast": {"main_axis_start_u": [41127,15493,8000], "axis_rise_u": 45000, "axis_north_offset_u": 21794, "band_height_u": 100, "conservative_horizontal_envelope_max_u": 49, "approximation_is_author_model_not_comparison_tolerance": true},
+    "pillars": {"top": "approved local cave ceiling", "source_footprints_unchanged": true},
+    "stairs_partition": {"rule": "existing level landings take their existing plan area; partition overlapping flights without widening the total source outline; verify full bilateral200ft route and real body clearance"}
+  },
+  "unbound_mechanics": ["production body size and squeezing", "friendly passage versus legal stopping", "object mass and push/pull budget", "carrier capacity and dynamic operation cost", "formal installed-content registration and Host transactions"]
+}

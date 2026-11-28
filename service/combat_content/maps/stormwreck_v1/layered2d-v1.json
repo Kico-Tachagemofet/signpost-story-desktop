@@ -1,0 +1,34 @@
+{
+  "profile_id": "layered_2d.v1",
+  "scenario_id": "compass_rose_layered_2d_training",
+  "title": "已勘查分层沉船训练局 · 罗盘玫瑰号",
+  "source": "C6 author decision on the approved compass_rose planar footprints; no continuous slopes or cross-floor propagation",
+  "layer_heights": {"lower": 0, "main": 8000, "upper": 16000, "hold": -8000},
+  "planar_entrance_surfaces": [
+    {"source_surface_id": "compass_rose.stairs.main_lower_stair.upper", "layer_id": "main", "label": "主甲板舱梯入口平台", "source_footprint_u": [[30598,15775],[35598,15775],[35598,17218],[30598,17218]], "author_basis": "Root-approved C6 planar entrance decision; preserve the exact prior ramp footprint, flatten only its plane; no cross-layer travel through geometry."},
+    {"source_surface_id": "compass_rose.stairs.main_lower_stair.lower", "layer_id": "lower", "label": "下舱舱梯入口平台", "source_footprint_u": [[30598,17218],[35598,17218],[35598,20563],[30598,20563]], "author_basis": "Same C6 planar entrance decision, lower-floor half; all inter-floor movement remains an explicit paid connection."}
+  ],
+  "connections": [
+    {
+      "connection_id": "ship.lower_to_main",
+      "label": "沿舱梯前往主甲板",
+      "from_position": {"x_u": 33098, "y_u": 22064, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"},
+      "to_position": {"x_u": 33098, "y_u": 14274, "z_u": 8000, "surface_id": "compass_rose.main_deck", "layer_id": "main"},
+      "movement_cost_u": 13070,
+      "activation_radius_u": 1000,
+      "required_mode": "walk",
+      "cost_basis": "Frozen C5 approved stair centerline: rounded sqrt(3345^2+2000^2)=3897 plus rounded sqrt(1443^2+6000^2)=6171 plus two 1501u clear landing approaches; fixed 13070u, calculated only at authoring."
+    },
+    {
+      "connection_id": "ship.main_to_lower",
+      "label": "沿舱梯前往下舱",
+      "from_position": {"x_u": 33098, "y_u": 14274, "z_u": 8000, "surface_id": "compass_rose.main_deck", "layer_id": "main"},
+      "to_position": {"x_u": 33098, "y_u": 22064, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"},
+      "movement_cost_u": 13070,
+      "activation_radius_u": 1000,
+      "required_mode": "walk",
+      "cost_basis": "Same frozen centerline and clear landings as ship.lower_to_main, reverse direction."
+    }
+  ],
+  "interactions": []
+}

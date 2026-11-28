@@ -1,0 +1,38 @@
+{
+  "contract_version": "combat-runtime-approvals/3",
+  "approved": [
+    {
+      "runtime_version": "2.2.0",
+      "execution_profile": "common.dual_space.v3",
+      "content_pin": "sha256:c28f5789869f8940c5a2cf1636f523c65cd43184f9cafb1eea8902d6a04d1360",
+      "spatial_profiles": [
+        "abstract_space/3"
+      ]
+    },
+    {
+      "runtime_version": "2.2.0",
+      "execution_profile": "common.dual_space.v3",
+      "content_pin": "sha256:6de60991f9384b94dd072a5307531711dc088c5fe79e7e56839ed4b3f9054ae0",
+      "spatial_profiles": [
+        "abstract_space/3"
+      ]
+    },
+    {
+      "runtime_version": "2.2.0",
+      "execution_profile": "common.dual_space.v3",
+      "content_pin": "sha256:7deb4301704e7bbc0a712ff390a66da9cf389a5f9f22a38951ec935de2d5d27f",
+      "spatial_profiles": [
+        "abstract_space/3"
+      ]
+    },
+    {
+      "runtime_version": "2.2.0",
+      "execution_profile": "common.dual_space.v3",
+      "content_pin": "sha256:ae3ca41bc39d4484074140e5c7098b152dafee598fa75412417087d33d77af2d",
+      "spatial_profiles": [
+        "abstract_space/3",
+        "layered_2d.v1"
+      ]
+    }
+  ]
+}

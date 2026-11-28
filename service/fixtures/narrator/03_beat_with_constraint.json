@@ -1,0 +1,93 @@
+{
+ "_note": "假模型固定回复 03：带入之后那一拍（active_constraints 非空）；三具僵尸到了跟前，提议开战（encounter_proposal 指向海滩那组 index 0，理由两句）。第二条 wild 建议超上限，由校验器丢弃并记录。（棒 BJ：台词先英后中，npc_lines.text 存双语整段。）（棒 BK：台词各自成段，叙述另起段，段间空一行。）",
+ "status": "ok",
+ "output": {
+  "narrator_contract": "narrator/1",
+  "call_id": "<call_id>",
+  "mode": "beat",
+  "prose": "你握着锈剑站起来，剑柄上缠的海草还在往下滴水。水线那边，三具泡得发白的身体已经爬上湿沙，拖着缠满海藻的腿，一步一步朝礁石这边挪。你攥紧剑柄，嗓子先紧了一下。\n\n“Leon — they're coming this way.” “Leon——它们朝这边来了。”\n\nLeon 眯眼看了一眼山上圣堂的轮廓，又把视线收回到水线上，手已经搭在匕首柄上。\n\n“You want to save people. They won't wait for you to make up your mind.” “你想救人，它们可不会等你想清楚。”\n\n最前面那具已经到了跟前，下颌挂着半截渔网，喉咙里滚出湿漉漉的咕噜声，伸过来的手离你的剑尖不到一臂。背后是海，礁石后面还有人在喊。",
+  "stop": {
+   "reason": "check_or_engine",
+   "detail": "僵尸到了剑尖前，交手由引擎接着走",
+   "awaiting": "ada"
+  },
+  "check_proposals": [],
+  "time_skip_proposal": null,
+  "encounter_proposal": {
+   "proposal_id": "en-1",
+   "foe_index": 0,
+   "label": "岸上一波·溺亡水手",
+   "justification": {
+    "noticed": "三具僵尸已经爬上湿沙，最前面那具到了剑尖前",
+    "no_escape": "背后是海，礁石后面还有人在喊，退不开也绕不过去"
+   }
+  },
+  "options": [],
+  "action_suggestions": {
+   "ada": [
+    {
+     "text": "先砍最前面那具伸过来的手",
+     "source": {
+      "kind": "wild",
+      "ref": null
+     },
+     "role": "advance"
+    },
+    {
+     "text": "朝礁石后面喊一声让人躲好",
+     "source": {
+      "kind": "wild",
+      "ref": null
+     },
+     "role": "cost"
+    }
+   ],
+   "leon": [
+    {
+     "text": "绕到侧面去割最近那具的腿",
+     "source": {
+      "kind": "active_material",
+      "ref": "cn-0001"
+     },
+     "role": "his"
+    }
+   ]
+  },
+  "next_register": {
+   "occasion": "exploration",
+   "length": "long",
+   "mood": "湿沙上全是拖行的痕迹。"
+  },
+  "npc_lines": [
+   {
+    "npc_ref": "Ada",
+    "text": "“Leon — they're coming this way.” “Leon——它们朝这边来了。”",
+    "prose_span": {
+     "start": 80,
+     "end": 138
+    }
+   },
+   {
+    "npc_ref": "Leon",
+    "text": "“You want to save people. They won't wait for you to make up your mind.” “你想救人，它们可不会等你想清楚。”",
+    "prose_span": {
+     "start": 186,
+     "end": 277
+    }
+   }
+  ],
+  "env_changes": [
+   {
+    "description": "三具泡得发白的身体已经爬上湿沙",
+    "prose_span": {
+     "start": 28,
+     "end": 43
+    }
+   }
+  ],
+  "new_facts": [],
+  "nothing_happened": false,
+  "sidequest_signal": null,
+  "sidequest_trigger": null
+ }
+}

@@ -1,0 +1,2 @@
+# Single runtime dependency list; development/export packages are separate.
+-r service/requirements.txt

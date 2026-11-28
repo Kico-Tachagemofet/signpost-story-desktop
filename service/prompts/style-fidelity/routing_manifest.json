@@ -1,0 +1,200 @@
+{
+  "schema": "style-module-manifest/1",
+  "version": "0.2.0-fidelity",
+  "status": "source-restored-unverified",
+  "mode": "unified_scene",
+  "base_file": "actor_base.md",
+  "director_prompt_file": "director_routing.md",
+  "selection": {
+    "min_blocks": 0,
+    "max_blocks": 2,
+    "unknown_id": "reject",
+    "duplicate_id": "reject",
+    "order": "director_output",
+    "exclusive_groups": {
+      "place_familiarity": [
+        "place_arrival",
+        "place_revisit"
+      ]
+    }
+  },
+  "scales": {
+    "moment": "一个动作、一次观察或一个局部反应",
+    "exchange": "一个完整话头或一轮有来有回的交流",
+    "scene": "同一场所内一个完整的到达、辨认或关系经验",
+    "sequence": "数个已经授权、无需新决定的连续步骤"
+  },
+  "length_bands": {
+    "standard": {
+      "guidance": "篇幅按当前任务决定：局部描写可短，复杂场景充分展开。"
+    },
+    "brief": {
+      "guidance": "篇幅按当前任务决定：局部描写可短，复杂场景充分展开。"
+    },
+    "expanded": {
+      "guidance": "篇幅按当前任务决定：局部描写可短，复杂场景充分展开。"
+    }
+  },
+  "scene_blocks": [
+    {
+      "id": "place_arrival",
+      "file": "scene/place_arrival.md",
+      "exclusive_group": "place_familiarity"
+    },
+    {
+      "id": "place_revisit",
+      "file": "scene/place_revisit.md",
+      "exclusive_group": "place_familiarity"
+    },
+    {
+      "id": "anomaly_recognition",
+      "file": "scene/anomaly_recognition.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "investigation",
+      "file": "scene/investigation.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "relationship_interaction",
+      "file": "scene/relationship_interaction.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "travel_transition",
+      "file": "scene/travel_transition.md",
+      "exclusive_group": null
+    }
+  ],
+  "model_adapters": [
+    {
+      "id": "gpt_positive_actor",
+      "purposes": [
+        "beat"
+      ],
+      "model_family": "gpt",
+      "file": "adapters/actor_gpt_positive.md"
+    },
+    {
+      "id": "gpt_positive_director",
+      "purposes": [
+        "director",
+        "director_light"
+      ],
+      "model_family": "gpt",
+      "file": "adapters/director_gpt_positive.md"
+    }
+  ],
+  "model_matching": {
+    "model_name_regex": "^gpt(?:-|$)",
+    "case_insensitive": true,
+    "reasoning_effort_ignored": true,
+    "provider_kind_is_not_model_identity": true,
+    "unknown_alias": "no_automatic_match; explicit family mapping is not supported in this version"
+  },
+  "compatibility": {
+    "legacy_modes_preserved": [
+      "default",
+      "sultan",
+      "modular"
+    ],
+    "frozen_requests": "use their saved full text and assembly policy",
+    "new_mode": "unified_scene",
+    "legacy_without_snapshot": "original style-module directory retained; historical reader unchanged",
+    "personal_copies": "keep saved versions and enabled selection"
+  },
+  "technique_blocks": [
+    {
+      "examples_file": "techniques/concrete_detail.examples.md",
+      "id": "technique.concrete_detail",
+      "description": "原 v0.5 完整方法与 E01，按当前场景选用。",
+      "source_unit": "V5:具体细节与艺术选择/E01",
+      "when_to_use": "需要让身体、物件、空间、声音与活动相互联系，写清地方怎样存在时。",
+      "file": "techniques/concrete_detail.guide.md",
+      "name": "具体细节与艺术选择"
+    },
+    {
+      "examples_file": "techniques/anomaly_focus.examples.md",
+      "id": "technique.anomaly_focus",
+      "description": "原 v0.5 完整方法与 E02，按当前场景选用。",
+      "source_unit": "V5:高异常场景的重点与冲击力/E02",
+      "when_to_use": "场景需要强烈的异常感，值得把主要篇幅与感官精度交给一个核心形象、行为或关系时。",
+      "file": "techniques/anomaly_focus.guide.md",
+      "name": "高异常场景的重点与冲击力"
+    },
+    {
+      "examples_file": "techniques/delayed_decoding.examples.md",
+      "id": "technique.delayed_decoding",
+      "description": "原 v0.5 完整方法与 E03，按当前场景选用。",
+      "source_unit": "V5:延迟解码/E03",
+      "when_to_use": "人物忙于事务，或距离、遮蔽、运动使辨认稍慢时；辨认条件具备时直接命名。",
+      "file": "techniques/delayed_decoding.guide.md",
+      "name": "延迟解码"
+    },
+    {
+      "examples_file": "techniques/defamiliarization.examples.md",
+      "id": "technique.defamiliarization",
+      "description": "原 v0.5 完整方法与 E04，按当前场景选用。",
+      "source_unit": "V5:陌生化/E04",
+      "when_to_use": "惯常名称使已知经验被迅速略过，需要重新感觉其形态、身体关系、动作与用途时。",
+      "file": "techniques/defamiliarization.guide.md",
+      "name": "陌生化"
+    },
+    {
+      "examples_file": "techniques/free_indirect.examples.md",
+      "id": "technique.free_indirect",
+      "description": "原 v0.5 完整方法与 E05，按当前场景选用。",
+      "source_unit": "V5:自由间接文体/E05",
+      "when_to_use": "当前视角允许演出相应人物的经验与内心，需要让其语气与判断进入叙述时。",
+      "file": "techniques/free_indirect.guide.md",
+      "name": "自由间接文体"
+    },
+    {
+      "examples_file": "techniques/detail_recurrence.examples.md",
+      "id": "technique.detail_recurrence",
+      "description": "原 v0.5 完整方法与 E06，按当前场景选用。",
+      "source_unit": "V5:细节的复现与意义积累/E06",
+      "when_to_use": "已有物件、动作、词语或习惯因关系、位置、使用者或后果变化，获得新分量时。",
+      "file": "techniques/detail_recurrence.guide.md",
+      "name": "细节的复现与意义积累"
+    },
+    {
+      "examples_file": "techniques/pause_summary.examples.md",
+      "id": "technique.pause_summary",
+      "description": "原 v0.5 完整方法与 E07，按当前场景选用。",
+      "source_unit": "V5:描写性停顿与概述/E07",
+      "when_to_use": "值得观看的片刻需要停留，或已明确的平常过程、反复经验需要概述时。",
+      "file": "techniques/pause_summary.guide.md",
+      "name": "描写性停顿与概述"
+    },
+    {
+      "examples_file": "techniques/sultan_negotiation.examples.md",
+      "id": "technique.sultan_negotiation",
+      "description": "旧运行稿的适用方法原条款与完整独立示例。",
+      "source_unit": "S:#### 例一：",
+      "when_to_use": "人物需要亮明利害、拒绝要求或作连贯表态，且本场已有相应关系与事实时。",
+      "file": "techniques/sultan_negotiation.guide.md",
+      "name": "旧账与权力不对等的交涉"
+    },
+    {
+      "examples_file": "techniques/sultan_farewell.examples.md",
+      "id": "technique.sultan_farewell",
+      "description": "旧运行稿的适用方法原条款与完整独立示例。",
+      "source_unit": "S:#### 例二：",
+      "when_to_use": "前文支持坦白、道别、真诚情绪与复杂态度，需要用日常处境落定变化时。",
+      "file": "techniques/sultan_farewell.guide.md",
+      "name": "坦白与道别"
+    },
+    {
+      "examples_file": "techniques/sultan_process.examples.md",
+      "id": "technique.sultan_process",
+      "description": "旧运行稿的适用方法原条款与完整独立示例。",
+      "source_unit": "S:#### 例三：",
+      "when_to_use": "连续过程已经获得授权和必要裁定，需概述既定步骤并承接实际结果、代价与人物态度时。",
+      "file": "techniques/sultan_process.guide.md",
+      "name": "连续过程、荒诞研究与世俗代价"
+    }
+  ],
+  "assembly_policy": "source-fidelity/1"
+}

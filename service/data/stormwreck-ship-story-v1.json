@@ -1,0 +1,51 @@
+{
+  "schema": "stormwreck-ship-story/1",
+  "scenario_id": "compass_rose_layered_2d_story",
+  "base_declaration": "layered2d-v1.json",
+  "title": "罗盘玫瑰号 · 当前沉船遭遇",
+  "source_ref": "app:stormwreck-ship-story-placement/1",
+  "adoption": "Current-room combat placement on the previously approved planar ship geometry. These are application staging choices, not exact positions asserted by the book. Actual party and encounter instances, arrival, door facts, light and unrevealed identities remain authoritative.",
+  "rooms": {
+    "room.C4": {
+      "encounter_id": "stormwreck.shipwreck.captain",
+      "layout_source": "Use the actual current world scene rule.layout_key selected by the existing completed force-door receipts. No new alert predicate or unimplemented wheel branch is inferred. Coordinates are explicit application staging on adopted ship geometry, not book-exact locations.",
+      "layouts": {
+        "cabin_unalerted": {
+          "adoption": "Existing ordinary cabin arrival; zombies remain inside the cabin away from the door.",
+          "party_positions": [
+            {"x_u": 16000, "y_u": 13000, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"},
+            {"x_u": 16000, "y_u": 8000, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"}
+          ],
+          "enemy_positions": [
+            {"x_u": 11000, "y_u": 13000, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"},
+            {"x_u": 7500, "y_u": 13000, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"}
+          ]
+        },
+        "door_alerted": {
+          "adoption": "Actual alerted-door arrival: current party at the deck approach, the same two zombies staged on the cabin side of the actual captain door.",
+          "party_positions": [
+            {"x_u": 23000, "y_u": 12394, "z_u": 8000, "surface_id": "compass_rose.main_deck", "layer_id": "main"},
+            {"x_u": 27000, "y_u": 12394, "z_u": 8000, "surface_id": "compass_rose.main_deck", "layer_id": "main"}
+          ],
+          "enemy_positions": [
+            {"x_u": 17000, "y_u": 12394, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"},
+            {"x_u": 13500, "y_u": 12394, "z_u": 8000, "surface_id": "compass_rose.captain", "layer_id": "main"}
+          ]
+        }
+      },
+      "known_surfaces": ["compass_rose.captain", "compass_rose.portal.captain_door", "compass_rose.main_deck"]
+    },
+    "room.C8": {
+      "encounter_id": "stormwreck.shipwreck.lower",
+      "party_positions": [
+        {"x_u": 39000, "y_u": 21000, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"},
+        {"x_u": 42000, "y_u": 24000, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"}
+      ],
+      "enemy_positions": [
+        {"x_u": 49000, "y_u": 20000, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"},
+        {"x_u": 54000, "y_u": 20000, "z_u": 0, "surface_id": "compass_rose.lower_floor", "layer_id": "lower"}
+      ],
+      "known_surfaces": ["compass_rose.lower_floor", "compass_rose.main_deck"]
+    }
+  }
+}

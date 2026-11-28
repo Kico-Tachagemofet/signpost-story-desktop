@@ -1,0 +1,35 @@
+{
+  "contract_version": "stormwreck-C4-abstract-arrival/1",
+  "adoption_id": "root.stormwreck.C4.contact.20261028",
+  "source_refs": [
+    {"path": "packs/stormwreck/worldbook.json", "uid": 32, "pointer": "/entries/32/content"},
+    {"path": "authoring/stormwreck/combat_v1/evidence/private-source/page-57.txt", "physical_page": 57,
+      "section": "C4 Captain's Quarters",
+      "excerpt": "If the characters dropped the wheel in area C3 or needed more than one Strength check to open the door into this room, the two zombies are beside the door when it opens. Otherwise, they're aimlessly shuffling around the cabin. In either case, they move to attack the characters right away."}
+  ],
+  "encounter_id": "stormwreck.shipwreck.captain",
+  "location_id": "cursed_shipwreck",
+  "room_id": "room.C4",
+  "arrival_route_id": "room.C1>room.C4",
+  "source_key": "check.stormwreck.C4.force_door",
+  "count": 2,
+  "statblock": "/僵尸",
+  "layout_authority": "explicit_root_author_default_not_PDF_exact_distances_or_map_coordinates",
+  "party_roles": ["Ada", "Leon"],
+  "layouts": {
+    "door_alerted": {"Ada": 0, "Leon": -5000, "zombie.0": 5000, "zombie.1": 10000},
+    "cabin_unalerted": {"Ada": 0, "Leon": -5000, "zombie.0": 8000, "zombie.1": 13000}
+  },
+  "center_bounds_u": {"minimum_u": -6500, "maximum_u": 14500},
+  "support_adoption": {
+    "kind": "straight_supported_route",
+    "support_id": "stormwreck.C4.abstract.contact_floor",
+    "elevation_u": 0,
+    "line_of_effect": "clear",
+    "scope": "local_abstract_contact_line_only",
+    "authority": "explicit_root_author_default_not_full_cabin_geometry"
+  },
+  "knowledge_adoption": "open_door_arrival_reveals_exactly_current_two_enemies_and_actual_party",
+  "alert_branch": "count_actual_completed_C4_force_door_mechanical_receipts_in_same_scene; more_than_one_is_door_alerted",
+  "wheel_branch": "actual_C3_wheel_drop_producer_is_not_implemented_in_this_slice"
+}

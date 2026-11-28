@@ -1,0 +1,579 @@
+{
+  "contract_version": "common-world-spells-passives/1",
+  "adoption_id": "root.world-spells-passives.20261029",
+  "world_operation_revision": "stormwreck.world-operations.20261029.2",
+  "features": {
+    "world_spells": true,
+    "world_action_frame": true,
+    "alert": true,
+    "fey_ancestry": true,
+    "actor_phb": true,
+    "charlatan": true,
+    "second_story_normal_climb": true,
+    "world_survival": true,
+    "harpy_source_actions": true,
+    "always_c1_rigging": true
+  },
+  "adoptions": {
+    "combat_end": "clear_concentration_and_dependents",
+    "actor_jiaobei": "one_actual_cup_resolves_this_check_no_opposed_second_probability",
+    "second_story": "normal_speed_climb_only",
+    "long_rest_seconds": 28800,
+    "trance": "source_trait_does_not_change_adopted_party_long_rest",
+    "encumbrance": "existing_standard_movement_baseline",
+    "fall_resistance": false,
+    "dexterity_jump_bonus": false
+  },
+  "source_excerpts": {
+    "alert": {
+      "desc": "你的先攻获得+5加值\n你在意识清醒时无法被突袭\n你看不到的生物对你发动攻击检定时，无法因此获得优势",
+      "src": "PHB",
+      "mech": {
+        "init_bonus": 5
+      }
+    },
+    "actor": {
+      "desc": "你的魅力增加 1，上限为20\n当你试图将自己扮演成另一个人时，你进行魅力（欺瞒）和魅力（表演）检定时具有优势\n你可以模仿另一个生物的说话口吻和声音。前提是你必须听过被模仿者至少1分钟的说话或发声。对方聆听你的模仿时可以进行一次感知（洞悉）检定，并与你的魅力（欺瞒）检定进行对抗，若对方胜出便会意识到声音是模仿出来的",
+      "src": "PHB",
+      "mech": {
+        "half_asi": [
+          "魅力"
+        ]
+      }
+    },
+    "charlatan": {
+      "skills": [
+        "欺瞒",
+        "巧手"
+      ],
+      "tools": [
+        "易容工具",
+        "文书伪造工具"
+      ],
+      "languages_n": null,
+      "feature": {
+        "name": "假身份",
+        "desc": "你可以伪装成另一个身份，还附带关于该身份的相关的人证物证，并且必须先乔装打扮来让你进入角色。此外，你还可以伪造含有官方格式和私人笔迹的文书，前提是你必须曾见过此类文件以及目标的笔迹以作范本。"
+      },
+      "src": "needs_source"
+    },
+    "tools": {
+      "易容工具": {
+        "desc": "对于伪装者来说，易容工具是必不可少的，它可以让使用者轻易地改头换面\n欺瞒：在某些情况下，一副伪装可以提高你撒谎的能力\n恐吓：合适的伪装会让你看起来更可怕，不管你是想假扮成瘟疫患者来吓跑路人或是装成暴徒以恐吓一帮恶棍\n表演：巧妙的化妆可以提升观众的体验，前提是化妆要设计得当，能够唤起想要的反应\n说服：人们往往会信任穿制服的人。如果你伪装成一个权威人物，你与他人的交涉会更有说服力\n易容：你可以在长休中制造一套伪装物品。完成后你可以花费1分钟时间来变装。为了避免过度的关注，你一次只能携带一套伪装，除非你有一个背包或类似的方法来隐藏它们。每套伪装重1磅。在其他时候，需要10分钟来制作一套适当修改外观的的伪装，而大幅改变外观则需要30分钟"
+      },
+      "文书伪造工具": {
+        "desc": "文书伪造工具通常用于伪造一份信用文书和模仿某人的印章或签名\n奥秘：文书伪造工具与奥秘技能搭配可以鉴定一件魔法物品的真伪\n欺瞒：一份精心伪造的文书，比如贵族血统证明或管制区通行证，可以让你的谎言更有可信度\n历史：文书伪造工具与你的历史知识相结合，可以让你更轻易地伪造历史文献或鉴定文献的真伪\n调查：当你检查一个物件时，文书伪造工具熟练项有助于你判断该物件是如何制成的，以及它的真伪\n其他工具：掌握其他工具的用法可以提高你所制赝品的可信度\n快速伪造：你在一次短休中可以伪造篇幅不超过1页的假文书。而一次长休中，你至多可以制造4页的文书。你进行一次附带文书伪造工具熟练加值的智力检定，以决定他人识破赝品的智力（调查）检定DC值"
+      },
+      "盗贼工具": {
+        "desc": "熟练掌握这些工具可以了解陷阱和锁的基本知识\n历史：你对陷阱的知识能让你在回答关于以陷阱出名的名胜的问题具有额外的洞察力\n调查、察觉：你在搜索陷阱时具有额外的洞察力，因为你已熟知各类陷阱的外在迹象\n设置陷阱：如同你可以解除陷阱一样，你也可以设置陷阱。你可以在短休中使用手头上的物品制造陷阱。你进行一次检定，检定的最终结果将作为他人发现或解除该陷阱的DC值。陷阱造成的伤害值取决于制造它所用的材料（例如毒药或武器），或等同于你检定结果的一半，这将由DM决定"
+      }
+    },
+    "sleep": {
+      "en": "Sleep",
+      "level": 1,
+      "school": "附魔",
+      "ritual": false,
+      "cast": "1动作",
+      "range": "90尺",
+      "components": {
+        "v": true,
+        "s": true,
+        "m": true,
+        "mat": "一把细沙，玫瑰花瓣，或一只蟋蟀"
+      },
+      "conc": false,
+      "duration": "1分钟",
+      "desc": "该法术使一些生物陷入魔法造成的沉睡中。掷一次5d8；其结果为受该法术影响生物的生命值总数。你指定施法距离一点，该点周围20尺区域内的生物以剩余生命值由小至大的顺序受法术影响（生效时忽略昏迷生物）。\n计算受法术影响生物时，从剩余生命值最低的生物开始逐个计算。每个受术生物均陷入昏迷，直至法术终止。睡眠者受到伤害也会惊醒，又或者由其他人以一个动作将其摇醒或打醒。法术掷骰的生命值总数减去一个受术生物的生命值后，余数再用以计算生命值稍高者是否受法术影响。生物剩余生命值，必须小于等于该余数法术才能成功影响该生物。\n不死生物以及免疫魅惑效果的生物不受该法术影响。\n升环施法效应：使用二环或更高法术位施展该法术时，使用的法术位每比一环高一环，法术的掷骰就增加2d8。",
+      "classes": [
+        "Bard",
+        "Sorcerer",
+        "Wizard",
+        "special"
+      ],
+      "src": "PHB"
+    }
+  },
+  "sources": [
+    {
+      "path": "party/demo-mechanics.json",
+      "section": "Actor / Fey / Second-Story current selected card"
+    },
+    {
+      "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+      "kind": "root_adoption",
+      "runtime_path_required": false
+    }
+  ],
+  "scenes": {
+    "dragons_rest.A1.contact": {
+      "location_id": "dragons_rest",
+      "room_id": "room.A1",
+      "party_offsets": {
+        "Ada": 0,
+        "Leon": -5000
+      },
+      "bounds": [
+        -10000,
+        22000
+      ],
+      "elevation_u": 0,
+      "terrain_multiplier": 1,
+      "light": "bright",
+      "sunlight": false,
+      "anchors": {
+        "entry": 0,
+        "clear": 5000,
+        "table": 10000
+      },
+      "contacts": {
+        "scene.A1.contact": {
+          "npc.kilnip": {
+            "name": "Kilnip",
+            "template_key": "stormwreck_kobold",
+            "offset_u": 10000,
+            "attitude": "friendly",
+            "language": "Common"
+          },
+          "npc.frub": {
+            "name": "Frub",
+            "template_key": "stormwreck_kobold",
+            "offset_u": 15000,
+            "attitude": "friendly",
+            "language": "Common"
+          }
+        }
+      },
+      "source_refs": [
+        {
+          "pdf_physical_pages": [
+            41,
+            42,
+            43
+          ],
+          "printed_pages": [
+            8,
+            9,
+            10
+          ],
+          "kind": "original_npc_identity_and_room"
+        },
+        {
+          "kind": "author_default",
+          "fact": "current contact positions, ordinary conversation, shaded band"
+        }
+      ],
+      "anchor_labels": {
+        "entry": "门口",
+        "clear": "空旷处",
+        "table": "桌边"
+      }
+    },
+    "ship.C1.deck": {
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C1",
+      "party_offsets": {
+        "Ada": 0,
+        "Leon": -5000
+      },
+      "bounds": [
+        -15000,
+        20000
+      ],
+      "elevation_u": 0,
+      "terrain_multiplier": 1,
+      "light": "outdoor_clock",
+      "sunlight": true,
+      "anchors": {
+        "arrival": 0,
+        "clear": 10000,
+        "mast_foot": 20000,
+        "stairs_to_C8": 15000
+      },
+      "source_refs": [
+        {
+          "pdf_physical_pages": [
+            56
+          ],
+          "kind": "original_deck"
+        },
+        {
+          "kind": "author_default",
+          "fact": "local scalar deck band"
+        }
+      ],
+      "anchor_labels": {
+        "arrival": "登船落脚处",
+        "clear": "空旷处",
+        "mast_foot": "桅杆脚下",
+        "stairs_to_C8": "下层楼梯口"
+      }
+    },
+    "ship.C8.lower": {
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C8",
+      "party_offsets": {
+        "Ada": 0,
+        "Leon": -5000
+      },
+      "bounds": [
+        -10000,
+        45000
+      ],
+      "elevation_u": 0,
+      "terrain_multiplier": 2,
+      "light": "interior_clock",
+      "sunlight": false,
+      "anchors": {
+        "stairs": 0,
+        "wet_floor": 15000,
+        "aft": 30000,
+        "midship_clear": 20000
+      },
+      "encounter_id": "stormwreck.shipwreck.lower",
+      "enemy_offsets": [
+        10000,
+        30000
+      ],
+      "initially_unrecognized": [
+        "stormwreck_ghoul"
+      ],
+      "reveal_on": [
+        "move",
+        "attack"
+      ],
+      "source_refs": [
+        {
+          "pdf_physical_pages": [
+            58
+          ],
+          "printed_pages": [
+            25
+          ],
+          "kind": "original_lower_difficult_terrain_and_lurking_ghoul"
+        },
+        {
+          "kind": "author_default",
+          "fact": "local encounter spacing"
+        },
+        {
+          "kind": "root_approved_author_default",
+          "fact": "midship_clear=20000 is a declared local supported placement, not a source-map measurement; coverage uses actual bodies",
+          "approved_on": "2026-10-29"
+        }
+      ],
+      "anchor_labels": {
+        "stairs": "楼梯口",
+        "wet_floor": "积水地板",
+        "aft": "货舱后部",
+        "midship_clear": "货舱中段空地"
+      }
+    },
+    "ship.C1.harpy_return": {
+      "base_scene": "ship.C1.deck",
+      "encounter_id": "stormwreck.shipwreck.harpy",
+      "template_key": "stormwreck_harpy",
+      "enemy_offset_u": 75000,
+      "bounds": [
+        -15000,
+        80000
+      ],
+      "supports": [
+        {
+          "id": "deck",
+          "minimum_u": -15000,
+          "maximum_u": 20000,
+          "start_u": -15000,
+          "x_u": -15000,
+          "z_u": 0,
+          "axis": "horizontal"
+        },
+        {
+          "id": "rigging",
+          "minimum_u": 20000,
+          "maximum_u": 70000,
+          "start_u": 20000,
+          "x_u": 20000,
+          "z_u": 0,
+          "axis": "vertical"
+        },
+        {
+          "id": "crow_nest",
+          "minimum_u": 70000,
+          "maximum_u": 80000,
+          "start_u": 70000,
+          "x_u": 20000,
+          "z_u": 50000,
+          "axis": "horizontal"
+        }
+      ],
+      "anchors": {
+        "ladder_top": 70000,
+        "nest": 75000
+      },
+      "connector": {
+        "connector_id": "C1.crow_nest.ladder",
+        "from_anchor": "mast_foot",
+        "to_anchor": "ladder_top",
+        "length_u": 50000,
+        "mode": "climb",
+        "check": null,
+        "safe": true
+      },
+      "source_refs": [
+        {
+          "pdf_physical_pages": [
+            56,
+            60
+          ],
+          "printed_pages": [
+            23,
+            27
+          ],
+          "kind": "original_50ft_secure_ladder_and_rest_return"
+        },
+        {
+          "kind": "author_default",
+          "fact": "upright 50ft limited support and two distinct top positions, not source-map measurement"
+        },
+        {
+          "kind": "root_approved_author_default",
+          "fact": "First free current upper-support landing from 75000/80000/70000; preserve actual chosen instance position",
+          "approved_on": "2026-10-29"
+        }
+      ],
+      "landing_offsets_u": [
+        75000,
+        80000,
+        70000
+      ],
+      "anchor_labels": {
+        "ladder_top": "绳梯顶端",
+        "nest": "瞭望巢"
+      }
+    },
+    "clifftop.D4.author_start": {
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "party_offsets": {
+        "Ada": 0,
+        "Leon": -5000
+      },
+      "bounds": [
+        -10000,
+        22000
+      ],
+      "elevation_u": 0,
+      "terrain_multiplier": 1,
+      "light": "bright",
+      "sunlight": false,
+      "anchors": {
+        "entry": 0,
+        "clear": 5000,
+        "work_surface": 10000
+      },
+      "source_refs": [
+        {
+          "kind": "module_operation_source",
+          "path": "service/stormwreck_play/module_object_data.json",
+          "room_id": "room.D4"
+        },
+        {
+          "kind": "author_default",
+          "fact": "explicit D4 initial safe working band, no rune/lock result"
+        }
+      ],
+      "anchor_labels": {
+        "entry": "门口",
+        "clear": "空旷处",
+        "work_surface": "桌边"
+      }
+    }
+  },
+  "author_fixtures": {
+    "alert.fungus.contact": {
+      "kind": "contact_encounter",
+      "template_key": "stormwreck_violet_fungus",
+      "enemy_role": "fungus",
+      "party_offsets": {
+        "Ada": 15000,
+        "Leon": 20000
+      },
+      "enemy_offset_u": 0,
+      "approach_offsets": {
+        "Ada": 10000,
+        "Leon": 15000
+      },
+      "bounds": [
+        -10000,
+        30000
+      ],
+      "stationary": true,
+      "recognition": "false_appearance",
+      "trigger": "actual_approach",
+      "light": "bright",
+      "obscured": false,
+      "source_kind": "independent_author_initial_scene_not_B2",
+      "location_id": "dragons_rest",
+      "room_id": "room.A1",
+      "scene_key": "author.alert.fungus.contact",
+      "module_interactions": false
+    },
+    "alert.fungus.obscured": {
+      "kind": "contact_encounter",
+      "template_key": "stormwreck_violet_fungus",
+      "enemy_role": "fungus",
+      "party_offsets": {
+        "Ada": 15000,
+        "Leon": 20000
+      },
+      "enemy_offset_u": 0,
+      "approach_offsets": {
+        "Ada": 10000,
+        "Leon": 15000
+      },
+      "bounds": [
+        -10000,
+        30000
+      ],
+      "stationary": true,
+      "recognition": "false_appearance",
+      "trigger": "actual_approach",
+      "light": "bright",
+      "obscured": true,
+      "obscurity_source": "author.initial.dense_growth_heavy_obscurement",
+      "source_kind": "independent_author_initial_scene_not_B2",
+      "location_id": "dragons_rest",
+      "room_id": "room.A1",
+      "scene_key": "author.alert.fungus.obscured",
+      "module_interactions": false
+    },
+    "items.sleep_forgery": {
+      "kind": "initial_inventory",
+      "source_kind": "independent_author_initial_items_not_Stormwreck_rewards",
+      "items": [
+        {
+          "owner_name": "Ada",
+          "kind": "spell_scroll",
+          "key": "sleep_scroll",
+          "label": "睡眠术卷轴",
+          "quantity": 1,
+          "spell_source": "睡眠术",
+          "spell_level": 1,
+          "class_list": [
+            "Bard",
+            "Sorcerer",
+            "Wizard"
+          ],
+          "range_u": 90000,
+          "radius_u": 20000,
+          "duration_seconds": 60,
+          "source_ref": "spells5e.json#/睡眠术"
+        },
+        {
+          "owner_name": "Leon",
+          "kind": "tool",
+          "key": "forgery_kit",
+          "label": "文书伪造工具",
+          "quantity": 1,
+          "source_ref": "equipment5e.json#/tools/文书伪造工具"
+        },
+        {
+          "owner_name": "Leon",
+          "kind": "paper",
+          "key": "paper",
+          "label": "纸",
+          "quantity": 2,
+          "source_ref": "equipment5e.json#/gear/纸（每张）"
+        },
+        {
+          "owner_name": "Leon",
+          "kind": "ink",
+          "key": "ink",
+          "label": "墨水剂量",
+          "quantity": 2,
+          "source_ref": "equipment5e.json#/gear/墨水（1盎司瓶）",
+          "quantity_adoption": "two explicit author ink work portions, one per page"
+        },
+        {
+          "owner_name": "Leon",
+          "kind": "document_exemplar",
+          "key": "shipping_note",
+          "label": "已见的一页普通运货清单范本",
+          "quantity": 1,
+          "language": "Common",
+          "handwriting_observed": true,
+          "format_observed": true,
+          "confers_authority": false,
+          "source_ref": "author.initial.ordinary_shipping_note"
+        }
+      ],
+      "location_id": "dragons_rest",
+      "room_id": "room.A1",
+      "scene_key": "dragons_rest.A1.contact",
+      "module_interactions": true
+    },
+    "module.D4.author_start": {
+      "kind": "module_start",
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "scene_key": "clifftop.D4.author_start",
+      "module_interactions": true,
+      "source_kind": "independent_author_start_not_a_pass_through_D2",
+      "initial_results": []
+    }
+  },
+  "module_checks": {
+    "D4.journal_trap": {
+      "source_ref": {
+        "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+        "physical_page": 65,
+        "section": "D4 Scholar’s Journal",
+        "read_by": "host_sol_max actual PDF extraction 2026-10-29"
+      },
+      "trigger": "actual successful new opening while rune armed",
+      "target": "opener_only",
+      "dice": "1d6",
+      "damage_type": "poison",
+      "save": null,
+      "rune_perception_dc": 15,
+      "disarm_arcana_dc": 11,
+      "pick_lock_dc": 10,
+      "break_lock_dc": 12,
+      "manual_disarm": "actual sharp implement scratches rune"
+    }
+  },
+  "world_survival": {
+    "source_key": "survival.world_wait",
+    "death_save_interval_seconds": 6,
+    "natural_recovery_dice": "1d4",
+    "recovery_unit_seconds": 3600,
+    "same_second_order": [
+      "death_save",
+      "effect_boundary",
+      "region_damage"
+    ],
+    "source_ref": {
+      "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat#StabilizingaCreature",
+      "kind": "Basic Rules 2014",
+      "root_adoption": "passive_wait_not_actor_action"
+    }
+  },
+  "public_anchor_labels": {
+    "entry": "门口",
+    "clear": "空旷处",
+    "table": "桌边",
+    "work_surface": "桌边",
+    "door": "舱门边",
+    "floor": "舱内地板",
+    "arrival": "登船落脚处",
+    "mast_foot": "桅杆脚下",
+    "stairs_to_C8": "下层楼梯口",
+    "ladder_top": "绳梯顶端",
+    "nest": "瞭望巢",
+    "stairs": "楼梯口",
+    "wet_floor": "积水地板",
+    "aft": "货舱后部",
+    "midship_clear": "货舱中段空地",
+    "approach": "靠近静止菌丛处"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "stormwreck-world-interactions/1",
+  "adoption": "root/world-spells-passives-20261029/step-context.md",
+  "scope": "finite_normal_contact_and_ship_rest_sources; no_director_or_new_rewards",
+  "sources": {
+    "residents": [
+      {"path": "original_source_pdf", "physical_page": 41, "printed_page": 8, "section": "Dragon's Rest / Kobolds", "fact": "Residents other than Runara live in A1; ordinary kobolds are initially friendly unless noted; Frub eagerly asks questions."},
+      {"path": "original_source_pdf", "physical_page": 42, "printed_page": 9, "section": "Kobolds", "fact": "Kilnip is tired, sleeps few hours, and is an eager conversationalist; Myla alone in this group is specifically winged."},
+      {"path": "original_source_pdf", "physical_page": 43, "printed_page": 10, "section": "A1 Path and Monastic Cells", "fact": "The fifth and sixth cells have hammocks for the other eight kobolds."},
+      {"path": "packs/stormwreck/worldbook.json", "uid": 9, "pointer": "/entries/9/content"},
+      {"path": "packs/stormwreck/worldbook.json", "uid": 18, "pointer": "/entries/18/content"}
+    ],
+    "harpy_return": [
+      {"path": "original_source_pdf", "physical_page": 60, "printed_page": 27, "section": "Harpy's Return", "fact": "Finding the chest then returning to the lower deck, or completing a short or long rest on the ship, returns the same harpy; it confronts the party when they next show themselves on the main deck."},
+      {"path": "original_source_pdf", "physical_page": 56, "printed_page": 23, "section": "C1 Main Deck", "fact": "The intact safe rope ladder climbs fifty feet to the crow's nest; the upper perch is distinct from the main deck."}
+    ]
+  },
+  "npcs": [
+    {"npc_ref": "npc.kilnip", "name": "Kilnip", "template_key": "stormwreck_kobold", "template_path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_kobold.json", "source_group": "residents", "initial_attitude": "friendly", "location_id": "dragons_rest", "home_room_id": "room.A1", "contact_role": "voice_sample_speaker", "author_contact_offset_u": 10000},
+    {"npc_ref": "npc.frub", "name": "Frub", "template_key": "stormwreck_kobold", "template_path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_kobold.json", "source_group": "residents", "initial_attitude": "friendly", "location_id": "dragons_rest", "home_room_id": "room.A1", "contact_role": "actual_observer", "author_contact_offset_u": 15000}
+  ],
+  "contact": {
+    "contact_id": "scene.A1.contact",
+    "source_key": "scene.A1.contact",
+    "location_id": "dragons_rest",
+    "room_id": "room.A1",
+    "npc_refs": ["npc.kilnip", "npc.frub"],
+    "duration_seconds": 6,
+    "author_arrangement": "Explicit normal contact at the shaded A1 cells establishes current presence; these current offsets are an author layout, not measured map coordinates or an NPC director schedule.",
+    "source_group": "residents",
+    "actual_C_scene_required": true
+  },
+  "voice_sample": {
+    "speaker_npc_ref": "npc.kilnip",
+    "duration_seconds": 60,
+    "requires": ["actual_current_contact", "speaker_can_speak", "actual_listener_hearing", "same_current_scene"],
+    "source_rule": "feats5e.json#/演员",
+    "knowledge": "Only actual qualified listeners acquire this source sample; no hidden history, quest, reward or attitude change is implied."
+  },
+  "harpy_return": {
+    "encounter_id": "stormwreck.shipwreck.harpy",
+    "location_id": "cursed_shipwreck",
+    "visible_room_id": "room.C1",
+    "ordinary_operations": ["rest.short", "rest.long"],
+    "excluded_operations": ["song_of_rest"],
+    "heard_fact": "ship.harpy_landing_heard",
+    "source_group": "harpy_return",
+    "trigger": "source ordinary short or long rest completed on the ship; visible when present on C1",
+    "additional_seconds": 0,
+    "episode": "same_first_returned_harpy; existing linked/resolved/cleared episode is retained"
+  },
+  "adopted_work_seconds": {"normal_contact": 6, "listen_voice": 60, "mimic": 6, "investigate_illusion": 6, "minor_disguise": 600, "forge_one_page": 3600},
+  "work_is_group_rest": false,
+  "group_long_rest_seconds_retained": 28800
+}

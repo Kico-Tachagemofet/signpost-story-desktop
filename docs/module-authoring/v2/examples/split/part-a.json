@@ -1,0 +1,197 @@
+{
+  "schema": "module-author-materials/2",
+  "module_id": "small-gate-example",
+  "draft_id": "sample-a",
+  "scope": {
+    "mode": "sample",
+    "source_refs": [
+      {
+        "block_id": "s001.p0001",
+        "start": 0,
+        "end": 42
+      },
+      {
+        "block_id": "s001.p0001",
+        "start": 43,
+        "end": 73
+      }
+    ],
+    "purpose": "场景呈现、个人发现与门锁规则"
+  },
+  "units": [
+    {
+      "id": "unit.room",
+      "title": "门旁场景",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ]
+    },
+    {
+      "id": "unit.lock",
+      "title": "门锁规则",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 43,
+          "end": 73
+        }
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "view.room-entry",
+      "unit_id": "unit.room",
+      "default": "gm",
+      "segments": [
+        {
+          "start": 0,
+          "end": 21,
+          "audience": "public"
+        },
+        {
+          "start": 32,
+          "end": 42,
+          "audience": "character",
+          "character_id": "observer",
+          "gate_fact": "key.mark-seen"
+        }
+      ]
+    },
+    {
+      "id": "view.lila",
+      "unit_id": "unit.room",
+      "default": "gm",
+      "segments": [
+        {
+          "start": 5,
+          "end": 10,
+          "audience": "public"
+        }
+      ]
+    }
+  ],
+  "read_bindings": [
+    {
+      "id": "read.room",
+      "unit_id": "unit.room",
+      "view_id": "view.room-entry"
+    },
+    {
+      "id": "read.lila",
+      "unit_id": "unit.room",
+      "view_id": "view.lila"
+    },
+    {
+      "id": "read.lock",
+      "unit_id": "unit.lock"
+    }
+  ],
+  "entities": [
+    {
+      "id": "room.gate",
+      "kind": "room",
+      "label": "东门",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ],
+      "reads": [
+        "read.room"
+      ]
+    },
+    {
+      "id": "npc.lila",
+      "kind": "npc",
+      "label": "莉拉",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ],
+      "reads": [
+        "read.lila"
+      ]
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "mechanism.lock",
+      "label": "打开门锁",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 43,
+          "end": 73
+        }
+      ],
+      "fields": {
+        "prerequisite": {
+          "value": "盗贼工具",
+          "origin": "source"
+        },
+        "check": {
+          "value": {
+            "kind": "ability_check",
+            "ability": "dex"
+          },
+          "origin": "source"
+        },
+        "dc": {
+          "value": 12,
+          "origin": "source"
+        },
+        "success": {
+          "value": "开门",
+          "origin": "source"
+        },
+        "failure": {
+          "value": "保持上锁",
+          "origin": "source"
+        }
+      }
+    }
+  ],
+  "knowledge": [
+    {
+      "fact_id": "key.mark-seen",
+      "condition": "靠近查看钥匙",
+      "scope": "personal",
+      "recipient_ids": [
+        "observer"
+      ],
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "item_id": "original.room",
+      "unit_ids": [
+        "unit.room"
+      ],
+      "status": "handled"
+    },
+    {
+      "item_id": "original.lock",
+      "unit_ids": [
+        "unit.lock"
+      ],
+      "status": "handled"
+    }
+  ]
+}

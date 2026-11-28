@@ -1,0 +1,97 @@
+{
+  "contract_version": "common-selected-abilities/1",
+  "adoption_id": "root.selected-abilities.20261028",
+  "runtime_version": "2.2.0",
+  "world_operation_revision": "62e4e10b78d4c69eb8d49be9f85f46a3147dc89af4c51f410c991673ab211f28",
+  "source_refs": [
+    {
+      "path": "handoffs/t064/nonstyle-20261026/root/bardic-source-adoption.md",
+      "kind": "root_adoption"
+    },
+    {
+      "path": "handoffs/t064/nonstyle-20261026/root/selected-abilities-20261028/step-context.md",
+      "kind": "root_adoption"
+    },
+    {
+      "source_path": "classes5e.json",
+      "pointer": "/Bard"
+    },
+    {
+      "source_path": "classes5e.json",
+      "pointer": "/Rogue"
+    },
+    {
+      "source_path": "equipment5e.json",
+      "pointer": "/weapons/短弓"
+    },
+    {
+      "path": "service/combat_content/source_recipes/decisions/k4b2-jump-and-fall-adaptation.json",
+      "kind": "root_adopted_author_model"
+    }
+  ],
+  "bardic": {
+    "minimum_bard_level": 1,
+    "recipient": "other_actual_ally",
+    "range_u": 60000,
+    "grant_cost": {
+      "bonus_action": 1,
+      "own_bardic_pool": 1
+    },
+    "expiry": "until_long_rest",
+    "stacking": "one_active_token_per_recipient",
+    "attack_and_save": "actual_numeric_post_roll_before_resolution",
+    "ability_check": "actor_pre_enabled_toggle",
+    "use_cost": "only_the_granted_token",
+    "symbolic_attack_and_check": "no_probability_change_no_token_consumption",
+    "save_method": "numeric_d20"
+  },
+  "song_of_rest": {
+    "minimum_bard_level": 2,
+    "uses_per_long_rest": 1,
+    "world_seconds": 6,
+    "world_seconds_authority": "explicit_root_author_default",
+    "requires": [
+      "out_of_combat",
+      "verbal",
+      "short_rest_eligible"
+    ],
+    "effect": "same_actual_short_rest_kernel_without_extra_d6"
+  },
+  "equipment": {
+    "battle_cost": "one_free_interaction_then_one_main",
+    "world_seconds": 6,
+    "ammunition_none": "unlimited_mundane",
+    "ammunition_integer": "debit_one_per_actual_release",
+    "offhand": "actual_two_light_one_handed_weapons_no_positive_ability_damage_without_style"
+  },
+  "cunning": {
+    "minimum_rogue_level": 2,
+    "actions": [
+      "dash",
+      "disengage",
+      "hide"
+    ],
+    "cost": "one_actual_bonus_grant"
+  },
+  "hide": {
+    "requires": "actual_source_concealment_and_observer_qualification",
+    "clear_scene": "reject_before_roll"
+  },
+  "skill_policy": "retain_actual_saved_total_modifiers_without_adding_proficiency_or_expertise_again",
+  "jump": {
+    "source_adoption": "K4B2.author-jump-fall-adaptation.v1",
+    "encumbrance_policy": "standard_movement_baseline_until_system_enabled",
+    "encumbrance_adoption": "root.20261028: no inferred weight or new carrying-capacity gate; existing encumbered halves range and heavily_encumbered rejects",
+    "formula": "R_ft=15+(10/3)*max(0,floor((trusted_STR-10)/2))",
+    "rise_model": "H=R/2; h^2+2Rd<=R^2",
+    "cost": {
+      "movement_u": 10000,
+      "bonus_action": 1,
+      "debit": "cost_commit",
+      "interruption": "retain_paid"
+    },
+    "scope": "author simplified straight supported route; same support and same elevation; no declared airborne obstacle; actual map/BQ collision and vertical region sweep pending",
+    "opportunity": "actual source reach exit boundaries remain; only actual Disengage/visibility/reaction rules waive opportunity",
+    "current_modifiers": "current selected PCs have no adopted Athlete/LONG_JUMP grant; those new sources require their actual adapter"
+  }
+}

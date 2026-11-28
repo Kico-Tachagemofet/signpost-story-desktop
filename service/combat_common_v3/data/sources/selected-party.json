@@ -1,0 +1,102 @@
+{
+  "format": "selected-party-sources/1",
+  "party": {
+    "entity-000001": {
+      "armor": "皮甲",
+      "class": "Bard",
+      "feats": [
+        "警觉"
+      ],
+      "gear": [
+        "诗琴",
+        "表演者套装"
+      ],
+      "name": "Ada",
+      "race": "Half-Elf",
+      "spells": [
+        "恶意嘲笑",
+        "小幻象",
+        "治疗真言",
+        "妖火",
+        "不谐低语",
+        "塔莎狂笑",
+        "定人术",
+        "匕首之云"
+      ],
+      "subclass": "Lore",
+      "weapons": [
+        "刺剑"
+      ]
+    },
+    "entity-000002": {
+      "armor": "钉皮甲",
+      "class": "Rogue",
+      "feats": [
+        "演员"
+      ],
+      "gear": [
+        "箭（数量未另指定）",
+        "盗贼工具",
+        "易容工具"
+      ],
+      "name": "Leon",
+      "race": "High Elf",
+      "spells": [
+        "小幻象"
+      ],
+      "subclass": "Thief",
+      "weapons": [
+        "短剑",
+        "匕首",
+        "短弓"
+      ]
+    }
+  },
+  "rule_adoption": "T057-current-scope plus root stormwreck-combat-step-context",
+  "source_refs": [
+    {
+      "path": "party/demo-mechanics.json",
+      "selected_lines": [
+        {
+          "line": 24,
+          "text": "### 武器（命中走茭杯，中后算伤害）"
+        },
+        {
+          "line": 29,
+          "text": "| 短弓 | 1d6+3 穿刺 | 远程 24/96 |"
+        },
+        {
+          "line": 42,
+          "text": "- **高等精灵**：暗视60 · 妖精血统（对魅惑**优势**、免魔法沉睡）· 出神(4h) · 敏锐感官(察觉熟练) · 精灵武器训练 · 1法师戏法（**小幻象**）"
+        },
+        {
+          "line": 45,
+          "text": "**装备**：钉皮甲、短剑、匕首×、短弓+箭、盗贼工具、易容工具"
+        },
+        {
+          "line": 84,
+          "text": "**装备**：皮甲、刺剑、诗琴、表演者套装"
+        }
+      ],
+      "sha256": "sha256:3e403082a91a8bac0ac551205853540ed10ef46ac8df94b4e50441e082933987"
+    },
+    {
+      "path": "handoffs/2026-10-21-T057-移交DeepSeek.md",
+      "selected_lines": [
+        {
+          "line": 48,
+          "text": "- **Ada：Bard 3／Lore**。已选法术正好八项：**恶意嘲笑、小幻象、治疗真言、妖火、不谐低语、塔莎狂笑、定人术、匕首之云**。另外接刺剑、吟游激励、锋锐言辞、当前警觉及相关专注／豁免。"
+        },
+        {
+          "line": 49,
+          "text": "- **Leon：Rogue 5／Thief**。优先短剑、匕首／副手、短弓、偷袭、诡谲闪避、灵巧动作（疾跑／脱离／隐匿）、双附赠、跳跃／攀爬、小幻象和现用装备；命中仍走真实茭杯，伤害仍引擎掷。"
+        },
+        {
+          "line": 51,
+          "text": "- 已确认采用不重开：锋锐言辞保留旧削攻击／检定／伤害，不另加削豁免；不谐低语采用BG3恐慌不能移动，**不要照旧角色Markdown再做反应逃跑**；战后清专注及依附效果，保留真实世界。"
+        }
+      ],
+      "sha256": "sha256:c8de9ea52967c15e0b5ecfaa07c02676e0d877e3926676f6ae764fdd81aa15d9"
+    }
+  ]
+}

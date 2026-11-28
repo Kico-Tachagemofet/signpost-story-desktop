@@ -1,0 +1,26 @@
+{
+  "_note": "模组钩子（契约 3 §2.1 state_slice.hooks；决策 §6 模组格式增项，暂定形状）。每条 {id, about, text}：about 指向 location:<地点id> / npc:<名册名> / party:<队员名> / quest_node:<节点id>，text 一句'这里有什么值得做、值得在意的'。宿主组包器按当前地点、在场人物、当前任务节点挑出相关钩子。act_nodes 把引擎 campaign.act 映射成节点 id，契约 1 §3.7 的主线剧本状态落地后由引擎节点取代。",
+  "schema": 1,
+  "act_nodes": {
+    "幕1 · 溺亡水手滩": "main.act1.drowned_sailors",
+    "幕2 · 巨龙憩所": "main.act2.dragons_rest"
+  },
+  "hooks": [
+    {
+      "id": "hook:loc.drowned_sailors.wreck_debris",
+      "about": "location:drowned_sailors",
+      "text": "退潮线上散着沉船的碎木与一截锈剑，溺亡水手是从这片海滩爬上来的；岸上有旁人被堵在礁石后面"
+    },
+    {
+      "id": "hook:party.leon.wreck_craft",
+      "about": "party:Leon",
+      "text": "沉船残骸里有装船长日志的铁箱（模组写明；有没有上锁模组没说）；藏物与锁具是他的本行能用上的地方"
+    },
+    {
+      "id": "hook:quest.main.act1.drowned_sailors",
+      "about": "quest_node:main.act1.drowned_sailors",
+      "text": "脱身上岸之后，路通向山上的龙息圣堂；被僵尸围住的旁人救不救，由 Ada 定"
+    }
+  ],
+  "_review": "2026-10-20：Leon 钩子由 CC 按队伍人物卡改写两次（原执行者自拟的'白天海滩待不久'与人物卡'不惧日光'相反，已删；'上锁的东西'超出模组原文，按 Codex BE 核对改为'铁箱、锁具未说明'）；三条钩子待 Ada 过目或亲写。"
+}

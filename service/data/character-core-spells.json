@@ -1,0 +1,419 @@
+{
+  "schema": "dnd.character-core-spells/1",
+  "version": "2026-11-11",
+  "source_notes": "PHB-first low-level core sets for the 1-3 line. Cross-checked against local spells5e.json class tags/levels/sources and RPGBOT 2014 class spell guides (bard/cleric/druid/paladin/ranger/sorcerer/warlock/wizard). This is a D3 priority list, not the character-builder allowlist: any class-legal spell may be saved to a template with its rule version/optional-expansion status, and only executor-backed spells are marked executable. Sizes are per class, not forced to eight. Paladin/Ranger only get 1st-level slots at character level 3; their lists contain no 2nd-level spells.",
+  "classes": {
+    "Bard": [
+      {
+        "name": "恶意嘲笑",
+        "level": 0,
+        "family": "vicious_mockery",
+        "status": "executable"
+      },
+      {
+        "name": "小幻象",
+        "level": 0,
+        "family": "minor_illusion",
+        "status": "executable"
+      },
+      {
+        "name": "治疗真言",
+        "level": 1,
+        "family": "heal",
+        "status": "executable"
+      },
+      {
+        "name": "妖火",
+        "level": 1,
+        "family": "faerie_fire",
+        "status": "executable"
+      },
+      {
+        "name": "不谐低语",
+        "level": 1,
+        "family": "dissonant_whispers",
+        "status": "executable"
+      },
+      {
+        "name": "塔莎狂笑",
+        "level": 1,
+        "family": "hideous_laughter",
+        "status": "executable"
+      },
+      {
+        "name": "定人术",
+        "level": 2,
+        "family": "hold_person",
+        "status": "executable"
+      },
+      {
+        "name": "匕首之云",
+        "level": 2,
+        "family": "cloud_daggers",
+        "status": "executable"
+      }
+    ],
+    "Cleric": [
+      {
+        "name": "神导术",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "圣火术",
+        "level": 0,
+        "family": "save_damage",
+        "status": "planned"
+      },
+      {
+        "name": "光亮术",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "祝福术",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "治疗真言",
+        "level": 1,
+        "family": "heal",
+        "status": "executable"
+      },
+      {
+        "name": "曳光弹",
+        "level": 1,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "灵体武器",
+        "level": 2,
+        "family": "summon_weapon",
+        "status": "planned"
+      },
+      {
+        "name": "沉默术",
+        "level": 2,
+        "family": "zone",
+        "status": "planned"
+      }
+    ],
+    "Druid": [
+      {
+        "name": "神导术",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "荆棘之鞭",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "燃火术",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "纠缠术",
+        "level": 1,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "妖火",
+        "level": 1,
+        "family": "faerie_fire",
+        "status": "executable"
+      },
+      {
+        "name": "治疗真言",
+        "level": 1,
+        "family": "heal",
+        "status": "executable"
+      },
+      {
+        "name": "荆棘丛生",
+        "level": 2,
+        "family": "zone",
+        "status": "planned"
+      },
+      {
+        "name": "月华之光",
+        "level": 2,
+        "family": "zone_damage",
+        "status": "planned"
+      }
+    ],
+    "Paladin": [
+      {
+        "name": "祝福术",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "神恩",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "虔诚护盾",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "激愤斩",
+        "level": 1,
+        "family": "attack_control",
+        "status": "planned"
+      },
+      {
+        "name": "防护善恶",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "英雄气概",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "强令对决",
+        "level": 1,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "侦测魔法",
+        "level": 1,
+        "family": "utility",
+        "status": "planned"
+      }
+    ],
+    "Ranger": [
+      {
+        "name": "猎人印记",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "诱捕打击",
+        "level": 1,
+        "family": "attack_control",
+        "status": "planned"
+      },
+      {
+        "name": "神莓术",
+        "level": 1,
+        "family": "heal",
+        "status": "planned"
+      },
+      {
+        "name": "纠缠术",
+        "level": 1,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "大步奔行",
+        "level": 1,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "云雾术",
+        "level": 1,
+        "family": "zone",
+        "status": "planned"
+      },
+      {
+        "name": "疗伤术",
+        "level": 1,
+        "family": "heal",
+        "status": "planned"
+      },
+      {
+        "name": "侦测魔法",
+        "level": 1,
+        "family": "utility",
+        "status": "planned"
+      }
+    ],
+    "Sorcerer": [
+      {
+        "name": "火焰箭",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "法师之手",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "小幻象",
+        "level": 0,
+        "family": "minor_illusion",
+        "status": "executable"
+      },
+      {
+        "name": "冻寒之触",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "护盾术",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "魔法飞弹",
+        "level": 1,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "睡眠术",
+        "level": 1,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "蛛网术",
+        "level": 2,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "迷踪步",
+        "level": 2,
+        "family": "utility",
+        "status": "planned"
+      }
+    ],
+    "Warlock": [
+      {
+        "name": "魔能爆",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "法师之手",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "脆弱诅咒",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "艾嘉西斯之铠",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "黑暗术",
+        "level": 2,
+        "family": "zone",
+        "status": "planned"
+      },
+      {
+        "name": "隐形术",
+        "level": 2,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "迷踪步",
+        "level": 2,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "定人术",
+        "level": 2,
+        "family": "hold_person",
+        "status": "executable"
+      }
+    ],
+    "Wizard": [
+      {
+        "name": "火焰箭",
+        "level": 0,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "法师之手",
+        "level": 0,
+        "family": "utility",
+        "status": "planned"
+      },
+      {
+        "name": "小幻象",
+        "level": 0,
+        "family": "minor_illusion",
+        "status": "executable"
+      },
+      {
+        "name": "护盾术",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "法师护甲",
+        "level": 1,
+        "family": "buff",
+        "status": "planned"
+      },
+      {
+        "name": "魔法飞弹",
+        "level": 1,
+        "family": "attack_damage",
+        "status": "planned"
+      },
+      {
+        "name": "睡眠术",
+        "level": 1,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "蛛网术",
+        "level": 2,
+        "family": "control",
+        "status": "planned"
+      },
+      {
+        "name": "迷踪步",
+        "level": 2,
+        "family": "utility",
+        "status": "planned"
+      }
+    ]
+  }
+}

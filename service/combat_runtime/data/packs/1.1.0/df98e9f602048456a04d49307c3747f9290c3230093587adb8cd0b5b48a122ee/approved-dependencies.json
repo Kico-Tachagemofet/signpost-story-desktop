@@ -1,0 +1,7 @@
+{
+  "bp_a": "sha256:7687cc1cec85c19b337dec38af10e027263008a7723825fcb9e30d958906ddfa",
+  "bp_b_content": "sha256:76191d8c604a7139bf6e4e0e33c3818938c1d4d14d6c236afc014886f55e571b",
+  "bp_b_source": "sha256:1f881129551a083097c1010818f326d9e0ffd18e37ca0428a6c4b5a7cf9a446b",
+  "bq_source": "sha256:107f20a409a9ac04c7f6d70d4da88180d398800880573f0869fcaa47e7bab6f1",
+  "pure_validation_cache": "runtime.installation-pure-cache.1.0.0"
+}

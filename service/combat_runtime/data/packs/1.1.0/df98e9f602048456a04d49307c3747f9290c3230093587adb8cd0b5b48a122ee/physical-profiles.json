@@ -1,0 +1,2546 @@
+{
+  "documents": {
+    "creature": {
+      "author_version": "1.0.0",
+      "format": "K4B2.author-body-values.v1",
+      "interpretation": "站/飞使用核心圆柱真实碰撞近似，羽尖不额外建刚体；挤行不授flight/hover/burrow，不改变source size，原运动能力独立。作者批准不等于实际空间例通过/体重已知/能力可用。",
+      "not_runtime_protocol": true,
+      "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+      "selections": [
+        {
+          "editorial_body_profile_key": "medium_biped",
+          "source_fact_boundary": "来源Medium、双足尸体形态；用主审已批准Medium双足作者表，不从undead枚举推所有不死体积",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "template_label": "僵尸"
+        },
+        {
+          "editorial_body_profile_key": "medium_biped",
+          "source_fact_boundary": "来源Medium、双足形态；与Zombie同作者包络而非共用其抗免/六属性",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "template_label": "食尸鬼"
+        },
+        {
+          "editorial_body_profile_key": "small_biped",
+          "source_fact_boundary": "来源Small、双足身体；主审Small通用表的显式选择",
+          "squeezed": {
+            "height_u": 2500,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 3500,
+            "radius_u": 1000
+          },
+          "template_label": "狗头人"
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_winged_core",
+          "source_fact_boundary": "Medium有翼双足，站/飞均以该核心圆柱作为真实碰撞近似，羽尖不另建刚体。核心可过且本模板flight来源合法时按同包络核飞行；其他飞行禁限必须另有明确来源，不能藏于形容中",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "template_label": "鹰身女妖"
+        },
+        {
+          "editorial_body_profile_key": "large_octopus_folded_tentacles",
+          "source_fact_boundary": "Large扁宽中央体及可收拢触手，普通6ft直径/3ft高；触手15ft是attack reach，不能把整个身体做15ft半径或套Large10ft高直立体",
+          "squeezed": {
+            "height_u": 2000,
+            "radius_u": 2000
+          },
+          "standing": {
+            "height_u": 3000,
+            "radius_u": 3000
+          },
+          "template_label": "孢役章鱼"
+        },
+        {
+          "editorial_body_profile_key": "medium_coiled_snake",
+          "source_fact_boundary": "Medium盘曲蛇，普通3ft直径/1.5ft高；固定收拢/伸行姿态2ft直径/1ft高是作者包络，不代表体长缩短，也不授攀爬/穿孔",
+          "squeezed": {
+            "height_u": 1000,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 1500,
+            "radius_u": 1500
+          },
+          "template_label": "火蛇"
+        },
+        {
+          "editorial_body_profile_key": "medium_fungus_stalk",
+          "source_fact_boundary": "Medium硬质菌柄与可动触须，普通2.5ft直径/4ft高；10ft触须是攻击reach。无身体压缩来源，本建议不授特殊squeeze姿态，正常包络可走的窄处照走",
+          "squeezed": null,
+          "standing": {
+            "height_u": 4000,
+            "radius_u": 1250
+          },
+          "template_label": "紫菌"
+        },
+        {
+          "editorial_body_profile_key": "small_legless_fume_core",
+          "source_fact_boundary": "Small无腿烟形核心，普通2ft直径/2ft高；不能因烟状外观授incorporeal/穿实墙，仍真实碰撞",
+          "squeezed": {
+            "height_u": 1500,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 2000,
+            "radius_u": 1000
+          },
+          "template_label": "烟雾龙崽"
+        },
+        {
+          "editorial_body_profile_key": "tiny_winged_stirge",
+          "source_fact_boundary": "Tiny有翼吸血虫，普通1ft直径/1ft高；附着模式的位置关系须另由K3明确，不将本圆柱删除后忽略所有碰撞",
+          "squeezed": {
+            "height_u": 700,
+            "radius_u": 350
+          },
+          "standing": {
+            "height_u": 1000,
+            "radius_u": 500
+          },
+          "template_label": "刺血蝇"
+        },
+        {
+          "editorial_body_profile_key": "medium_quadruped_wyrmling",
+          "source_fact_boundary": "Medium四足幼龙，普通4ft直径/4ft高，收翼收尾为可逆碰撞包络，不是测量全翼展/体长；不套人形6ft高，fly/burrow来源独立",
+          "squeezed": {
+            "height_u": 3000,
+            "radius_u": 1500
+          },
+          "standing": {
+            "height_u": 4000,
+            "radius_u": 2000
+          },
+          "template_label": "蓝龙幼龙"
+        },
+        {
+          "editorial_body_profile_key": "medium_quadruped_wyrmling",
+          "source_fact_boundary": "与Blue同类四足幼龙作者包络，但swim/呼吸/吐息/HP等保持本模板独立来源",
+          "squeezed": {
+            "height_u": 3000,
+            "radius_u": 1500
+          },
+          "standing": {
+            "height_u": 4000,
+            "radius_u": 2000
+          },
+          "template_label": "青铜龙幼龙"
+        }
+      ],
+      "units": "1u=1/1000ft"
+    },
+    "pc": {
+      "additional_source_evidence": [
+        {
+          "facts": "官方预览明确Owlin Small/Medium，步速30、同速flight且不穿中重甲、DV120。本文仅补空size并提记录DV60→120差异，未在body文件授感官。",
+          "observed_on": "2026-10-21",
+          "published_on": "2021-12-06",
+          "url": "https://www.dndbeyond.com/posts/1124-take-to-the-skies-with-the-new-owlin-race-from"
+        },
+        {
+          "facts": "SRD2014对应Bugbear/Hobgoblin为Medium。这里只作为两个goblinoid聚合parent导致Small继承错误的尺寸纠错依据，不复制其NPC属性给PC。",
+          "observed_on": "2026-10-21",
+          "url": "https://www.dndbeyond.com/attachments/39j2li89/SRD5.1-CCBY4.0License.pdf",
+          "verification_limit": "DDB两个legacy playable species页实际重定向legacy说明，未声称读到受限玩家全文。"
+        },
+        {
+          "facts": "明确以Medium hobgoblin举门口例，并区分控制空间与真实身体尺寸；不把5ft控制格直接当直径。",
+          "observed_on": "2026-10-21",
+          "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat"
+        },
+        {
+          "facts": "明确人形及小腿等鳍、7–8ft高/Medium、walk30与swim30、Green WIS+2与Blue INT+2等对应本地实际亚族。只据此核形态与缺漏，平均体重不赋实际PC。",
+          "observed_on": "2026-10-21",
+          "pdf_extraction_page_tag": "P11",
+          "section": "Merfolk / Green Merfolk / Blue Merfolk",
+          "url": "https://media.wizards.com/2018/downloads/magic/plane-shift_ixalan.pdf"
+        }
+      ],
+      "author_review": {
+        "approved_choices": "首批10/45沿v1精确选择；本文件新增35个父族及其真实child逐项作者建议，尚未整体批准",
+        "limits": "不改Small/Medium事实或正式PC身份；枭人补证/地精两个child尺寸纠错另列，body参数状态字符串不能赋机械执行权"
+      },
+      "author_version": "2.0.0-candidate",
+      "catalogue_fingerprint_observed": "sha256:e2affad6bb13401d7e1b47300d5b35a0da4bd667f883f47339f4b0b794608e3d",
+      "catalogue_owner": "BP-B",
+      "coverage_scope": {
+        "explicit_subrace_selections": 76,
+        "label": "45/45父族的身体绑定作者草稿；首批10已批、余35与来源差异待审，不代表种族能力或空间机械完成",
+        "remaining_parent_races": 0,
+        "selected_parent_races": 45,
+        "source_parent_races": 45
+      },
+      "execution_status": "NOT_RUN_K3_BQ_PENDING",
+      "format": "K4B2.author-pc-body-mapping.v2",
+      "not_runtime_protocol": true,
+      "policy": [
+        "来源size保持原样；body数值是author collision envelope，不是每个个体真实身高/体重，不能覆盖正式角色身份。已有更具体可信个体/形态模板优先。",
+        "变形/Enlarge等真实覆盖有自己的body profile与source生命周期；PC race绑定不是阻止变形，也不能通过随手改客户端race/approval字符串换体积。",
+        "包络不授speed/flight/swim/hover/burrow、抗免、法术或能力；这些仍须独立来源配方/adapter。",
+        "站/飞核心圆柱是明确碰撞近似，附属翼尖/尾尖不额外建刚体。挤行同动作固定profile/真成本与修正，无免费位移。",
+        "所有45族这里已逐源明确列出，不是Medium或creature_type fallback。具choice/level transition者必须使用已选可信分支，未选不能默认Medium。",
+        "同一核心用于站/飞，羽尖不另刚体；身体能过且真实flight合法就按该包络核，不暗设未来源的窄口禁飞。",
+        "更具体可信个体/原型/真实变形profile优先；族系更替不抹除已有人物身体/背景，不授免费缩身通道。",
+        "身体绑定只完成这一作者素材面；racial feature、subrace grant、动作、ASI、抗性、速度/休息仍另逐能力制作，不把121个ref当121个已完成能力。"
+      ],
+      "precise_remaining_issues": [
+        "地精熊地精/大地精缺独立size导致父级Small继承，v2给Medium采用建议待审；原value fingerprint保持。",
+        "枭人本地size空已由官方Small/Medium补证，DV本地60/官方120另待racial sensing recipe采用；不是全族缺机制。",
+        "化兽者“化形特点”为#N/A、析米克5级强化具体正文缺、牛头人威风堂堂正文空，属于真实能力资料缺项，不影响已确定body建议，也不伪造grant。",
+        "族系可选size的已有非双足个体、形态覆盖与佛丹5级成长需具体状态转换/合法出生实跑；文件不是任意size切换运行协议。",
+        "人鱼双足形态已由官方对应Green/Blue原型文字闭合；本地未显式swim30，需racial movement recipe来源适配，body文件不偷偷授。Ixalan vampire原书walk30与本地parent25差异同样保留后续具体recipe，不篡改源。"
+      ],
+      "previous_exact_material": {
+        "fingerprint": "sha256:792bd73ffbbb791091a96550056988d44fcac4819808caf95663025ceff9c422",
+        "path": "templates/physical-profiles/pc-race-body-v1.json",
+        "scope": "首批10/45原候选精确保留，新版本不得让旧安装静默吸收35项"
+      },
+      "role": "SOURCE_BOUND_MORPHOLOGY_ASSOCIATION_NOT_SECOND_AVAILABILITY_CATALOGUE",
+      "selections": [
+        {
+          "editorial_body_profile_key": "medium_dwarf_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+          "source_race_id": "矮人",
+          "source_race_pointer": "/矮人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 3500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 4500,
+            "radius_u": 1750
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_dwarf_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "丘陵矮人",
+              "source_subrace_pointer": "/矮人/subraces/丘陵矮人"
+            },
+            {
+              "editorial_body_profile_key": "medium_dwarf_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "山地矮人",
+              "source_subrace_pointer": "/矮人/subraces/山地矮人"
+            },
+            {
+              "editorial_body_profile_key": "medium_dwarf_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "灰矮人",
+              "source_subrace_pointer": "/矮人/subraces/灰矮人"
+            },
+            {
+              "editorial_body_profile_key": "medium_dwarf_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "警戒龙纹",
+              "source_subrace_pointer": "/矮人/subraces/警戒龙纹"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "精灵",
+          "source_race_pointer": "/精灵",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "高等精灵",
+              "source_subrace_pointer": "/精灵/subraces/高等精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "木精灵",
+              "source_subrace_pointer": "/精灵/subraces/木精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "黑暗精灵",
+              "source_subrace_pointer": "/精灵/subraces/黑暗精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "雅灵",
+              "source_subrace_pointer": "/精灵/subraces/雅灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "海精灵",
+              "source_subrace_pointer": "/精灵/subraces/海精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "影灵",
+              "source_subrace_pointer": "/精灵/subraces/影灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "阴影龙纹",
+              "source_subrace_pointer": "/精灵/subraces/阴影龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "苍白精灵",
+              "source_subrace_pointer": "/精灵/subraces/苍白精灵"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "small_halfling_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+          "source_race_id": "半身人",
+          "source_race_pointer": "/半身人",
+          "source_size_category": "Small",
+          "source_size_text": "小型",
+          "squeezed": {
+            "height_u": 2000,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 3000,
+            "radius_u": 1000
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "轻足半身人",
+              "source_subrace_pointer": "/半身人/subraces/轻足半身人"
+            },
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "敦实半身人",
+              "source_subrace_pointer": "/半身人/subraces/敦实半身人"
+            },
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "鬼智半身人",
+              "source_subrace_pointer": "/半身人/subraces/鬼智半身人"
+            },
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "医疗龙纹",
+              "source_subrace_pointer": "/半身人/subraces/医疗龙纹"
+            },
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "招待龙纹",
+              "source_subrace_pointer": "/半身人/subraces/招待龙纹"
+            },
+            {
+              "editorial_body_profile_key": "small_halfling_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "莲源半身人",
+              "source_subrace_pointer": "/半身人/subraces/莲源半身人"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "人类",
+          "source_race_pointer": "/人类",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "人类变体",
+              "source_subrace_pointer": "/人类/subraces/人类变体"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "探索龙纹",
+              "source_subrace_pointer": "/人类/subraces/探索龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "畜牧龙纹",
+              "source_subrace_pointer": "/人类/subraces/畜牧龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "创造龙纹",
+              "source_subrace_pointer": "/人类/subraces/创造龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "通行龙纹",
+              "source_subrace_pointer": "/人类/subraces/通行龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "守护龙纹",
+              "source_subrace_pointer": "/人类/subraces/守护龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "加渥尼",
+              "source_subrace_pointer": "/人类/subraces/加渥尼"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "凯锡革",
+              "source_subrace_pointer": "/人类/subraces/凯锡革"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "涅非利亚",
+              "source_subrace_pointer": "/人类/subraces/涅非利亚"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "史顿襄",
+              "source_subrace_pointer": "/人类/subraces/史顿襄"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "龙裔",
+          "source_race_pointer": "/龙裔",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "龙国血统",
+              "source_subrace_pointer": "/龙裔/subraces/龙国血统"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "瑞雯奈特",
+              "source_subrace_pointer": "/龙裔/subraces/瑞雯奈特"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "色彩龙血统",
+              "source_subrace_pointer": "/龙裔/subraces/色彩龙血统"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "宝石龙血统",
+              "source_subrace_pointer": "/龙裔/subraces/宝石龙血统"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "金属龙血统",
+              "source_subrace_pointer": "/龙裔/subraces/金属龙血统"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "small_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "侏儒",
+          "source_race_pointer": "/侏儒",
+          "source_size_category": "Small",
+          "source_size_text": "小型",
+          "squeezed": {
+            "height_u": 2500,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 3500,
+            "radius_u": 1000
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "森林侏儒",
+              "source_subrace_pointer": "/侏儒/subraces/森林侏儒"
+            },
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "岩侏儒",
+              "source_subrace_pointer": "/侏儒/subraces/岩侏儒"
+            },
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "地底侏儒",
+              "source_subrace_pointer": "/侏儒/subraces/地底侏儒"
+            },
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "抄录龙纹",
+              "source_subrace_pointer": "/侏儒/subraces/抄录龙纹"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "半精灵",
+          "source_race_pointer": "/半精灵",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "半木精灵",
+              "source_subrace_pointer": "/半精灵/subraces/半木精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "半月精灵",
+              "source_subrace_pointer": "/半精灵/subraces/半月精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "半日精灵",
+              "source_subrace_pointer": "/半精灵/subraces/半日精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "半卓尔精灵",
+              "source_subrace_pointer": "/半精灵/subraces/半卓尔精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "半水生精灵",
+              "source_subrace_pointer": "/半精灵/subraces/半水生精灵"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "侦测龙纹",
+              "source_subrace_pointer": "/半精灵/subraces/侦测龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "暴风龙纹",
+              "source_subrace_pointer": "/半精灵/subraces/暴风龙纹"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "半兽人",
+          "source_race_pointer": "/半兽人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "探索龙纹",
+              "source_subrace_pointer": "/半兽人/subraces/探索龙纹"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "阿芒凯牛头怪",
+              "source_subrace_pointer": "/半兽人/subraces/阿芒凯牛头怪"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "提夫林",
+          "source_race_pointer": "/提夫林",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "提夫林变体",
+              "source_subrace_pointer": "/提夫林/subraces/提夫林变体"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "巴尔泽布",
+              "source_subrace_pointer": "/提夫林/subraces/巴尔泽布"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "迪斯帕特",
+              "source_subrace_pointer": "/提夫林/subraces/迪斯帕特"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "菲尔娜",
+              "source_subrace_pointer": "/提夫林/subraces/菲尔娜"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "格莱西雅",
+              "source_subrace_pointer": "/提夫林/subraces/格莱西雅"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "莱维斯图斯",
+              "source_subrace_pointer": "/提夫林/subraces/莱维斯图斯"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "马曼",
+              "source_subrace_pointer": "/提夫林/subraces/马曼"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "墨菲斯托菲利斯",
+              "source_subrace_pointer": "/提夫林/subraces/墨菲斯托菲利斯"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "扎瑞尔",
+              "source_subrace_pointer": "/提夫林/subraces/扎瑞尔"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、有动作变身/可选暂时飞行；作者选择常态双足核心，光翼不另建刚体，也不因血统先授flight。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "阿斯莫",
+          "source_race_pointer": "/阿斯莫",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "守护阿斯莫",
+              "source_subrace_pointer": "/阿斯莫/subraces/守护阿斯莫"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "天罚阿斯莫",
+              "source_subrace_pointer": "/阿斯莫/subraces/天罚阿斯莫"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "堕落阿斯莫",
+              "source_subrace_pointer": "/阿斯莫/subraces/堕落阿斯莫"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_tall_stout_biped_v1",
+          "morphology_basis": "本地Medium，有力体型仅负重视大一级，不改source size。7.5ft高/3.5ft宽为明确较高壮双足作者选择，不是从负重数学推出原书身高。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "费尔伯格人",
+          "source_race_pointer": "/费尔伯格人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 7500,
+            "radius_u": 1750
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_tall_stout_biped_v1",
+          "morphology_basis": "本地Medium与身强力壮；显式选较高壮双足作者包络，同费尔伯格数值但其他资料独立，不把整个种族改Large。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "歌利亚",
+          "source_race_pointer": "/歌利亚",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 7500,
+            "radius_u": 1750
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_kenku_biped_v1",
+          "morphology_basis": "本地Medium、拟声/训练，没有flight特性；显式鸟形双足核心，不因羽毛/名字授飞或套Tiny鸟模板。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "天狗",
+          "source_race_pointer": "/天狗",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 3500,
+            "radius_u": 900
+          },
+          "standing": {
+            "height_u": 5000,
+            "radius_u": 1250
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_lizardfolk_core_v1",
+          "morphology_basis": "本地Medium、有尖牙和天生护甲；选择双足有尾核心，尾尖不另刚体，六尺高为作者包络而非将啮咬reach当体长。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "蜥蜴人",
+          "source_race_pointer": "/蜥蜴人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1100
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1650
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、利爪/攀爬与猫之迅捷；选择猫形双足，绝不是四足cat召唤模板。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "斑猫人",
+          "source_race_pointer": "/斑猫人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、空气/水双栖；明确鱼形双足作者核心，两栖本身不证明有无腿，作为作者选择而非反推source身体事实。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "梭螺鱼人",
+          "source_race_pointer": "/梭螺鱼人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "small_biped_v1",
+          "morphology_basis": "本地parent为Small；普通地精/依夏兰/赞迪卡此核心。熊地精/大地精是独立Medium来源纠错建议，在实际child绑定中明列，不能盲继承Small。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "地精",
+          "source_race_pointer": "/地精",
+          "source_size_category": "Small",
+          "source_size_text": "小型",
+          "squeezed": {
+            "height_u": 2500,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 3500,
+            "radius_u": 1000
+          },
+          "subrace_selections": [
+            {
+              "adopted_size_category": "Medium",
+              "body_override": {
+                "basis": "Medium长肢双足，触及额外5ft不当身体半径",
+                "editorial_body_profile_key": "medium_bugbear_long_limb_v1",
+                "squeezed": {
+                  "height_u": 5000,
+                  "radius_u": 1250
+                },
+                "standing": {
+                  "height_u": 7000,
+                  "radius_u": 1750
+                }
+              },
+              "editorial_body_profile_key": "medium_bugbear_long_limb_v1",
+              "size_adoption_state": "AUTHOR_PROPOSED_SOURCE_AGGREGATION_CORRECTION_PENDING_ROOT",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_difference": "该库将不同goblinoid聚在Small parent且child无size。官方2014/SRD对应生物为Medium；建议仅作者采用层纠正此身份，不改冻结source value/occID，不从怪物拷PC属性/grant。",
+              "source_size_inherited_literal": "小型",
+              "source_subrace_id": "熊地精",
+              "source_subrace_pointer": "/地精/subraces/熊地精"
+            },
+            {
+              "adopted_size_category": "Medium",
+              "body_override": {
+                "basis": "Medium大地精双足，不盲继承parent Small",
+                "editorial_body_profile_key": "medium_biped_v1",
+                "squeezed": {
+                  "height_u": 4500,
+                  "radius_u": 1000
+                },
+                "standing": {
+                  "height_u": 6000,
+                  "radius_u": 1500
+                }
+              },
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_adoption_state": "AUTHOR_PROPOSED_SOURCE_AGGREGATION_CORRECTION_PENDING_ROOT",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_difference": "该库将不同goblinoid聚在Small parent且child无size。官方2014/SRD对应生物为Medium；建议仅作者采用层纠正此身份，不改冻结source value/occID，不从怪物拷PC属性/grant。",
+              "source_size_inherited_literal": "小型",
+              "source_subrace_id": "大地精",
+              "source_subrace_pointer": "/地精/subraces/大地精"
+            },
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "依夏兰",
+              "source_subrace_pointer": "/地精/subraces/依夏兰"
+            },
+            {
+              "editorial_body_profile_key": "small_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "赞迪卡",
+              "source_subrace_pointer": "/地精/subraces/赞迪卡"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "small_biped_v1",
+          "morphology_basis": "本地Small与群体战术/阳光敏感；显式选小双足核心，借同类怪物已审包络值，不复制怪物HP/动作/属性。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "狗头人",
+          "source_race_pointer": "/狗头人",
+          "source_size_category": "Small",
+          "source_size_text": "小型",
+          "squeezed": {
+            "height_u": 2500,
+            "radius_u": 700
+          },
+          "standing": {
+            "height_u": 3500,
+            "radius_u": 1000
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_orc_stout_biped_v1",
+          "morphology_basis": "本地Medium、强力体格仅负重；作者选较壮双足核心，不把其bonus好斗位移或source视大一级当身体直径倍增。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "兽人",
+          "source_race_pointer": "/兽人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 6500,
+            "radius_u": 1750
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium，毒免/天生施法没有蛇型下躯描述；明确选pureblood双足作者常态，不从“蛇人”名称套那伽盘蛇模板。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "纯种蛇人",
+          "source_race_pointer": "/纯种蛇人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "沿首批已批显式作者选择；不扩大原批准为全部PC机械通过",
+          "review_state": "ROOT_APPROVED_DEFAULT_EXPLICIT_SELECTION",
+          "source_race_id": "吉斯人",
+          "source_race_pointer": "/吉斯人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "吉斯洋基人",
+              "source_subrace_pointer": "/吉斯人/subraces/吉斯洋基人"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "parent size: no size override in this exact source value",
+              "source_subrace_id": "吉斯泽莱人",
+              "source_subrace_pointer": "/吉斯人/subraces/吉斯泽莱人"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_centaur_equine_v1",
+          "morphology_basis": "本地Medium，马腿/马蹄/马体构造明确非双足。作者用四足马体+上身核心5ft直径/6.5ft高，挤4ft/5ft；源难攀爬成本独立，不因Medium套人形。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "半人马",
+          "source_race_pointer": "/半人马",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5000,
+            "radius_u": 2000
+          },
+          "standing": {
+            "height_u": 6500,
+            "radius_u": 2500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_minotaur_core_v1",
+          "morphology_basis": "本地Medium，有角/顶撞；作者选较宽直立核心4ft直径/7ft高。角尖非额外刚体，攻击用独立reach，不套四足牛。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "牛头人",
+          "source_race_pointer": "/牛头人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5000,
+            "radius_u": 1500
+          },
+          "standing": {
+            "height_u": 7000,
+            "radius_u": 2000
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_loxodon_core_v1",
+          "morphology_basis": "本地Medium，象鼻5ft触及与大一级负重不改size；作者较宽直立核心4.5ft直径/7.5ft高，象鼻不当巨大刚体或免费第三只武器手。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "象族",
+          "source_race_pointer": "/象族",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5500,
+            "radius_u": 1750
+          },
+          "standing": {
+            "height_u": 7500,
+            "radius_u": 2250
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、真实动物强化选择。基本核心仍明确双足近似；滑翔/攀爬/水下适应需已选grant，不因列出菜单全部授予。特殊附肢若要改变体积须具体模板覆盖。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "析米克混生体",
+          "source_race_pointer": "/析米克混生体",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_vedalken_biped_v1",
+          "morphology_basis": "本地Medium与部分两栖；显式较高双足核心，不把一小时水下呼吸视作液态身体。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "维多肯",
+          "source_race_pointer": "/维多肯",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6500,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium，变形允许外表/声音/身高体重变化但不改游戏数据或基本肢体。此版核心为固定作者碰撞近似，外观不任意改碰撞；真实个体身体另具体覆盖，不能客户端随意矮化穿低顶。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "幻身灵",
+          "source_race_pointer": "/幻身灵",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、双重灵魂/精神链接均非体形变化；明确选双足核心，不以精神异质性改成无形体。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "离梦人",
+          "source_race_pointer": "/离梦人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium，化形是有限兽化特征/临时HP而非完整WildShape。基础和四亚族选同双足核心，不能仅化形就免费变四足小兽/缩体积。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "化兽者",
+          "source_race_pointer": "/化兽者",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "兽皮",
+              "source_subrace_pointer": "/化兽者/subraces/兽皮"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "长牙",
+              "source_subrace_pointer": "/化兽者/subraces/长牙"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "迅捷",
+              "source_subrace_pointer": "/化兽者/subraces/迅捷"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "猎食",
+              "source_subrace_pointer": "/化兽者/subraces/猎食"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_warforged_jointed_v1",
+          "morphology_basis": "本地Medium、护甲整合；作者选择有关节双足核心及固定屈身，不因“构装体耐力”标题推creature_type/毒免疫/刚体不可挤。护甲实际AC/一小时装卸独立。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "机关人",
+          "source_race_pointer": "/机关人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1750
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、四亚族各自呼吸/抗性/施法；明确常态双足核心，元素血统不授穿墙/烟体/自由变形。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "元素裔",
+          "source_race_pointer": "/元素裔",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "气元素裔",
+              "source_subrace_pointer": "/元素裔/subraces/气元素裔"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "土元素裔",
+              "source_subrace_pointer": "/元素裔/subraces/土元素裔"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "火元素裔",
+              "source_subrace_pointer": "/元素裔/subraces/火元素裔"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "水元素裔",
+              "source_subrace_pointer": "/元素裔/subraces/水元素裔"
+            }
+          ]
+        },
+        {
+          "body_choices": [
+            {
+              "basis": "原size明确1–4小型",
+              "editorial_body_profile_key": "small_biped_v1",
+              "label": "总人物等级1–4",
+              "selection_condition": "total character level in 1..4",
+              "size_category": "Small",
+              "squeezed": {
+                "height_u": 2500,
+                "radius_u": 700
+              },
+              "standing": {
+                "height_u": 3500,
+                "radius_u": 1000
+              }
+            },
+            {
+              "basis": "原size明确5级起中型",
+              "editorial_body_profile_key": "medium_biped_v1",
+              "label": "总人物等级5–20",
+              "selection_condition": "total character level >=5",
+              "size_category": "Medium",
+              "squeezed": {
+                "height_u": 4500,
+                "radius_u": 1000
+              },
+              "standing": {
+                "height_u": 6000,
+                "radius_u": 1500
+              }
+            }
+          ],
+          "morphology_basis": "原source分级成长保持；真实level-up是一次body/size转换，须预检新位置/包络，不按class level或轮次反复增长，也不自动搬到合法点。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "佛丹人",
+          "source_race_pointer": "/佛丹人",
+          "source_size_category": null,
+          "source_size_text": "1-4级为小型，5级后为中型",
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_leonin_biped_v1",
+          "morphology_basis": "本地Medium、爪击/咆哮；作者壮双足狮形核心，不套Large四足lion模板，咆哮10ft不扩身体。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "狮族",
+          "source_race_pointer": "/狮族",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1250
+          },
+          "standing": {
+            "height_u": 6500,
+            "radius_u": 1750
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_satyr_biped_v1",
+          "morphology_basis": "本地Medium、精类、角与欢喜之跃；作者两条羊腿核心，非半人马四足。精类type与实际身体独立，d8跳距另规则。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "半羊人",
+          "source_race_pointer": "/半羊人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4000,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 5500,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "body_choices": [
+            {
+              "basis": "作者小双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "small_biped_v1",
+              "label": "明确选择小型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Small",
+              "squeezed": {
+                "height_u": 2500,
+                "radius_u": 700
+              },
+              "standing": {
+                "height_u": 3500,
+                "radius_u": 1000
+              }
+            },
+            {
+              "basis": "作者中双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "medium_biped_v1",
+              "label": "明确选择中型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Medium",
+              "squeezed": {
+                "height_u": 4500,
+                "radius_u": 1000
+              },
+              "standing": {
+                "height_u": 6000,
+                "radius_u": 1500
+              }
+            }
+          ],
+          "morphology_basis": "原source明确获得族系时选Small/Medium；新建双足候选与可信祖型覆盖分开。既有非双足祖型不回退人形；选到需重建的体型须具体作者profile，不借下拉框临场改正式身份。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "半血裔",
+          "source_race_pointer": "/半血裔",
+          "source_size_category": null,
+          "source_size_text": "中型或小型。在你获得该族系时选择体型",
+          "subrace_selections": []
+        },
+        {
+          "body_choices": [
+            {
+              "basis": "作者小双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "small_biped_v1",
+              "label": "明确选择小型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Small",
+              "squeezed": {
+                "height_u": 2500,
+                "radius_u": 700
+              },
+              "standing": {
+                "height_u": 3500,
+                "radius_u": 1000
+              }
+            },
+            {
+              "basis": "作者中双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "medium_biped_v1",
+              "label": "明确选择中型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Medium",
+              "squeezed": {
+                "height_u": 4500,
+                "radius_u": 1000
+              },
+              "standing": {
+                "height_u": 6000,
+                "radius_u": 1500
+              }
+            }
+          ],
+          "morphology_basis": "原source明确获得族系时选Small/Medium；新建双足候选与可信祖型覆盖分开。既有非双足祖型不回退人形；选到需重建的体型须具体作者profile，不借下拉框临场改正式身份。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "巫咒之子",
+          "source_race_pointer": "/巫咒之子",
+          "source_size_category": null,
+          "source_size_text": "中型或小型。在你获得该族系时选择体型",
+          "subrace_selections": []
+        },
+        {
+          "body_choices": [
+            {
+              "basis": "作者小双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "small_biped_v1",
+              "label": "明确选择小型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Small",
+              "squeezed": {
+                "height_u": 2500,
+                "radius_u": 700
+              },
+              "standing": {
+                "height_u": 3500,
+                "radius_u": 1000
+              }
+            },
+            {
+              "basis": "作者中双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "medium_biped_v1",
+              "label": "明确选择中型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Medium",
+              "squeezed": {
+                "height_u": 4500,
+                "radius_u": 1000
+              },
+              "standing": {
+                "height_u": 6000,
+                "radius_u": 1500
+              }
+            }
+          ],
+          "morphology_basis": "原source明确获得族系时选Small/Medium；新建双足候选与可信祖型覆盖分开。既有非双足祖型不回退人形；选到需重建的体型须具体作者profile，不借下拉框临场改正式身份。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "重生者",
+          "source_race_pointer": "/重生者",
+          "source_size_category": null,
+          "source_size_text": "中型或小型。在你获得该族系时选择体型",
+          "subrace_selections": []
+        },
+        {
+          "body_choices": [
+            {
+              "basis": "作者小双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "small_biped_v1",
+              "label": "明确选择小型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Small",
+              "squeezed": {
+                "height_u": 2500,
+                "radius_u": 700
+              },
+              "standing": {
+                "height_u": 3500,
+                "radius_u": 1000
+              }
+            },
+            {
+              "basis": "作者中双足核心；可信更具体原型/形态优先",
+              "editorial_body_profile_key": "medium_biped_v1",
+              "label": "明确选择中型",
+              "selection_condition": "可信角色创建/获得族系时一次明确选择，不随切选重选",
+              "size_category": "Medium",
+              "squeezed": {
+                "height_u": 4500,
+                "radius_u": 1000
+              },
+              "standing": {
+                "height_u": 6000,
+                "radius_u": 1500
+              }
+            }
+          ],
+          "morphology_basis": "枭人本地size为null，由官方Strixhaven预览补明Small/Medium可选；有翼双足作者核心，运动能力不由body授予。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "枭人",
+          "source_race_pointer": "/枭人",
+          "source_size_category": null,
+          "source_size_text": null,
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、明确有翼和flight25walk/50fly来源。作者站/飞同核心圆柱，翼尖不另刚体；核心可过且flight合法则可核飞行，不在形容里暗禁窄口飞。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "阿兰寇拉",
+          "source_race_pointer": "/阿兰寇拉",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_tortle_rigid_shell_v1",
+          "morphology_basis": "本地Medium、真实壳与缩壳防御。作者核心直径4ft，固定挤行只屈腿降高不缩硬壳宽；不是缩壳防御grant，不能带其AC+4/speed0状态自由行走。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "龟人",
+          "source_race_pointer": "/龟人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4000,
+            "radius_u": 2000
+          },
+          "standing": {
+            "height_u": 5500,
+            "radius_u": 2000
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_locathah_biped_v1",
+          "morphology_basis": "本地Medium、有限两栖；作者鱼形双足核心，不因呼吸需浸水改变碰撞。4小时浸水和swim来源仍独立，不从body补齐。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "洛卡鱼人",
+          "source_race_pointer": "/洛卡鱼人",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4000,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 5500,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_naga_coiled_torso_v1",
+          "morphology_basis": "本地Medium，绞缠蛇型躯干与双手空置疾驰明确蛇下身/手臂。作者盘曲核心5ft直径/5ft高，收拢3.5ft/3.5ft；不改变体长/size，不按reach扩大，不套6ft双足。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "阿芒凯那伽",
+          "source_race_pointer": "/阿芒凯那伽",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 3500,
+            "radius_u": 1750
+          },
+          "standing": {
+            "height_u": 5000,
+            "radius_u": 2500
+          },
+          "subrace_selections": []
+        },
+        {
+          "editorial_body_profile_key": "medium_ixalan_merfolk_biped_v1",
+          "morphology_basis": "官方Plane Shift Ixalan的Merfolk段明确humanlike形体、肩臂背和calves鳍、7–8ft高、Medium、陆行/游泳30。故明确双足较高核心，作者取7.5ft高；不是从人鱼名称猜尾身，也不把平均300lb赋给个体。既有可信个体具体原型仍优先。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "人鱼",
+          "source_race_pointer": "/人鱼",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 5500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 7500,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_ixalan_merfolk_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "绿色人鱼",
+              "source_subrace_pointer": "/人鱼/subraces/绿色人鱼"
+            },
+            {
+              "editorial_body_profile_key": "medium_ixalan_merfolk_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "蓝色人鱼",
+              "source_subrace_pointer": "/人鱼/subraces/蓝色人鱼"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium，依夏兰/赞迪卡分支是来源库具体族系。选择基础双足核心不授蝙蝠/雾化，不替代任何正式人物身份/六属性。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "吸血鬼",
+          "source_race_pointer": "/吸血鬼",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": [
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "依夏兰",
+              "source_subrace_pointer": "/吸血鬼/subraces/依夏兰"
+            },
+            {
+              "editorial_body_profile_key": "medium_biped_v1",
+              "size_inheritance": "本地无child size，通常明确继承parent；以下若有采用差异单列",
+              "source_subrace_id": "赞迪卡",
+              "source_subrace_pointer": "/吸血鬼/subraces/赞迪卡"
+            }
+          ]
+        },
+        {
+          "editorial_body_profile_key": "medium_biped_v1",
+          "morphology_basis": "本地Medium、明确有翼及有护甲限制的flight；作者站/飞用同双足核心，飞行权限由来源另核，不复制Harpy敌方模板。",
+          "review_state": "AUTHOR_PROPOSED_PENDING_ROOT_REVIEW",
+          "source_race_id": "塞连",
+          "source_race_pointer": "/塞连",
+          "source_size_category": "Medium",
+          "source_size_text": "中型",
+          "squeezed": {
+            "height_u": 4500,
+            "radius_u": 1000
+          },
+          "standing": {
+            "height_u": 6000,
+            "radius_u": 1500
+          },
+          "subrace_selections": []
+        }
+      ],
+      "semantic_cases": [
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "每个只用自己显式选项，飞/游/触及不从包络继承；当前建议未机械执行",
+          "given": "45个实际parent source精确匹配",
+          "when": "构造不同新PC"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "选择Small→Medium来源分支并预检新包络；不得按class level误判或静默穿顶/搬角色",
+          "given": "佛丹总等级4→5、原位置低顶",
+          "when": "真实升级"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "不能暗fallback Medium；已选choice后切队友不重选size",
+          "given": "枭人或三个族系存在Small/Medium选项",
+          "when": "尚未提交可信身份选择"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "看见source Small继承事实与Medium作者纠错建议分开；未审不静默给正式PC改size",
+          "given": "熊地精child与普通地精parent",
+          "when": "读v2"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "前者具体蛇盘躯干，后者明确双足候选，不仅凭名字含蛇复用一种体形",
+          "given": "阿芒凯那伽与纯种蛇人",
+          "when": "核低顶/窄门"
+        },
+        {
+          "execution_status": "NOT_RUN_K3_BQ_PENDING",
+          "expected": "硬壳直径仍4ft，不获缩壳防御AC+4；真缩壳防御speed0/Prone/仅bonus出壳另有source规则",
+          "given": "龟人使用普通固定挤行姿态",
+          "when": "移动"
+        }
+      ],
+      "source_file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+      "source_refs": {
+        "/人类": {
+          "bp_b_occurrence_id": "occ.08d901fd8590582402e3c2f9d64bc70bbacba8207bf835317b1038533f190f73",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:acfcdb269415d7719dcf292f7dcac6b282211cd6928b4f5621c7756d2ce511c1"
+        },
+        "/人类/subraces/人类变体": {
+          "bp_b_occurrence_id": "occ.69b7fe294eca1a98ba31d1fb3a32bc1e066894ff4475cccdd29108e28e00dda2",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/人类变体",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f5c2fd6af96863447278df46e613e291de188222582f86a1a52887af90a7bbc3"
+        },
+        "/人类/subraces/凯锡革": {
+          "bp_b_occurrence_id": "occ.88bee04268877d858c2a7ba1c29892f1530214ee91721eeabc61345ce73fcaeb",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/凯锡革",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:11015c600ac878d4cd66412d112b7bee67bcfbbc224fc3ead421f8a464c35761"
+        },
+        "/人类/subraces/创造龙纹": {
+          "bp_b_occurrence_id": "occ.8342754393ecc5a4c6294f1e1536219254181954f79bef8315264e0a5658bb51",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/创造龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c429dd102344005d0595413b83d059ad22b5429526d9deb4ac98278b9adfc64f"
+        },
+        "/人类/subraces/加渥尼": {
+          "bp_b_occurrence_id": "occ.eb3458d90b075f23d73af42d937660db0637299e1c7830f32eef8585edb695b0",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/加渥尼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:9341a6c277529f76a89ecad5558145a8357ad2b8318c4945766d6f191db3e13e"
+        },
+        "/人类/subraces/史顿襄": {
+          "bp_b_occurrence_id": "occ.f764d16b680333f6a0c037635ad46ed4ef15529b46ac20c039057eb6d5f5d948",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/史顿襄",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1b1aa78421eaab5f6dbfce2a20cc56f4eda1979d846ab4785687753494269670"
+        },
+        "/人类/subraces/守护龙纹": {
+          "bp_b_occurrence_id": "occ.f14d18c7e081a0a975bf8ad86b9e46745daec7431bb5f99f885e8a037426d4ad",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/守护龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:0aade4d0192f502c16462b7cd9fd1cd44ee5e0b31db3560ab7118c8c7324918d"
+        },
+        "/人类/subraces/探索龙纹": {
+          "bp_b_occurrence_id": "occ.9a8d42db7551ebb6ca42a71ced45e0eba34d67efea723e54d1822fc6e946ce81",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/探索龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:4fb71347ce84b461cb92caa76acaab273f84ce70e2750736196b9a2323a01241"
+        },
+        "/人类/subraces/涅非利亚": {
+          "bp_b_occurrence_id": "occ.a6f5e0780f289beba221278de39197b19a794f3778f82f66c2ca601d6e1246a4",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/涅非利亚",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:dde221a8fe7612b4f18ca1c84e7950c6f7131cce4008162ab50285fe2f6ceed6"
+        },
+        "/人类/subraces/畜牧龙纹": {
+          "bp_b_occurrence_id": "occ.97890d9c96d322f0647e15f9c421b2c717de7bcd2e68f0e324ce61f05864a67c",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/畜牧龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:841bffc8a742f7a0119eb56ec4cc25715b96ca528b9e17e7726bfbfe6536476d"
+        },
+        "/人类/subraces/通行龙纹": {
+          "bp_b_occurrence_id": "occ.d5ecfcc1da3351ebf070500f98c7fac96a82af99ff8519932637c32a845b48d4",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人类/subraces/通行龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:67831776d29b0a5bd462af53c5d416fe52b847f06b949a7a3262b150a902e3c3"
+        },
+        "/人鱼": {
+          "bp_b_occurrence_id": "occ.0a094d9d68d7277397552e704f0ec2774a0bb7206a623f6d8007b4ff0b4b5b79",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人鱼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1747997f5c40783637a1448efced546617458b7d5559ec82c1503a3c677604af"
+        },
+        "/人鱼/subraces/绿色人鱼": {
+          "bp_b_occurrence_id": "occ.a90dc35b879e9b1b3d25e1428f84aa219a0f7ceeeced4183ca12fcdfcabe1bf9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人鱼/subraces/绿色人鱼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f87e25c312146778e917e1c389e6b9c8c800b145af80b8fc361d7f6739139539"
+        },
+        "/人鱼/subraces/蓝色人鱼": {
+          "bp_b_occurrence_id": "occ.92e0b8ae8f0ccb5138eabeea5922bfe17c2285904caf9fcfd70672b9a031bac8",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/人鱼/subraces/蓝色人鱼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:3b21342fcb3b86e74c70793c288758e7acb277eb847d4acb5220d2386fd8f083"
+        },
+        "/佛丹人": {
+          "bp_b_occurrence_id": "occ.97b98520dae96850ea9b935d9bf158563648d89e9667258357ee941a0f369028",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/佛丹人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c5dcd1b4b56e262de9f8772e477a3faaef3a0e20b9f1c0965cee73c6c3db46a2"
+        },
+        "/侏儒": {
+          "bp_b_occurrence_id": "occ.2f8d42da2ff88980e04485baa998b2d86d18d229b5ba7ca4848487ec1e3ce013",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/侏儒",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:cf7a546b6b56fd6404aafb04754f52a0874941a3e205271df0dca82b4c729d4e"
+        },
+        "/侏儒/subraces/地底侏儒": {
+          "bp_b_occurrence_id": "occ.0d6a2b5e9577987284e25c7645c380b0669923c288ab2858459684d47b160218",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/侏儒/subraces/地底侏儒",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:327f0aae7c6a8a1d924e098368f47c5b5b053dbcd3abe2526b2a1aa47fd40af8"
+        },
+        "/侏儒/subraces/岩侏儒": {
+          "bp_b_occurrence_id": "occ.56eddd48d8dfa6349c45f6fc4e848557f743170774b52b47b055143bcceb0748",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/侏儒/subraces/岩侏儒",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:e692626d019ed5601b7582d505809c8a27668a7b3f307677d6bf3bd3c2e4c51e"
+        },
+        "/侏儒/subraces/抄录龙纹": {
+          "bp_b_occurrence_id": "occ.e41c0f41b4ddea177b61c1997846dd0a420973e35bf953287e6b88a622a65e05",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/侏儒/subraces/抄录龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f462a364a979d497c60abd76f076409d0272c41ae0397b3076ce365c75cc8aaa"
+        },
+        "/侏儒/subraces/森林侏儒": {
+          "bp_b_occurrence_id": "occ.53c97774933b629fae96a2d7f4e1847fe0609bc8d916347e52b95c8319bf749a",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/侏儒/subraces/森林侏儒",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:50c319b68d563144e41e94629f8d167dc5ca38fca1dbff651b9b0e963a38032f"
+        },
+        "/元素裔": {
+          "bp_b_occurrence_id": "occ.aa58ed307df8fba5d7d78d64cae1082c1cac9a83793b1eec5fde74f49997374d",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/元素裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:221c07689b26f202ff8b39517cd84adf40abfb92bd3c394dd10da2822cd9afe2"
+        },
+        "/元素裔/subraces/土元素裔": {
+          "bp_b_occurrence_id": "occ.427e7f7fae203965feb88c7a8ba9c2fa2f77a88d1fbaca2eec3571f36755d0c8",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/元素裔/subraces/土元素裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a9053b143f30c273b1e5626eb553e07aa8c83f7a40b7da830c6b9e601b227a03"
+        },
+        "/元素裔/subraces/气元素裔": {
+          "bp_b_occurrence_id": "occ.fa7a4495fdc48928b3442bac85a6ea288fc766a8c411c799e696f0cb54dedde0",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/元素裔/subraces/气元素裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:4ed265667d93d0871bc8944af44fe339926cdec913580c3783349c0bcbda8c8c"
+        },
+        "/元素裔/subraces/水元素裔": {
+          "bp_b_occurrence_id": "occ.102eb2ce3d556a7ee61b47589a7fbdd0f1924098b2c00e20dd16ec61d4c55758",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/元素裔/subraces/水元素裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:81b650e2cd009008212f3755b5e0f4f0fc6f8876d4b920887dc45de932e84e40"
+        },
+        "/元素裔/subraces/火元素裔": {
+          "bp_b_occurrence_id": "occ.da9345e5f3b381b19b75635a20e13c955496da33ae91be69344673d199146bb9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/元素裔/subraces/火元素裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:e311c81021f3b973de07cb201cc8cee06b4d2d734345778622f57c94ce18659a"
+        },
+        "/兽人": {
+          "bp_b_occurrence_id": "occ.b97efd811263c1ea4cfad8225275cb4d3e3d7659c8e51fbca639893f816f5ab6",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/兽人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:61011a644c3521326addad2ab33ae3db46c04dadfe99c6ee5d4fae502ae6bb2a"
+        },
+        "/化兽者": {
+          "bp_b_occurrence_id": "occ.4ec2baa776a713e5665802b308d8a5f6dbe0e0a198177e16134660ae7c088163",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/化兽者",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:6f6dc696d2078a54877c2cf52752610cc0c10018f6909192a3ed14c1bac9d878"
+        },
+        "/化兽者/subraces/兽皮": {
+          "bp_b_occurrence_id": "occ.5ae98ddf9535e04e62059be8f9b2d7a4901cb391f18b64604be01551b3d4c8be",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/化兽者/subraces/兽皮",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:cf1683828ba29824742d81278a930279361305ccfdbd40118eea9dd4ef435e96"
+        },
+        "/化兽者/subraces/猎食": {
+          "bp_b_occurrence_id": "occ.e1d7909d9d56ac436a20151b6891a014a631aca40a42291fe40b0ee2ceb480fc",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/化兽者/subraces/猎食",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a218d1aa13ead2a0708c204d4234362965f2aaef60c5b3febb474ebd9971b5e1"
+        },
+        "/化兽者/subraces/迅捷": {
+          "bp_b_occurrence_id": "occ.7debc6a21f02df5818a3b86cf82f6092abed1870d83fd81bc11e9deea48f9966",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/化兽者/subraces/迅捷",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:3993466278c762ebea20ccc909653a86e9808c973bbd22357923ffbf194cc256"
+        },
+        "/化兽者/subraces/长牙": {
+          "bp_b_occurrence_id": "occ.e5e770b557720182d6cd211d20bbb77d9acd1b84a5a9e621fdb82957b3a7df80",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/化兽者/subraces/长牙",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:9967f5f047ea0c03b3287701c1645587ee063d7b9c90b1dda8a98dce79f16e92"
+        },
+        "/半人马": {
+          "bp_b_occurrence_id": "occ.0d90474b4d3664e6567742afd337bc3f4254baa509fb791fc449bcd36c202706",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半人马",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:72fd63c50b0905845a952fcbc2278de9da0f48363bfccef37a583561399dbf52"
+        },
+        "/半兽人": {
+          "bp_b_occurrence_id": "occ.7338606c802f5ee9e725d663373e999dd729adc6ad4647353fe6a3a2ade9d0f9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半兽人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a5a2f87996f197283614b1b511e09948dff3230971273dd2d4aabd2151db868f"
+        },
+        "/半兽人/subraces/探索龙纹": {
+          "bp_b_occurrence_id": "occ.02fa6a6b48d61e676b6d9e17253e79c9ca458c447b56af07bb4359d621405748",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半兽人/subraces/探索龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c5eb3f0ce5886d0110186de0349860242db3d86ffc456100abcead0ca2dec6c7"
+        },
+        "/半兽人/subraces/阿芒凯牛头怪": {
+          "bp_b_occurrence_id": "occ.a43933bdc828911f6e9d731e251e840ac96ecd41b0a07af920f32436a8fbd07e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半兽人/subraces/阿芒凯牛头怪",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:56b47fd6005f528083cc51c961481f9ab496c827d913636f4d7ef545ceb882ff"
+        },
+        "/半精灵": {
+          "bp_b_occurrence_id": "occ.2a331754b70654667c48da9340fc1e12efe82093a90d246d3499b43289a35148",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:d016f268f84f392b52c744187334e011412f266c20f6f98336c56f20e585bf03"
+        },
+        "/半精灵/subraces/侦测龙纹": {
+          "bp_b_occurrence_id": "occ.f050f1441ac5a1b033fead8ef93c64ef83867891f4b0f2af02c17d73496fec6e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/侦测龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f30604508fe5f7d553fab2cb0619aa2fda14cd3c4b60a14741bcccf611be4c1b"
+        },
+        "/半精灵/subraces/半卓尔精灵": {
+          "bp_b_occurrence_id": "occ.3fc931e6f7cd7ac9c2cb75b056f1ad7a84aa8f9dd4a22c8f83507928c074752e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/半卓尔精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1a0b9475f0793bf49ac985ccbefbaae72f8367143e887ebb502addba4b158c36"
+        },
+        "/半精灵/subraces/半日精灵": {
+          "bp_b_occurrence_id": "occ.f43d0faabe9000a0ef21337912df2694b467438fa11322e1ba1aae3771697cc4",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/半日精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:ef2a27b2639bbe817e38fd7f11f92ad9e6ce865744247ec653206b5a69a7a946"
+        },
+        "/半精灵/subraces/半月精灵": {
+          "bp_b_occurrence_id": "occ.bc482c6f676cd34740978bcc53018c5a98b9093b6c3e8f34f21b6230136deb3e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/半月精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:ef2a27b2639bbe817e38fd7f11f92ad9e6ce865744247ec653206b5a69a7a946"
+        },
+        "/半精灵/subraces/半木精灵": {
+          "bp_b_occurrence_id": "occ.2d522f6af88a47bcc6dcd5298fc4cc03f000c3073f9ab7a9dd8472d98952dd76",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/半木精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c0432ad56ba4ae74d3f3b88e60b46048484d5c1fd31bfc445b8347a8710d290f"
+        },
+        "/半精灵/subraces/半水生精灵": {
+          "bp_b_occurrence_id": "occ.94d62e2b6f739cfdc4c1b2539b603a0763fd512786c7ec398011f1a6a51cf8f6",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/半水生精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:891ce5ce8a0cb1d1c992e20077b88fa19961683e8dfa674e56b936c1c00daca4"
+        },
+        "/半精灵/subraces/暴风龙纹": {
+          "bp_b_occurrence_id": "occ.99ac4445c091f0a208b25887d3be7af4806e00df151796f52fc0860a615b05ec",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半精灵/subraces/暴风龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:3a3088674055b5b21a08edff058e140affd11ebc8360aacc9ff2cfb17995b4f6"
+        },
+        "/半羊人": {
+          "bp_b_occurrence_id": "occ.6c0604360a829c9c4321a7df76d105cb94b49ac9f38fe9a348de15185ef55858",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半羊人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:533277faaf7ae5130d0fcffcec062384f2d0fe843cb48fad148d2facbe014060"
+        },
+        "/半血裔": {
+          "bp_b_occurrence_id": "occ.afeb2ecd4bfc0ed79bc2f922b88e79628320f0134720d4c9adf517ae8a02a960",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半血裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1ab745207299d39c087561c48cca80561e9c593df4e57d6e7401830c22f37441"
+        },
+        "/半身人": {
+          "bp_b_occurrence_id": "occ.794220059a7e73fde4090195e6b2ffde58eb120d1b2d1654656f079f513b82cd",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1da4e3ebf01e367c196b9e942833dbfeb6c9020187df35ffed5cd47c90653e03"
+        },
+        "/半身人/subraces/医疗龙纹": {
+          "bp_b_occurrence_id": "occ.efc2f5217a4c999f697a1704f8bc242ad0621f363c7ed4b87a064dd633625b4f",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/医疗龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:2a4f83c83b1f3606dc90f4eb041003b69325251ff6a8072466665c800f2ba7d9"
+        },
+        "/半身人/subraces/招待龙纹": {
+          "bp_b_occurrence_id": "occ.295e0c52ff0badc3dc12294d69adcf38d825f6d9771f14e3166350a7d6002e0b",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/招待龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:aef67a5b316aaba5b1e9575278e610f83f4008a20963241e541a94a59bb692d4"
+        },
+        "/半身人/subraces/敦实半身人": {
+          "bp_b_occurrence_id": "occ.e840ea5ba4b7cb224013f5d9351ff3ce4b7f0b9c53a5c86bc5b2aaaedae16cf0",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/敦实半身人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:fb6c2604d532c1906ce576d37873ecbd29a7fcc6e5337e4eebda56958002d19a"
+        },
+        "/半身人/subraces/莲源半身人": {
+          "bp_b_occurrence_id": "occ.bad3b0125d3a3fa414927d8292d60b509966b6eb30b40ac3c83037cfb9ae3b14",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/莲源半身人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:adf531e2e8dd18ad98855601e7595f61b29cb6d8cc36657e4d1e9bad4a26489f"
+        },
+        "/半身人/subraces/轻足半身人": {
+          "bp_b_occurrence_id": "occ.a4ae06f7ea2b769c4c021cf36211264c20e4c1ba9d803bb09a8132fc26cd0685",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/轻足半身人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c179dfd7c3dbe798e828a0ff319936658aaf6c15737247ac817c409997e9496d"
+        },
+        "/半身人/subraces/鬼智半身人": {
+          "bp_b_occurrence_id": "occ.1d88a768d0904ca2a01c3b4c5fbe9fcf0573a3bdb4b551b76e4480a64a34f5ae",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/半身人/subraces/鬼智半身人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:85525e044302996f9e256a6095d6eedf1932d5dc76eb92e2b8b72bc648e0ee5d"
+        },
+        "/吉斯人": {
+          "bp_b_occurrence_id": "occ.0a001926aee25bce6a424478092d80dd3fc7ed178c9d974ca8a0c8eb1585c919",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吉斯人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:7627c7f73764ef10fd294f2730e5150f5f496eefa54334870ff5b810b8f97e3f"
+        },
+        "/吉斯人/subraces/吉斯泽莱人": {
+          "bp_b_occurrence_id": "occ.1e039790d1ed9a1e502388f36fdd15105093446a552f36ffed19930ce1cf82b2",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吉斯人/subraces/吉斯泽莱人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1ee932e02912a5ae024a2e54dd2fb26d756c616149118d26926e2abdd453892e"
+        },
+        "/吉斯人/subraces/吉斯洋基人": {
+          "bp_b_occurrence_id": "occ.bd7eeeb7095128ab5c0c4a20161b789610e22222aecf9239f3391d2bfd777933",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吉斯人/subraces/吉斯洋基人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:65ed52007d8a84723e02488aef32729c65d2e77d1bbb7562a0f533e975afb88a"
+        },
+        "/吸血鬼": {
+          "bp_b_occurrence_id": "occ.416876761b911c7a8f1f424acf8993164b0171f75fbfb1b0a55afaf6ace9fba0",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吸血鬼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a210cf3faf4bc818c210b597ffa56e0a12edd0bd77f6caf3b5d2c91aa2a04ca9"
+        },
+        "/吸血鬼/subraces/依夏兰": {
+          "bp_b_occurrence_id": "occ.285b55d805adc2d351971c634552114fa02ff6fd9bd47ae4272ea299716960f8",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吸血鬼/subraces/依夏兰",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a9a8cf10fe6d84148aadb6d757cd52c38bd3f0bc3b4cfb2dcf9c78451210ae61"
+        },
+        "/吸血鬼/subraces/赞迪卡": {
+          "bp_b_occurrence_id": "occ.7de8a1049ca085650d47a3a0c8827678c41d7f9ea8a56342a1b9854f7c680b10",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/吸血鬼/subraces/赞迪卡",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:cdf1f3dd4e4f25b8059f2d04ee3da51af82a61834b34bcb80af69e6786e07ae4"
+        },
+        "/地精": {
+          "bp_b_occurrence_id": "occ.b087390c9e21ab8037f18de523d19f41adaa887af2e26cf3d5586bf8fa13ae65",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/地精",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:419b67e7595c02de1407a1303cecb862a47910685a3ed1c08c53a997d870860a"
+        },
+        "/地精/subraces/依夏兰": {
+          "bp_b_occurrence_id": "occ.4294c2795991b48c39f602f00cd489bf3c2cf9170c1160f63f80367a5ed27f02",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/地精/subraces/依夏兰",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:08e9d3e7b128b177fe6cb46465b01d1dd7649761737ec6557a4a9527fb5193ae"
+        },
+        "/地精/subraces/大地精": {
+          "bp_b_occurrence_id": "occ.eb67e3130fe832a5558c76f24cc927f3c4127e61b6f23c3de2fc62a4f7380a98",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/地精/subraces/大地精",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:2d4c5ac51ec3dca80be168170f68cdcf236e6e40913b620e5d6fb47d914913c0"
+        },
+        "/地精/subraces/熊地精": {
+          "bp_b_occurrence_id": "occ.3f9c6e4ca45186a36d4cbb205e90294c1b852ab1fd6f5091f3e21da5d313cb53",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/地精/subraces/熊地精",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:17b27578a06e59015e0615d3053c3fc63488abd408f8489032d7e7226b5acfee"
+        },
+        "/地精/subraces/赞迪卡": {
+          "bp_b_occurrence_id": "occ.3c2421b250141ff07d83a0a0477e5c2120aeb70cd42221029c7cd02f757faaf4",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/地精/subraces/赞迪卡",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:036f8c92091572885ac00bb8a11c642d245199dfa93313d9c8e5cc03fc76a14d"
+        },
+        "/塞连": {
+          "bp_b_occurrence_id": "occ.99fa706f1ab35d9b66d9c5d780741a8d24cc25c0ed1ba43e0f7e7bbc368c1b2f",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/塞连",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1f4245ca54654419cfa2670f88ade42329acce1f6a61bc0643bb06abf81cbb7e"
+        },
+        "/天狗": {
+          "bp_b_occurrence_id": "occ.1f64078ab4f651f03940c8936c9812d08a114541d119272bab030b391c503a72",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/天狗",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:7f1031aaf893d2e76778e7d1c7befcc91eef8afb17d3428ba57dddfcc459fee1"
+        },
+        "/巫咒之子": {
+          "bp_b_occurrence_id": "occ.1b7e6cac725bbad45f4e5ff956902b6a2e5742c0b1d93049a37cd5206d7cf3bd",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/巫咒之子",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:3bc7cff31c7690fd2c9ed026c1586f6f7342c3981dea06e34df4b28e10a473c4"
+        },
+        "/幻身灵": {
+          "bp_b_occurrence_id": "occ.5055e669402417f4ff0055c919d3edc835bf04e20eccbb3c91a153a176549701",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/幻身灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:14c5301de54e3d996a12245c2519dc73a35d98c903319ac18517cc0cfc835300"
+        },
+        "/提夫林": {
+          "bp_b_occurrence_id": "occ.ffea8a1b5224bacdf54d2ce0d40ab2116e56d3a03bc14ad4ecb56543f748ebdb",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:5b217e043b728f4ac836249858786f4420445bc669705a161d65c9f379ee1f11"
+        },
+        "/提夫林/subraces/墨菲斯托菲利斯": {
+          "bp_b_occurrence_id": "occ.6f6e63ab1d66b0c319dddfced0650c50a29ad64311ee31ec851dd73678f1a82e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/墨菲斯托菲利斯",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:9cce4b682aafd9af03121ac77c89890210548bf8fd510e72efbd459f56fe5002"
+        },
+        "/提夫林/subraces/巴尔泽布": {
+          "bp_b_occurrence_id": "occ.bb91b8ecfcda601e3a64670c46a69c3f73b4d004c2b1bd734ec7bd6e440b2adc",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/巴尔泽布",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:ac0e3d46ead971a6c006f2a312652ef8df05911f226f36871a62421dc460c536"
+        },
+        "/提夫林/subraces/扎瑞尔": {
+          "bp_b_occurrence_id": "occ.5416e00e6f2e855f575bf64f100a50a37fbf35f5bcbab7824b7309b34bd50f1b",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/扎瑞尔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:e668f2cfc7b7fa11c5198e70ec43bcd857e1ebe5e36bf5dc669fb3974b9d2dd2"
+        },
+        "/提夫林/subraces/提夫林变体": {
+          "bp_b_occurrence_id": "occ.b4f54c32a96c6d7fbf66caf8ec4f43a4e68ca5a0183d90a57a3f437673297c4e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/提夫林变体",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:489365df9a8fb204797050ca546c1a4f472f1688ef912432fec3427b9dc5ca03"
+        },
+        "/提夫林/subraces/格莱西雅": {
+          "bp_b_occurrence_id": "occ.ad60a4d809dabedf83a55953b12366d110f88cdaa2d1c1a74152f26047353285",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/格莱西雅",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:b6a138e34cc45fa6e381a81a8fa9af40670272b7a3e40333866efed76765a96e"
+        },
+        "/提夫林/subraces/莱维斯图斯": {
+          "bp_b_occurrence_id": "occ.2a24c1470badcff270e4dbd8043e5d9e6d9eaf354c1066a6124c112c1da24d12",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/莱维斯图斯",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:5b6d208f4dca06c07da4f513f54839c720aa6011399557c011c4c5a0dca93cb4"
+        },
+        "/提夫林/subraces/菲尔娜": {
+          "bp_b_occurrence_id": "occ.13d6629cb206521dad53e3fd714cfb8d80b4b3c5287110d021ae1e0c2cca7156",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/菲尔娜",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:6f3e6b0aaaa65f0840a39081d13125b8e23ebb076ba0abcde1ba09843e2b7726"
+        },
+        "/提夫林/subraces/迪斯帕特": {
+          "bp_b_occurrence_id": "occ.6c21229e185c53cc822fa5f84fa49a6165db4b8942c67c3bd1e1c783c8831657",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/迪斯帕特",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:ca70ada0c37efc5dc388cca901f4b612a0128effa14c9e6848a1cd92b9f16a2f"
+        },
+        "/提夫林/subraces/马曼": {
+          "bp_b_occurrence_id": "occ.031de8c0d6da80cc65fc9ac51ff2c6e98a31fbd349790edd671a980862b83f4b",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/提夫林/subraces/马曼",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:ecb3ad209b5e05ea2f47bd7b3e20f3a7b790f02a1fa469c835f68bbe630c2d55"
+        },
+        "/斑猫人": {
+          "bp_b_occurrence_id": "occ.813654932abed05a4980b1f14389a3b5b4db7f49b9fc26a268cf6595781d02b9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/斑猫人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:21749a10fd710ccd0f541f50de0ae5eab1cc9d6d980e86b653a34028703c5ca1"
+        },
+        "/机关人": {
+          "bp_b_occurrence_id": "occ.027754cc354fc056a4b7ad4c0f38c6b3d594e20e154e0523c71078767db41217",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/机关人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:4c4fe255daea6e410d5562f0a0612584bc2ee28c35b7ad0aeacbe2bc324f34f0"
+        },
+        "/析米克混生体": {
+          "bp_b_occurrence_id": "occ.335b7a5d79f4075f260b1f01ec4286a45a6898c955adddda3e778eedb14e12e0",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/析米克混生体",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:946048641ea30b49a1742ecb29a25fd5b108cd2dfcbd9c96dcdf0f05a593951b"
+        },
+        "/枭人": {
+          "bp_b_occurrence_id": "occ.7a5944c05658e322f5a7df0bb7305d83a81606f97b31f71665e99481f7cc64a9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/枭人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:e7b3f0f394bf812d74640ac3550d1aae60590921b621a9983f83aad38fd94e6d"
+        },
+        "/梭螺鱼人": {
+          "bp_b_occurrence_id": "occ.b813c906c9612f2e196ba660f8b0e6cae7acd6fbfe894845a5533da23bf010bd",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/梭螺鱼人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:61048e14d3099492ea27ca8015bfdd4f4588a6539b7aebf5c77eca7068761c45"
+        },
+        "/歌利亚": {
+          "bp_b_occurrence_id": "occ.5796832dad81a2a1ae0c854593818708796753c7b48f0f0a3d292f2235db80fe",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/歌利亚",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:07d2effcfa8ea0192d45dfa2509bd6848a4041ef3ace257103b4f5c5d8d472f4"
+        },
+        "/洛卡鱼人": {
+          "bp_b_occurrence_id": "occ.40cdd04722b7102d3bae19a7a1d6f552d3de3b5ad76e8b5872f98b67c255ef59",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/洛卡鱼人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:2a084f4f7830672a02251172dc82d83ef9dee403bd54cf73eb6db02b4fdbb10f"
+        },
+        "/牛头人": {
+          "bp_b_occurrence_id": "occ.9d41510fd119e4090cbd3bddbdbe49a58cc03c39bd4fec948971734e43c5d22e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/牛头人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:0cb9c22bc402b836871414161007a4cde4c9c53186e8501e7b23f60a25c66085"
+        },
+        "/狗头人": {
+          "bp_b_occurrence_id": "occ.0af3abc566a4c5d9197c413ea3ba66f2d71a524b5bc34a50ffbf15e6989e947f",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/狗头人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f763514e3a84fe55c6ebfd0a9c23bd08dfd968b292019bc098248153059460d8"
+        },
+        "/狮族": {
+          "bp_b_occurrence_id": "occ.dd155fb9e787a86425083df38294a1472ea42b2b7024c366112abfa2bd95a0e1",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/狮族",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:27d64b96341a558cd8ad32b743c3eab7f56e6ccbaf8a545b84e7d6eaf7dbf1e8"
+        },
+        "/矮人": {
+          "bp_b_occurrence_id": "occ.f17bf0f15b1b56f18bf1ffa68840aa79c68c68d57418d71c54c641b28c2dcc9e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/矮人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1211dea95c4e9835b7f337c03cb88bde4d907ef60b8cf9270fa06eada5d61bde"
+        },
+        "/矮人/subraces/丘陵矮人": {
+          "bp_b_occurrence_id": "occ.b1f0a9192be0b9a2be1d3d7acde45a2c6c4bf58b691a5e95fca7dbaf46cc8582",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/矮人/subraces/丘陵矮人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c76fce2c8ac9a6c11aa20a391bc4e59f6d2b0c09b8a3ac76b0b701a12bdc0aa6"
+        },
+        "/矮人/subraces/山地矮人": {
+          "bp_b_occurrence_id": "occ.07ac85c189cf1640c42d5059e8ccc65e16741169e5bd53fe8413ca2891576540",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/矮人/subraces/山地矮人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:87ca6279b4927be449f76bfb7fc091c406a169f73c65412bdd4bc42906d4b46e"
+        },
+        "/矮人/subraces/灰矮人": {
+          "bp_b_occurrence_id": "occ.9241ba4249d5246f375dcb15a7786d3a746543cb0d3c09a9e023d70a6eb1e8ac",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/矮人/subraces/灰矮人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c85266909899f70da34329559f217cae2dbed3e6f86f5b2a28c30ee66f07a06a"
+        },
+        "/矮人/subraces/警戒龙纹": {
+          "bp_b_occurrence_id": "occ.14414e2930584b4cbd129a1d81f6a242b24ff13bf9081e565488ce364292aa99",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/矮人/subraces/警戒龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:92d1890849b6c9451f80e8694f8404bdddc15502ee6a318b19137f6f96a95b0c"
+        },
+        "/离梦人": {
+          "bp_b_occurrence_id": "occ.61096aa7795406ae17593550817b8f68a98f5cf7d0191b50bf8ec765968b708b",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/离梦人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:939b74d5ff96fbcc9ebeece8397d68434f6583d851e12c871d2d83a87411c32e"
+        },
+        "/精灵": {
+          "bp_b_occurrence_id": "occ.8e6c94e28a3db09598760dd62dee8afe791c9bdfba3e6baf87899727f08f38d6",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f532fbf48649d8fad21a16829d675a097fe908a6d0a1c2cb45cb43fab8b204ee"
+        },
+        "/精灵/subraces/影灵": {
+          "bp_b_occurrence_id": "occ.cdedf58d60ca02ec635a3bef24a08c8c59e9ddbf095f7c45d7123d02408625fb",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/影灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:149d85fbad8ef3a99f5f168fafff9286771121e1325b1d0461b3e9b674724b5a"
+        },
+        "/精灵/subraces/木精灵": {
+          "bp_b_occurrence_id": "occ.5fccbc695a6d78b6a3fddd162bab8655905a31dc6478138f46ba3557880a7855",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/木精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:48c00381e13e0c963d4ca823e25b132eddb5f9a2a3da1c6de30fbb11d173141c"
+        },
+        "/精灵/subraces/海精灵": {
+          "bp_b_occurrence_id": "occ.a91410e87202fa0cb8bf10012398717ffd1513e8cb100c46b2223938646984a1",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/海精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:45040035407d46c7304a3375a622c367739719aed41d5667120f4b9704f2d8a5"
+        },
+        "/精灵/subraces/苍白精灵": {
+          "bp_b_occurrence_id": "occ.2077cfdc3a7d78e967c5d6b80b5b6a7c8fa8ffbd20e7862bb46de4653c1aa2f5",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/苍白精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:59adb845590c78994a123738a7098f39c5619c3075240befc710cf707ebe1ebb"
+        },
+        "/精灵/subraces/阴影龙纹": {
+          "bp_b_occurrence_id": "occ.f537d6cb5f2f5a4b64d12b9a586ba9899553ecfd2600d4131fa4d0c199d43b5e",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/阴影龙纹",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c7a5bc2d1765c1d7a14b5e6b94687dbde94f7fa23abb5362b8e31ffae140b0b9"
+        },
+        "/精灵/subraces/雅灵": {
+          "bp_b_occurrence_id": "occ.6835279bd25fc72485399acf5ce5d3e934cdf36f1dfd9ffa3acbd7ba3f40a78d",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/雅灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:c5f291ccef6298b51116dd621f44e1cf4149b3c6aeeb5d46655165ff78faf53b"
+        },
+        "/精灵/subraces/高等精灵": {
+          "bp_b_occurrence_id": "occ.d477a191b96231782f16e10bbd1206458ad22059726ae604957bd76061095794",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/高等精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:975a772e56271e47a21de5d4ddb2a3900a0a112e9dfb3fc08a1bbab51d00db0a"
+        },
+        "/精灵/subraces/黑暗精灵": {
+          "bp_b_occurrence_id": "occ.9209cdcb0c6f52cc1fccc58360110a10b92fea0ca6f8fd43b4eb66283dd5d627",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/精灵/subraces/黑暗精灵",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1b9fc2c4ad867e9897216552a42882bfb6687901218e5ce951551789666ff68c"
+        },
+        "/纯种蛇人": {
+          "bp_b_occurrence_id": "occ.9034d97cfb8f6419c2644560b8cf7145265127b128bdd38794506622e85724f4",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/纯种蛇人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:e09560c027ddd833f6e0a411d362e454eee32803092e3961618050e89e0e2c27"
+        },
+        "/维多肯": {
+          "bp_b_occurrence_id": "occ.b69ef1f0c7f06ab803043dc04a493f86ae3c3fab3e266b87c9bf106cbe49f409",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/维多肯",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:54b01d9bae41ec4c7445f7d08a1a90f9ef415f726e4b644a81e8a83761d37773"
+        },
+        "/蜥蜴人": {
+          "bp_b_occurrence_id": "occ.1ba1a0c1788c22cddd98db086dda209096478c8cb2406b8d5f834d2d4d26a758",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/蜥蜴人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:6faec86b5d9497509baa1de2ef67c7b6afd3190fc2e3f67a195195f6ac37fd8f"
+        },
+        "/象族": {
+          "bp_b_occurrence_id": "occ.72faaefdfbca9491399edb8a477979606073e4d90bba96b268c6e29e1afd29a3",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/象族",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a8d27a94e7241b5b7481c12b2e9a32e96d8a04ca370720ee9bcd12117bb02fe2"
+        },
+        "/费尔伯格人": {
+          "bp_b_occurrence_id": "occ.cebf2c9323dae9b9a34d234b45852bbb45bbeb7552570f837591204026b50c28",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/费尔伯格人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:3b2d2322e3bdcb0ac1f121f016958e0ea984bfaf416e32c6c17f1005b57bcf95"
+        },
+        "/重生者": {
+          "bp_b_occurrence_id": "occ.7565f51c2467517c95e4cf5de75cd2c6a5db181db76b0aedece26f16b318dab2",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/重生者",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:65f33475746567352a7f4c2eeb013e5ad7dbf2989d291103357b41647bfc59f3"
+        },
+        "/阿兰寇拉": {
+          "bp_b_occurrence_id": "occ.ccddff250c9a369225bf0f809bf3644108503cc5350e3fac11ecde2e51772d01",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿兰寇拉",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:5ed1b851c3ed4e34d288352bbbf2b7eb282a255d256b6509326b5c0a3372521b"
+        },
+        "/阿斯莫": {
+          "bp_b_occurrence_id": "occ.b47444b3ad926d50bee196aa05c22200a27c07667fe2cccdb6d1a31c53d961ef",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿斯莫",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:7f328b26857b93b65d4346f9665bf3c7905263c36834d71244982e2aa3a938ec"
+        },
+        "/阿斯莫/subraces/堕落阿斯莫": {
+          "bp_b_occurrence_id": "occ.818d6f45eab9091e0a88b53b3f5976ace28b015ed300a4f6cedca753a2dbafa3",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿斯莫/subraces/堕落阿斯莫",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:b237426d4375231ebf8c7e875671c10a89bfa355450ee8a80e24705c59adbaf3"
+        },
+        "/阿斯莫/subraces/天罚阿斯莫": {
+          "bp_b_occurrence_id": "occ.95b686752fa18d03e42c9517947bd484343c1bf3f27854a82740dc1a7110cfe9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿斯莫/subraces/天罚阿斯莫",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:76fba8674da3fc05a1d0b439c6602e516076c086d51713911f4bd8a26a9f4509"
+        },
+        "/阿斯莫/subraces/守护阿斯莫": {
+          "bp_b_occurrence_id": "occ.3cc415c03f50fce9382132527fad37e30c779cdfbda9f96bee2d977a51142dd9",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿斯莫/subraces/守护阿斯莫",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:f79b0d63158aead77bfcac61dc9c3725c6ca4170f2ce72f8f1a796af2980e45c"
+        },
+        "/阿芒凯那伽": {
+          "bp_b_occurrence_id": "occ.c6c559f2766a0043304e81ddc6fde4ca55ffd1308dbf7f4d10551c01e6c32a17",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/阿芒凯那伽",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:354931d04a50eb65f7cabd9cc05ea886a699f1ab544b479af1db04408d1bb06a"
+        },
+        "/龙裔": {
+          "bp_b_occurrence_id": "occ.cef922afc3776c4da81a4ac0946403a81aea2d3ba21056f7a19d1b024142a8da",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1c789494abdfa4119681d21e38782e504e946a80cb03e71778b53c27028e20c7"
+        },
+        "/龙裔/subraces/宝石龙血统": {
+          "bp_b_occurrence_id": "occ.7888b59090f3ae3986ffd2a878c12e0b6c61219c7374e5e4751b1a6bc6d0368f",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔/subraces/宝石龙血统",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:91b4061bdf63f804180648d2e44f145fb8becefb01a98905ac6dec137c756928"
+        },
+        "/龙裔/subraces/瑞雯奈特": {
+          "bp_b_occurrence_id": "occ.1ef09510f7c7ecebfa95cfc5ec7c1d8144ce5f35c78567cd389a46a4edf3cc99",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔/subraces/瑞雯奈特",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:4e3a819a9cd0cb846886e539134eb6f0fa738f7db2a25b16199ae1c648458d19"
+        },
+        "/龙裔/subraces/色彩龙血统": {
+          "bp_b_occurrence_id": "occ.9f0c36c120ea9db7be6c9359f1356cd0ba6755c0b6f483ee8e58142aa5503d66",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔/subraces/色彩龙血统",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:1776fa665aac1a2f6d1412c7f7c8cea1bc99e28899c42fcc272fc80054cb55f4"
+        },
+        "/龙裔/subraces/金属龙血统": {
+          "bp_b_occurrence_id": "occ.82a497410e75d8319e1bfcdba28c7d138155d3b83101b740d9099fd5fe01251b",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔/subraces/金属龙血统",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:a31c4d1cfd35c6edd2e9607364aff62b8cde88622cfe07b67ad3829f8742518d"
+        },
+        "/龙裔/subraces/龙国血统": {
+          "bp_b_occurrence_id": "occ.89f1eea3ece534cd6712d2de18e40206c6b9ddbcd2fccfd3e7d0653c57d755c8",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龙裔/subraces/龙国血统",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:047b5fddf50ccdd4da62b18b35667c5689540208479194acdcc4a4235e4afae6"
+        },
+        "/龟人": {
+          "bp_b_occurrence_id": "occ.d624aaaf00419e9d446e5db7782a6aa080b196f86a9503d94df931e71b90181c",
+          "file_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+          "pointer": "/龟人",
+          "source_path": "races5e.json",
+          "value_fingerprint": "sha256:6b68015065229f59378114ab5f87336d903b8ce1d60899624c6f2e87bc66fa56"
+        }
+      }
+    }
+  },
+  "format_version": "1.0.0",
+  "source_fingerprints": {
+    "creature": "sha256:04acbba528223a369f638b374fe6a718c5ee314f150a0dedf52ea292242bbfb4",
+    "pc": "sha256:ce3304edcec7ab0ea4ce2f3801d0d9a37e0f055fa3d1ec6b5c766b398b4eed73"
+  }
+}

@@ -1,0 +1,1016 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dnd:module-author:2",
+  "title": "通用模组材料与独立验收 v2",
+  "description": "现行合同；工具已实现材料/预览/检查/报告路径，原件区间、ID交叉引用、视图与共读行为由实现及独立原件检查确认。",
+  "x-implementation-status": "implemented_materials_preview_check_report",
+  "x-current-tool-format": "module-author-materials/2",
+  "x-workflow": "workflow.md",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/draft"
+    },
+    {
+      "$ref": "#/$defs/acceptance"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "ref": {
+      "type": "object",
+      "required": [
+        "block_id"
+      ],
+      "properties": {
+        "block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ref"
+      },
+      "minItems": 1
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "mode",
+        "source_refs",
+        "purpose"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "sample",
+            "module"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "correction": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "old",
+        "new",
+        "reason"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "old": {
+          "type": "string"
+        },
+        "new": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/correction"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "segment": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "audience"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "audience": {
+          "enum": [
+            "public",
+            "gm",
+            "character"
+          ]
+        },
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "gate_fact": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "audience": {
+                "const": "character"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "character_id"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit_id",
+        "default"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/id"
+        },
+        "default": {
+          "enum": [
+            "gm",
+            "public"
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit_id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_id": {
+          "$ref": "#/$defs/id"
+        },
+        "view_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "location",
+            "room",
+            "npc",
+            "object",
+            "item",
+            "quest",
+            "encounter",
+            "creature",
+            "rule",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "reads": {
+          "$ref": "#/$defs/ids"
+        },
+        "aliases": {
+          "$ref": "#/$defs/ids"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "kind",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "open_item": {
+      "type": "object",
+      "required": [
+        "question",
+        "impact"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "type": "object",
+      "required": [
+        "value",
+        "origin"
+      ],
+      "properties": {
+        "value": {
+          "not": {
+            "type": "null"
+          }
+        },
+        "origin": {
+          "enum": [
+            "source",
+            "adopted",
+            "inferred"
+          ]
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decided_by": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "adopted"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason",
+              "decided_by"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin": {
+                "const": "inferred"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "mechanism": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "fields": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "trigger": {
+              "$ref": "#/$defs/field"
+            },
+            "prerequisite": {
+              "$ref": "#/$defs/field"
+            },
+            "target": {
+              "$ref": "#/$defs/field"
+            },
+            "check": {
+              "$ref": "#/$defs/field"
+            },
+            "dc": {
+              "$ref": "#/$defs/field"
+            },
+            "passive_threshold": {
+              "$ref": "#/$defs/field"
+            },
+            "dice": {
+              "$ref": "#/$defs/field"
+            },
+            "quantity": {
+              "$ref": "#/$defs/field"
+            },
+            "time": {
+              "$ref": "#/$defs/field"
+            },
+            "interval": {
+              "$ref": "#/$defs/field"
+            },
+            "duration": {
+              "$ref": "#/$defs/field"
+            },
+            "range": {
+              "$ref": "#/$defs/field"
+            },
+            "area": {
+              "$ref": "#/$defs/field"
+            },
+            "cost": {
+              "$ref": "#/$defs/field"
+            },
+            "success": {
+              "$ref": "#/$defs/field"
+            },
+            "failure": {
+              "$ref": "#/$defs/field"
+            },
+            "end": {
+              "$ref": "#/$defs/field"
+            },
+            "reward": {
+              "$ref": "#/$defs/field"
+            },
+            "repeat": {
+              "$ref": "#/$defs/field"
+            }
+          },
+          "patternProperties": {
+            "^ext\\.[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/field"
+                },
+                {
+                  "required": [
+                    "reason"
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/open_item"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "fields"
+          ]
+        },
+        {
+          "required": [
+            "open_items"
+          ],
+          "properties": {
+            "open_items": {
+              "minItems": 1
+            }
+          }
+        }
+      ]
+    },
+    "knowledge": {
+      "type": "object",
+      "required": [
+        "fact_id",
+        "condition",
+        "scope",
+        "source_refs"
+      ],
+      "properties": {
+        "fact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "shared",
+            "personal"
+          ]
+        },
+        "recipient_ids": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ids"
+            }
+          ],
+          "minItems": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scope": {
+                "const": "personal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "recipient_ids"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "co_read": {
+      "type": "object",
+      "required": [
+        "id",
+        "trigger_bindings",
+        "required_bindings",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "trigger_bindings": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/ids"
+            }
+          ],
+          "minItems": 1
+        },
+        "required_bindings": {
+          "$ref": "#/$defs/ids"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "item_id",
+        "unit_ids",
+        "status"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "status": {
+          "enum": [
+            "handled",
+            "reference",
+            "open"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "reference",
+                  "open"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "note"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "source_id",
+        "page",
+        "visibility"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "map",
+            "npc",
+            "unique-monster"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "xref": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "visibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caption": {
+          "type": "string"
+        }
+      },
+      "description": "作者导出请求；实际文件/尺寸/方法由导出回执记录。",
+      "additionalProperties": false
+    },
+    "draft": {
+      "type": "object",
+      "required": [
+        "schema",
+        "module_id",
+        "draft_id",
+        "scope",
+        "units"
+      ],
+      "properties": {
+        "schema": {
+          "const": "module-author-materials/2"
+        },
+        "module_id": {
+          "$ref": "#/$defs/id"
+        },
+        "draft_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/view"
+          }
+        },
+        "read_bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/binding"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "mechanisms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mechanism"
+          }
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledge"
+          }
+        },
+        "co_reads": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/co_read"
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "open_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/open_item"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "shared": {
+          "$ref": "#/$defs/ids"
+        },
+        "by_character": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ids"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "view"
+      ],
+      "properties": {
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "binding_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "view": {
+          "enum": [
+            "public",
+            "gm",
+            "character"
+          ]
+        },
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "view": {
+                "const": "character"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "character_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "unit_ids"
+            ]
+          },
+          "then": {
+            "properties": {
+              "view": {
+                "const": "gm"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_refs",
+        "request",
+        "expect"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "request": {
+          "$ref": "#/$defs/request"
+        },
+        "expect": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "contains": {
+              "$ref": "#/$defs/ids"
+            },
+            "absent": {
+              "$ref": "#/$defs/ids"
+            },
+            "included_unit_ids": {
+              "$ref": "#/$defs/ids"
+            },
+            "excluded_unit_ids": {
+              "$ref": "#/$defs/ids"
+            },
+            "missing_binding_ids": {
+              "$ref": "#/$defs/ids"
+            },
+            "exact_text": {
+              "type": "string"
+            },
+            "returned_chars": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "missing_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "fulfilled_binding_ids": {
+              "$ref": "#/$defs/ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "inventory_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "acceptance": {
+      "type": "object",
+      "required": [
+        "schema",
+        "module_id",
+        "scope",
+        "basis",
+        "prepared_by",
+        "inventory",
+        "cases"
+      ],
+      "properties": {
+        "schema": {
+          "const": "module-author-acceptance/2"
+        },
+        "module_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "basis": {
+          "const": "original_source"
+        },
+        "prepared_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inventory_item"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-vocabulary": "mechanism-vocabulary.md",
+  "x-implementation-contract": "implementation-contract.md"
+}

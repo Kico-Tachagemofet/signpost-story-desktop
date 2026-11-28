@@ -1,0 +1,13 @@
+{
+  "contract_version": "combat-runtime-approvals/2",
+  "approved": [
+    {
+      "runtime_version": "2.1.0",
+      "execution_profile": "common.dual_space.v2",
+      "content_pin": "sha256:ea15734fc8cffa58c9195b7db0f1bb89698d44b443114493e585eb480dae8e02",
+      "spatial_profiles": [
+        "abstract_space/3"
+      ]
+    }
+  ]
+}

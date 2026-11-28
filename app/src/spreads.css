@@ -1,0 +1,20 @@
+.spreads{margin:.65rem 0;padding:0;border:0;background:transparent}
+.spread-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spread-bar-select{flex:1 1 115px;min-width:105px;box-sizing:border-box;padding:6px 8px;background:var(--paper-deep,#1d2421);color:#d7ccb1;border:1px solid #8b795566;border-radius:4px;font:12px/1.4 var(--sans)}
+.spreads .spread-chip-btn{padding:5px 8px;background:rgba(255,255,255,.03);color:#c8bca0;border:1px solid #8b79554d;border-radius:4px;font:11px/1.4 var(--sans);white-space:nowrap;cursor:pointer}
+.spreads .spread-chip-btn:hover:not(:disabled){border-color:#b8a074;color:#efe3c4}
+.spreads .spread-chip-btn[aria-expanded=true]{border-color:#c2a673;background:rgba(194,166,115,.12);color:#efe3c4}
+.spread-manage-bar,.spread-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.spread-manage-bar{margin-top:6px;padding:6px 8px;border:1px solid #8b795540;border-radius:4px;background:rgba(0,0,0,.18)}
+.spreads button{padding:5px 9px;background:transparent;color:inherit;border:1px solid var(--line,#5f5542);border-radius:4px;font:inherit;font-size:11px;cursor:pointer}
+.spreads button:disabled{opacity:.45;cursor:default}
+.spread-positions{margin:6px 0 0;padding:7px 10px 7px 26px;border:1px solid #8b795540;border-radius:4px;background:rgba(0,0,0,.18);font:11px/1.6 var(--sans);color:#cfc4a9}
+.spread-positions li{margin:2px 0}
+.spread-positions small{display:inline;margin-left:6px;color:#9f9a82}
+.spread-status-note,.spread-saved-toast{margin:5px 0 0;font:11px/1.5 var(--sans);color:#a9bc99}
+.spread-error{margin:5px 0 0;font:11px/1.5 var(--sans);color:var(--danger,#e0a996)}
+.spread-save,.spread-editor{margin-top:8px;padding:10px;border:1px solid #8b795555;border-radius:5px;background:rgba(0,0,0,.2)}
+.spread-editor label{display:flex;flex-direction:column;gap:4px;font:11px/1.5 var(--sans);color:#c8bca0;margin-bottom:6px}
+.spread-editor input{box-sizing:border-box;width:100%;padding:6px 8px;background:var(--paper-deep,#16201f);color:#e6dcc3;border:1px solid #8b795566;border-radius:4px;font:12px/1.4 var(--sans)}
+.spread-editor fieldset{margin:8px 0;padding:8px;border:1px solid #8b795545;border-radius:4px}
+.spread-editor legend{padding:0 4px;font:11px/1.4 var(--sans);color:#baa982}

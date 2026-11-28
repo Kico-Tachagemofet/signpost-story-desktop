@@ -1,0 +1,62 @@
+{
+  "schema": "stormwreck-encounter-setups/1",
+  "origin": "应用初始摆位声明；沿岸抽象路线为应用制作参数，不是原书明确站位，也不代表正式地图几何。",
+  "catalogue": {
+    "path": "packs/stormwreck/encounters.json",
+    "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424",
+    "pointer": "/drowned_sailors/0"
+  },
+  "selection": {
+    "runtime_version": "2.1.0",
+    "execution_profile": "common.dual_space.v2",
+    "content_pin": "sha256:15dc87e7950e7dcaca19b9774e82ce21a336561b81ded6be5a7d0bf6e36f6c2c",
+    "spatial_profile": "abstract_space/3"
+  },
+  "declaration": {
+    "route_id": "app.stormwreck-beach.along-shore.1",
+    "offsets_u": {
+      "Ada": 0,
+      "Leon": -5000,
+      "zombie.0": 15013,
+      "zombie.1": 23013,
+      "zombie.2": 31013
+    },
+    "known_by": {
+      "Ada": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "Leon": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.0": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.1": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.2": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ]
+    }
+  }
+}

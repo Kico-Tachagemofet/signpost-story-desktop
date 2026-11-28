@@ -1,0 +1,7182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dnd:combat:contracts:1.1.0",
+  "title": "BP-A shared combat contracts 1.1.0",
+  "description": "Strict isolated DTO schemas; semantic and bundle checks are also mandatory.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ContentManifest"
+    },
+    {
+      "$ref": "#/$defs/ContentInstallation"
+    },
+    {
+      "$ref": "#/$defs/SceneState"
+    },
+    {
+      "$ref": "#/$defs/SceneQuery"
+    },
+    {
+      "$ref": "#/$defs/SceneQueryResult"
+    },
+    {
+      "$ref": "#/$defs/BudgetContext"
+    },
+    {
+      "$ref": "#/$defs/BudgetQuote"
+    },
+    {
+      "$ref": "#/$defs/ActionDefinition"
+    },
+    {
+      "$ref": "#/$defs/ActionIntent"
+    },
+    {
+      "$ref": "#/$defs/ActionPreview"
+    },
+    {
+      "$ref": "#/$defs/ActionReceipt"
+    },
+    {
+      "$ref": "#/$defs/ReactionResponse"
+    },
+    {
+      "$ref": "#/$defs/ReactionResponseReceipt"
+    },
+    {
+      "$ref": "#/$defs/ReactionWindow"
+    },
+    {
+      "$ref": "#/$defs/TurnBudget"
+    },
+    {
+      "$ref": "#/$defs/CombatState"
+    },
+    {
+      "$ref": "#/$defs/ClockState"
+    },
+    {
+      "$ref": "#/$defs/EffectLifetime"
+    },
+    {
+      "$ref": "#/$defs/CombatEvent"
+    },
+    {
+      "$ref": "#/$defs/EventTransaction"
+    }
+  ],
+  "$defs": {
+    "RulesPin": {
+      "type": "object",
+      "properties": {
+        "ruleset_id": {
+          "const": "dnd.bg3"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "variant": {
+          "const": "normal"
+        },
+        "content_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "interpreter_version": {
+          "const": "1.0.0"
+        },
+        "spatial_contract_version": {
+          "const": "1.1.0"
+        }
+      },
+      "required": [
+        "ruleset_id",
+        "version",
+        "variant",
+        "content_fingerprint",
+        "contract_version",
+        "interpreter_version",
+        "spatial_contract_version"
+      ],
+      "additionalProperties": false
+    },
+    "ContentManifest": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ContentManifest"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "ruleset_id": {
+          "const": "dnd.bg3"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "variant": {
+          "const": "normal"
+        },
+        "interpreter_version": {
+          "const": "1.0.0"
+        },
+        "spatial_contract_version": {
+          "const": "1.1.0"
+        },
+        "metadata_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "content_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "definitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "definition_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "definition_version": {
+                "const": "1.0.0"
+              },
+              "content_fingerprint": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "definition_id",
+              "definition_version",
+              "content_fingerprint"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "effect_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "resolver_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "resolver_version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "implementation_fingerprint": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "effect_id",
+              "resolver_id",
+              "resolver_version",
+              "implementation_fingerprint"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "artifact_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "kind": {
+                "enum": [
+                  "rule_data",
+                  "resolver",
+                  "interpreter",
+                  "spatial_adapter"
+                ]
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "content_fingerprint": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "artifact_id",
+              "kind",
+              "version",
+              "content_fingerprint"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "extension": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "base_content_fingerprint": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "scope": {
+                  "$ref": "#/$defs/Scope"
+                },
+                "approval_event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "allowed_effect_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                },
+                "added_definition_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "base_content_fingerprint",
+                "scope",
+                "approval_event_id",
+                "allowed_effect_ids",
+                "added_definition_ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "ruleset_id",
+        "version",
+        "variant",
+        "interpreter_version",
+        "spatial_contract_version",
+        "metadata_fingerprint",
+        "content_fingerprint",
+        "definitions",
+        "effects",
+        "dependencies",
+        "extension"
+      ],
+      "additionalProperties": false
+    },
+    "ContentInstallation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ContentInstallation"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "base": {
+          "$ref": "#/$defs/ContentManifest"
+        },
+        "active": {
+          "$ref": "#/$defs/ContentManifest"
+        },
+        "approval_event": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/CombatEvent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "base",
+        "active",
+        "approval_event"
+      ],
+      "additionalProperties": false
+    },
+    "Scope": {
+      "type": "object",
+      "properties": {
+        "game_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "branch_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "scene_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "game_id",
+        "branch_id",
+        "scene_id"
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "frozen_design",
+            "legacy_custom",
+            "data_correction",
+            "bg3_reference",
+            "5e_extension"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "adopted_revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "observed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "difference_summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "acceptance_case_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "source_id",
+        "kind",
+        "reference",
+        "adopted_revision",
+        "observed_on",
+        "difference_summary",
+        "acceptance_case_ids"
+      ],
+      "additionalProperties": false
+    },
+    "Point2": {
+      "type": "object",
+      "properties": {
+        "x_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "y_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        }
+      },
+      "required": [
+        "x_u",
+        "y_u"
+      ],
+      "additionalProperties": false
+    },
+    "Position": {
+      "type": "object",
+      "properties": {
+        "x_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "y_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "z_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "surface_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layer_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "x_u",
+        "y_u",
+        "z_u",
+        "surface_id",
+        "layer_id"
+      ],
+      "additionalProperties": false
+    },
+    "Footprint": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "const": "cylinder"
+        },
+        "radius_u": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "height_u": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "shape",
+        "radius_u",
+        "height_u"
+      ],
+      "additionalProperties": false
+    },
+    "Precision": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "const": "ft"
+        },
+        "units_per_ft": {
+          "const": 1000
+        },
+        "coordinate_quantum_u": {
+          "const": 1
+        },
+        "rounding": {
+          "const": "half_away_from_zero"
+        },
+        "comparison_tolerance_u": {
+          "const": 1
+        },
+        "curve_max_error_u": {
+          "const": 1
+        },
+        "boundary_inclusion": {
+          "const": "closed"
+        },
+        "position_grid": {
+          "const": "none"
+        }
+      },
+      "required": [
+        "unit",
+        "units_per_ft",
+        "coordinate_quantum_u",
+        "rounding",
+        "comparison_tolerance_u",
+        "curve_max_error_u",
+        "boundary_inclusion",
+        "position_grid"
+      ],
+      "additionalProperties": false
+    },
+    "HeightPlane": {
+      "type": "object",
+      "properties": {
+        "a_num": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "b_num": {
+          "type": "integer",
+          "minimum": -1000000,
+          "maximum": 1000000
+        },
+        "c_num": {
+          "type": "integer",
+          "minimum": -1000000000000000,
+          "maximum": 1000000000000000
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "a_num",
+        "b_num",
+        "c_num",
+        "denominator"
+      ],
+      "additionalProperties": false
+    },
+    "Surface": {
+      "type": "object",
+      "properties": {
+        "surface_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "layer_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "polygon": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "minItems": 3,
+          "maxItems": 2048,
+          "uniqueItems": false
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Point2"
+            },
+            "minItems": 3,
+            "maxItems": 2048,
+            "uniqueItems": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "height_plane": {
+          "$ref": "#/$defs/HeightPlane"
+        },
+        "walkable": {
+          "type": "boolean"
+        },
+        "traversal_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "walk",
+              "swim",
+              "climb"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "floor_blocks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "movement",
+              "vision",
+              "effect"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "surface_id",
+        "layer_id",
+        "polygon",
+        "holes",
+        "height_plane",
+        "walkable",
+        "traversal_modes",
+        "floor_blocks"
+      ],
+      "additionalProperties": false
+    },
+    "Obstacle": {
+      "type": "object",
+      "properties": {
+        "obstacle_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "polygon": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "minItems": 3,
+          "maxItems": 2048,
+          "uniqueItems": false
+        },
+        "z_min_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "z_max_u": {
+          "type": "integer",
+          "minimum": -1000000000,
+          "maximum": 1000000000
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "movement",
+              "vision",
+              "effect"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "vision_opacity": {
+          "enum": [
+            "opaque",
+            "partial",
+            "none"
+          ]
+        }
+      },
+      "required": [
+        "obstacle_id",
+        "polygon",
+        "z_min_u",
+        "z_max_u",
+        "blocks",
+        "vision_opacity"
+      ],
+      "additionalProperties": false
+    },
+    "Connection": {
+      "type": "object",
+      "properties": {
+        "connection_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "from_surface_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "to_surface_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "from_position": {
+          "$ref": "#/$defs/Position"
+        },
+        "to_position": {
+          "$ref": "#/$defs/Position"
+        },
+        "movement_mode": {
+          "enum": [
+            "walk",
+            "climb",
+            "jump",
+            "swim",
+            "fly",
+            "fall"
+          ]
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "required_action_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "bidirectional": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "connection_id",
+        "from_surface_id",
+        "to_surface_id",
+        "from_position",
+        "to_position",
+        "movement_mode",
+        "required_capabilities",
+        "required_action_ids",
+        "bidirectional"
+      ],
+      "additionalProperties": false
+    },
+    "Geometry": {
+      "type": "object",
+      "properties": {
+        "precision": {
+          "$ref": "#/$defs/Precision"
+        },
+        "spatial_contract_version": {
+          "const": "1.1.0"
+        },
+        "surfaces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Surface"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "obstacles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Obstacle"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Connection"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "precision",
+        "spatial_contract_version",
+        "surfaces",
+        "obstacles",
+        "connections"
+      ],
+      "additionalProperties": false
+    },
+    "Entity": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "footprint": {
+          "$ref": "#/$defs/Footprint"
+        },
+        "movement_modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "walk",
+              "climb",
+              "jump",
+              "swim",
+              "fly"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entity_id",
+        "position",
+        "footprint",
+        "movement_modes"
+      ],
+      "additionalProperties": false
+    },
+    "SceneObject": {
+      "type": "object",
+      "properties": {
+        "object_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "footprint": {
+          "$ref": "#/$defs/Footprint"
+        },
+        "weight_millilb": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movable": {
+          "type": "boolean"
+        },
+        "destructible": {
+          "type": "boolean"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "movement",
+              "vision",
+              "effect"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "object_id",
+        "position",
+        "footprint",
+        "weight_millilb",
+        "movable",
+        "destructible",
+        "blocks"
+      ],
+      "additionalProperties": false
+    },
+    "Door": {
+      "type": "object",
+      "properties": {
+        "door_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "obstacle_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "closed",
+            "locked"
+          ]
+        },
+        "destructible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "door_id",
+        "obstacle_id",
+        "state",
+        "destructible"
+      ],
+      "additionalProperties": false
+    },
+    "Light": {
+      "type": "object",
+      "properties": {
+        "light_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "position": {
+          "$ref": "#/$defs/Position"
+        },
+        "bright_radius_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "dim_radius_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "light_id",
+        "position",
+        "bright_radius_u",
+        "dim_radius_u",
+        "active"
+      ],
+      "additionalProperties": false
+    },
+    "Area": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "circle"
+            },
+            "center": {
+              "$ref": "#/$defs/Position"
+            },
+            "radius_u": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "z_min_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "z_max_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "shape",
+            "center",
+            "radius_u",
+            "z_min_u",
+            "z_max_u"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "cone"
+            },
+            "origin": {
+              "$ref": "#/$defs/Position"
+            },
+            "direction_mdeg": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 359999
+            },
+            "angle_mdeg": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 360000
+            },
+            "length_u": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "z_min_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "z_max_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "shape",
+            "origin",
+            "direction_mdeg",
+            "angle_mdeg",
+            "length_u",
+            "z_min_u",
+            "z_max_u"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "line"
+            },
+            "start": {
+              "$ref": "#/$defs/Position"
+            },
+            "end": {
+              "$ref": "#/$defs/Position"
+            },
+            "width_u": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "z_min_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "z_max_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "shape",
+            "start",
+            "end",
+            "width_u",
+            "z_min_u",
+            "z_max_u"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "polygon"
+            },
+            "vertices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Point2"
+              },
+              "minItems": 3,
+              "maxItems": 2048,
+              "uniqueItems": false
+            },
+            "layer_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "z_min_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            },
+            "z_max_u": {
+              "type": "integer",
+              "minimum": -1000000000,
+              "maximum": 1000000000
+            }
+          },
+          "required": [
+            "shape",
+            "vertices",
+            "layer_id",
+            "z_min_u",
+            "z_max_u"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "const": "cube"
+            },
+            "origin": {
+              "$ref": "#/$defs/Position"
+            },
+            "edge_u": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "shape",
+            "origin",
+            "edge_u"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Region": {
+      "type": "object",
+      "properties": {
+        "region_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "effect_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "area": {
+          "$ref": "#/$defs/Area"
+        },
+        "blocks_floor": {
+          "type": "boolean"
+        },
+        "terrain_cost_numerator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "terrain_cost_denominator": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "region_id",
+        "effect_instance_id",
+        "area",
+        "blocks_floor",
+        "terrain_cost_numerator",
+        "terrain_cost_denominator"
+      ],
+      "additionalProperties": false
+    },
+    "Observation": {
+      "type": "object",
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "visibility": {
+          "enum": [
+            "current",
+            "remembered"
+          ]
+        },
+        "last_known_position": {
+          "$ref": "#/$defs/Position"
+        },
+        "last_known_footprint": {
+          "$ref": "#/$defs/Footprint"
+        }
+      },
+      "required": [
+        "entity_id",
+        "visibility",
+        "last_known_position",
+        "last_known_footprint"
+      ],
+      "additionalProperties": false
+    },
+    "Knowledge": {
+      "type": "object",
+      "properties": {
+        "observer_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "entity_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Observation"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "geometry_snapshot": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "object_observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "object_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "visibility": {
+                "enum": [
+                  "current",
+                  "remembered"
+                ]
+              },
+              "last_known_state": {
+                "$ref": "#/$defs/SceneObject"
+              }
+            },
+            "required": [
+              "object_id",
+              "visibility",
+              "last_known_state"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "door_observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "door_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "visibility": {
+                "enum": [
+                  "current",
+                  "remembered"
+                ]
+              },
+              "last_known_state": {
+                "$ref": "#/$defs/Door"
+              }
+            },
+            "required": [
+              "door_id",
+              "visibility",
+              "last_known_state"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "region_observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "region_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "visibility": {
+                "enum": [
+                  "current",
+                  "remembered"
+                ]
+              },
+              "last_known_state": {
+                "$ref": "#/$defs/Region"
+              }
+            },
+            "required": [
+              "region_id",
+              "visibility",
+              "last_known_state"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "light_observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "light_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "visibility": {
+                "enum": [
+                  "current",
+                  "remembered"
+                ]
+              },
+              "last_known_state": {
+                "$ref": "#/$defs/Light"
+              }
+            },
+            "required": [
+              "light_id",
+              "visibility",
+              "last_known_state"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "ambient_light_snapshot": {
+          "enum": [
+            "bright",
+            "dim",
+            "dark",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "observer_id",
+        "revision",
+        "entity_observations",
+        "geometry_snapshot",
+        "object_observations",
+        "door_observations",
+        "region_observations",
+        "light_observations",
+        "ambient_light_snapshot"
+      ],
+      "additionalProperties": false
+    },
+    "SceneState": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "SceneState"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "geometry": {
+          "$ref": "#/$defs/Geometry"
+        },
+        "geometry_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Entity"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "objects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SceneObject"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "doors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Door"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Region"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "lights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Light"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "ambient_light": {
+          "enum": [
+            "bright",
+            "dim",
+            "dark",
+            "unknown"
+          ]
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Knowledge"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "scope",
+        "revision",
+        "rules",
+        "geometry",
+        "geometry_fingerprint",
+        "entities",
+        "objects",
+        "doors",
+        "regions",
+        "lights",
+        "ambient_light",
+        "knowledge"
+      ],
+      "additionalProperties": false
+    },
+    "ObserverIdentity": {
+      "type": "object",
+      "properties": {
+        "observer_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "knowledge_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "observer_id",
+        "knowledge_revision"
+      ],
+      "additionalProperties": false
+    },
+    "QueryIdentity": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "scene_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "geometry_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "spatial_contract_version": {
+          "const": "1.1.0"
+        },
+        "audience": {
+          "enum": [
+            "authority",
+            "observer"
+          ]
+        },
+        "observer": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ObserverIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "scope",
+        "scene_revision",
+        "geometry_fingerprint",
+        "rules",
+        "spatial_contract_version",
+        "audience",
+        "observer"
+      ],
+      "additionalProperties": false
+    },
+    "Boundary": {
+      "type": "object",
+      "properties": {
+        "boundary_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "offset_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "type": {
+          "enum": [
+            "enter",
+            "exit",
+            "opportunity",
+            "discovery",
+            "fall"
+          ]
+        },
+        "subject_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "boundary_id",
+        "event_id",
+        "offset_u",
+        "type",
+        "subject_id"
+      ],
+      "additionalProperties": false
+    },
+    "PathSegment": {
+      "type": "object",
+      "properties": {
+        "segment_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "start": {
+          "$ref": "#/$defs/Position"
+        },
+        "end": {
+          "$ref": "#/$defs/Position"
+        },
+        "distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movement_cost_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movement_mode": {
+          "enum": [
+            "walk",
+            "climb",
+            "jump",
+            "swim",
+            "fly",
+            "teleport",
+            "forced",
+            "fall"
+          ]
+        },
+        "required_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "required_action_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "connection_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "movement_authorization_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "boundaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Boundary"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "segment_id",
+        "start",
+        "end",
+        "distance_u",
+        "movement_cost_u",
+        "movement_mode",
+        "required_capabilities",
+        "required_action_ids",
+        "connection_id",
+        "movement_authorization_ids",
+        "boundaries"
+      ],
+      "additionalProperties": false
+    },
+    "NavigationPath": {
+      "type": "object",
+      "properties": {
+        "path_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "path_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PathSegment"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movement_cost_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "path_id",
+        "input_fingerprint",
+        "path_fingerprint",
+        "identity",
+        "segments",
+        "distance_u",
+        "movement_cost_u"
+      ],
+      "additionalProperties": false
+    },
+    "MovementAuthorization": {
+      "type": "object",
+      "properties": {
+        "authorization_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "action_request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "action_intent_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "connection_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "authorization_id",
+        "definition_id",
+        "action_request_id",
+        "action_intent_fingerprint",
+        "connection_id"
+      ],
+      "additionalProperties": false
+    },
+    "MovementProfile": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "remaining_movement_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "capability_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "maximum_jump_distance_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maximum_jump_rise_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maximum_safe_fall_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "selected_movement_actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MovementAuthorization"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "revision",
+        "remaining_movement_u",
+        "capability_ids",
+        "maximum_jump_distance_u",
+        "maximum_jump_rise_u",
+        "maximum_safe_fall_u",
+        "selected_movement_actions"
+      ],
+      "additionalProperties": false
+    },
+    "PerceptionContext": {
+      "type": "object",
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sight_range_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "darkvision_range_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "blindsight_range_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "see_invisibility": {
+          "type": "boolean"
+        },
+        "detected_entity_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "obscurement_rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "illumination_rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "revision",
+        "sight_range_u",
+        "darkvision_range_u",
+        "blindsight_range_u",
+        "see_invisibility",
+        "detected_entity_ids",
+        "obscurement_rule_id",
+        "illumination_rule_id"
+      ],
+      "additionalProperties": false
+    },
+    "PropagationContext": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/Position"
+        },
+        "requires_line_of_effect": {
+          "type": "boolean"
+        },
+        "penetration_rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "floor_policy": {
+          "enum": [
+            "blocked_by_floor",
+            "cross_floor"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "requires_line_of_effect",
+        "penetration_rule_id",
+        "floor_policy"
+      ],
+      "additionalProperties": false
+    },
+    "QueryInput": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "navigation"
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "start": {
+              "$ref": "#/$defs/Position"
+            },
+            "destination": {
+              "$ref": "#/$defs/Position"
+            },
+            "waypoints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Position"
+              },
+              "minItems": 0,
+              "maxItems": 4096,
+              "uniqueItems": false
+            },
+            "allowed_movement_modes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "walk",
+                  "climb",
+                  "jump",
+                  "swim",
+                  "fly"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 4096,
+              "uniqueItems": true
+            },
+            "allow_extra_action_costs": {
+              "const": false
+            },
+            "movement_profile": {
+              "$ref": "#/$defs/MovementProfile"
+            }
+          },
+          "required": [
+            "type",
+            "actor_id",
+            "start",
+            "destination",
+            "waypoints",
+            "allowed_movement_modes",
+            "allow_extra_action_costs",
+            "movement_profile"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "range"
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "target_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "measurement": {
+              "enum": [
+                "footprint_edge_3d",
+                "origin_aim_3d",
+                "horizontal_with_height_limit"
+              ]
+            },
+            "maximum_u": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maximum_height_delta_u": {
+              "oneOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "actor_id",
+            "target_id",
+            "measurement",
+            "maximum_u",
+            "maximum_height_delta_u"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "visibility"
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "target_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "perception_context": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/PerceptionContext"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "actor_id",
+            "target_id",
+            "perception_context"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "line_of_effect"
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "target": {
+              "$ref": "#/$defs/Position"
+            },
+            "penetration_rule_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "actor_id",
+            "target",
+            "penetration_rule_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "coverage"
+            },
+            "area": {
+              "$ref": "#/$defs/Area"
+            },
+            "candidate_entity_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "minItems": 0,
+              "maxItems": 4096,
+              "uniqueItems": true
+            },
+            "propagation": {
+              "$ref": "#/$defs/PropagationContext"
+            }
+          },
+          "required": [
+            "type",
+            "area",
+            "candidate_entity_ids",
+            "propagation"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SceneQuery": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "SceneQuery"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "query_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "input": {
+          "$ref": "#/$defs/QueryInput"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "query_id",
+        "identity",
+        "input"
+      ],
+      "additionalProperties": false
+    },
+    "QueryResult": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "navigation"
+            },
+            "status": {
+              "enum": [
+                "route",
+                "known_blocked",
+                "needs_choice"
+              ]
+            },
+            "path": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/NavigationPath"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "required_action_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "minItems": 0,
+              "maxItems": 4096,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "type",
+            "status",
+            "path",
+            "required_action_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "range"
+            },
+            "distance_u": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "within_range": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "distance_u",
+            "within_range"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "visibility"
+            },
+            "visibility": {
+              "enum": [
+                "visible",
+                "not_visible",
+                "unknown"
+              ]
+            },
+            "lighting": {
+              "enum": [
+                "bright",
+                "dim",
+                "dark",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "visibility",
+            "lighting"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "line_of_effect"
+            },
+            "clear": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "clear"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "coverage"
+            },
+            "covered_entity_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "minItems": 0,
+              "maxItems": 4096,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "type",
+            "covered_entity_ids"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "SceneQueryResult": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "SceneQueryResult"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "query_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "result": {
+          "$ref": "#/$defs/QueryResult"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "query_id",
+        "identity",
+        "input_fingerprint",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ResourceRef": {
+      "type": "object",
+      "properties": {
+        "namespace": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "source_scope": {
+          "enum": [
+            "actor",
+            "class",
+            "subclass",
+            "item",
+            "effect",
+            "extension"
+          ]
+        },
+        "source_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "namespace",
+        "resource_id",
+        "source_scope",
+        "source_instance_id"
+      ],
+      "additionalProperties": false
+    },
+    "Cost": {
+      "type": "object",
+      "properties": {
+        "cost_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "bonus_action",
+            "reaction",
+            "movement",
+            "interaction",
+            "attack",
+            "spell_slot",
+            "class_resource",
+            "item",
+            "limited_use"
+          ]
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "debit_phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "interruption_policy": {
+          "enum": [
+            "retain_paid",
+            "refund_if_unapplied"
+          ]
+        },
+        "rule_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "cost_id",
+        "resource",
+        "kind",
+        "amount",
+        "debit_phase",
+        "interruption_policy",
+        "rule_ref"
+      ],
+      "additionalProperties": false
+    },
+    "CostResourceSelector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "fixed"
+            },
+            "resource": {
+              "$ref": "#/$defs/ResourceRef"
+            }
+          },
+          "required": [
+            "type",
+            "resource"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "actor"
+            },
+            "namespace": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "resource_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "namespace",
+            "resource_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "selected_grant"
+            },
+            "choice_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 63
+            }
+          },
+          "required": [
+            "type",
+            "choice_index"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "selected_slot"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "selected_item"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "attack_sequence"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "CostTemplate": {
+      "type": "object",
+      "properties": {
+        "cost_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "bonus_action",
+            "reaction",
+            "movement",
+            "interaction",
+            "attack",
+            "spell_slot",
+            "class_resource",
+            "item",
+            "limited_use"
+          ]
+        },
+        "resource_selector": {
+          "$ref": "#/$defs/CostResourceSelector"
+        },
+        "calculation": {
+          "enum": [
+            "fixed",
+            "rule"
+          ]
+        },
+        "amount": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "debit_phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "interruption_policy": {
+          "enum": [
+            "retain_paid",
+            "refund_if_unapplied"
+          ]
+        },
+        "rule_ref": {
+          "enum": [
+            "cost.fixed.v1",
+            "cost.path_movement.v1",
+            "cost.stand_half_speed.v1",
+            "cost.selected_slot.v1",
+            "cost.selected_item.v1",
+            "cost.attack_sequence.v1"
+          ]
+        }
+      },
+      "required": [
+        "cost_id",
+        "kind",
+        "resource_selector",
+        "calculation",
+        "amount",
+        "debit_phase",
+        "interruption_policy",
+        "rule_ref"
+      ],
+      "additionalProperties": false
+    },
+    "CostBinding": {
+      "type": "object",
+      "properties": {
+        "cost_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "source": {
+          "enum": [
+            "fixed_cost",
+            "template"
+          ]
+        },
+        "source_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "bonus_action",
+            "reaction",
+            "movement",
+            "interaction",
+            "attack",
+            "spell_slot",
+            "class_resource",
+            "item",
+            "limited_use"
+          ]
+        },
+        "grant_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "attack_sequence_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "debit_phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "interruption_policy": {
+          "enum": [
+            "retain_paid",
+            "refund_if_unapplied"
+          ]
+        },
+        "rule_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "cost_id",
+        "source",
+        "source_fingerprint",
+        "resource",
+        "kind",
+        "grant_id",
+        "attack_sequence_id",
+        "amount",
+        "debit_phase",
+        "interruption_policy",
+        "rule_ref"
+      ],
+      "additionalProperties": false
+    },
+    "PathRequestBinding": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "navigation",
+            "selected_jump"
+          ]
+        },
+        "intent": {
+          "$ref": "#/$defs/ActionIntent"
+        },
+        "origin": {
+          "$ref": "#/$defs/Position"
+        },
+        "navigation_query": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SceneQuery"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "intent",
+        "origin",
+        "navigation_query"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetContext": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "BudgetContext"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "context_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "budget": {
+          "$ref": "#/$defs/TurnBudget"
+        },
+        "scene_identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NavigationPath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "path_request": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PathRequestBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "movement_speed_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "slot_resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "$ref": "#/$defs/ResourceRef"
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9
+              }
+            },
+            "required": [
+              "resource",
+              "level"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "item_resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "resource": {
+                "$ref": "#/$defs/ResourceRef"
+              },
+              "item_instance_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "allowed_definition_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "minItems": 1,
+                "maxItems": 4096,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "resource",
+              "item_instance_id",
+              "allowed_definition_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "movement_profile": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/MovementProfile"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "context_id",
+        "scope",
+        "rules",
+        "based_on_revision",
+        "budget",
+        "scene_identity",
+        "path",
+        "path_request",
+        "movement_speed_u",
+        "slot_resources",
+        "item_resources",
+        "movement_profile"
+      ],
+      "additionalProperties": false
+    },
+    "CostInterpreterIdentity": {
+      "type": "object",
+      "properties": {
+        "artifact_id": {
+          "const": "combat.cost_interpreter"
+        },
+        "version": {
+          "const": "1.0.0"
+        },
+        "implementation_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "artifact_id",
+        "version",
+        "implementation_fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "BudgetQuote": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "BudgetQuote"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "quote_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "actor_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "turn_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "intent_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "definition_version": {
+          "const": "1.0.0"
+        },
+        "definition_content_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "budget_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "scene_identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "path_fingerprint": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "interpreter": {
+          "$ref": "#/$defs/CostInterpreterIdentity"
+        },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CostBinding"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "quote_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "quote_id",
+        "scope",
+        "rules",
+        "actor_id",
+        "turn_token",
+        "based_on_revision",
+        "intent_fingerprint",
+        "definition_id",
+        "definition_version",
+        "definition_content_fingerprint",
+        "budget_fingerprint",
+        "scene_identity",
+        "path_fingerprint",
+        "context_fingerprint",
+        "interpreter",
+        "bindings",
+        "quote_fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "PaidCost": {
+      "type": "object",
+      "properties": {
+        "cost_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "grant_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "refunded_amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "paid_phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "cost_id",
+        "grant_id",
+        "amount",
+        "refunded_amount",
+        "paid_phase",
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "TargetDefinition": {
+      "type": "object",
+      "properties": {
+        "selection": {
+          "enum": [
+            "self",
+            "entities",
+            "point",
+            "area",
+            "object",
+            "path",
+            "none"
+          ]
+        },
+        "min_targets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "max_targets": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 128
+        },
+        "area_shapes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "circle",
+              "cone",
+              "line",
+              "polygon",
+              "cube"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "spatial_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "selection",
+        "min_targets",
+        "max_targets",
+        "area_shapes",
+        "spatial_rule_ids"
+      ],
+      "additionalProperties": false
+    },
+    "CheckDefinition": {
+      "type": "object",
+      "properties": {
+        "stage": {
+          "enum": [
+            "attack_roll",
+            "save_roll",
+            "damage_roll",
+            "ability_check"
+          ]
+        },
+        "method": {
+          "enum": [
+            "d20",
+            "jiaobei",
+            "dice",
+            "deterministic"
+          ]
+        },
+        "modifier_policy": {
+          "enum": [
+            "normal",
+            "no_probability_conversion"
+          ]
+        },
+        "rule_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "stage",
+        "method",
+        "modifier_policy",
+        "rule_ref"
+      ],
+      "additionalProperties": false
+    },
+    "EffectRef": {
+      "type": "object",
+      "properties": {
+        "effect_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "resolver_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "lifetime_rule_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "end_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "effect_id",
+        "resolver_id",
+        "lifetime_rule_id",
+        "end_rule_ids"
+      ],
+      "additionalProperties": false
+    },
+    "ActionDefinition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionDefinition"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "definition_version": {
+          "const": "1.0.0"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "catalogue": {
+              "const": "present"
+            },
+            "definition": {
+              "enum": [
+                "pending",
+                "defined"
+              ]
+            },
+            "resolver": {
+              "enum": [
+                "missing",
+                "implemented"
+              ]
+            },
+            "entry": {
+              "enum": [
+                "unavailable",
+                "available"
+              ]
+            },
+            "verification": {
+              "enum": [
+                "unverified",
+                "isolated",
+                "integrated",
+                "live"
+              ]
+            }
+          },
+          "required": [
+            "catalogue",
+            "definition",
+            "resolver",
+            "entry",
+            "verification"
+          ],
+          "additionalProperties": false
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "precondition_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "target": {
+          "$ref": "#/$defs/TargetDefinition"
+        },
+        "timing": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "own_turn",
+              "attack_sequence",
+              "reaction",
+              "free",
+              "out_of_combat"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cost"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "cost_templates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CostTemplate"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CheckDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EffectRef"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "interruptible_phases": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "preflight",
+              "cost_commit",
+              "before_attack_roll",
+              "attack_roll",
+              "after_attack_roll",
+              "before_save_roll",
+              "save_roll",
+              "after_save_roll",
+              "before_ability_check",
+              "ability_check",
+              "after_ability_check",
+              "before_damage_roll",
+              "damage_roll",
+              "after_damage_roll",
+              "before_hp_commit",
+              "hp_commit",
+              "movement_boundary",
+              "effect_apply",
+              "finalize"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "trigger_rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "definition_id",
+        "definition_version",
+        "rules",
+        "display_name",
+        "sources",
+        "status",
+        "tags",
+        "precondition_rule_ids",
+        "target",
+        "timing",
+        "costs",
+        "cost_templates",
+        "checks",
+        "effects",
+        "interruptible_phases",
+        "trigger_rule_ids"
+      ],
+      "additionalProperties": false
+    },
+    "TargetSelection": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "self"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "none"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "entities"
+            },
+            "entity_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "minItems": 1,
+              "maxItems": 128,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "type",
+            "entity_ids"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "point"
+            },
+            "position": {
+              "$ref": "#/$defs/Position"
+            }
+          },
+          "required": [
+            "type",
+            "position"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "area"
+            },
+            "area": {
+              "$ref": "#/$defs/Area"
+            }
+          },
+          "required": [
+            "type",
+            "area"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "object"
+            },
+            "object_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "type",
+            "object_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "path"
+            },
+            "destination": {
+              "$ref": "#/$defs/Position"
+            },
+            "waypoints": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Position"
+              },
+              "minItems": 0,
+              "maxItems": 4096,
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "type",
+            "destination",
+            "waypoints"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Choices": {
+      "type": "object",
+      "properties": {
+        "weapon_instance_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "item_instance_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spell_slot": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "resource": {
+                  "$ref": "#/$defs/ResourceRef"
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9
+                }
+              },
+              "required": [
+                "resource",
+                "level"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "resource_grant_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "attack_sequence_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "weapon_instance_id",
+        "item_instance_id",
+        "spell_slot",
+        "resource_grant_ids",
+        "attack_sequence_id"
+      ],
+      "additionalProperties": false
+    },
+    "ActionIntent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionIntent"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "actor_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "turn_token": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "scene_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "definition_version": {
+          "const": "1.0.0"
+        },
+        "target": {
+          "$ref": "#/$defs/TargetSelection"
+        },
+        "choices": {
+          "$ref": "#/$defs/Choices"
+        },
+        "order": {
+          "type": "object",
+          "properties": {
+            "plan_id": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "step_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "previous_action_id": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "plan_id",
+            "step_index",
+            "previous_action_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "request_id",
+        "scope",
+        "actor_id",
+        "turn_token",
+        "expected_revision",
+        "scene_revision",
+        "rules",
+        "definition_id",
+        "definition_version",
+        "target",
+        "choices",
+        "order"
+      ],
+      "additionalProperties": false
+    },
+    "Reason": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "enum": [
+            "NOT_YOUR_TURN",
+            "INSUFFICIENT_RESOURCE",
+            "INVALID_TARGET",
+            "OUT_OF_RANGE",
+            "KNOWN_BLOCKED",
+            "NEEDS_CHOICE",
+            "STALE_REVISION",
+            "MISSING_RESOLVER",
+            "VERSION_MISMATCH",
+            "PENDING_ROOT",
+            "ROUND_READ_REQUIRED",
+            "CAPABILITY_REQUIRED",
+            "ITEM_REQUIRED"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "subject_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "subject_id"
+      ],
+      "additionalProperties": false
+    },
+    "KnownRisk": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "opportunity",
+            "known_hazard",
+            "fall",
+            "uncertain"
+          ]
+        },
+        "known_subject_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "type",
+        "known_subject_id",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "ActionPreview": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionPreview"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "preview_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "intent_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "based_on_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "identity": {
+          "$ref": "#/$defs/QueryIdentity"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "legal": {
+          "type": "boolean"
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cost"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "budget_quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BudgetQuote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "legal_target_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "legal_object_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NavigationPath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "area": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Area"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "known_risks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnownRisk"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "missing_choices": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "target",
+              "slot",
+              "weapon",
+              "item",
+              "path",
+              "resource_source"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "check_methods": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CheckDefinition"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "side_effects": {
+          "type": "object",
+          "properties": {
+            "dice_rolled": {
+              "const": 0
+            },
+            "resources_spent": {
+              "const": 0
+            },
+            "state_writes": {
+              "const": 0
+            }
+          },
+          "required": [
+            "dice_rolled",
+            "resources_spent",
+            "state_writes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "preview_id",
+        "intent_fingerprint",
+        "based_on_revision",
+        "identity",
+        "definition_id",
+        "legal",
+        "costs",
+        "budget_quote",
+        "legal_target_ids",
+        "legal_object_ids",
+        "path",
+        "area",
+        "known_risks",
+        "missing_choices",
+        "reasons",
+        "check_methods",
+        "side_effects"
+      ],
+      "additionalProperties": false
+    },
+    "EventRange": {
+      "type": "object",
+      "properties": {
+        "first_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "last_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "first_seq",
+        "last_seq"
+      ],
+      "additionalProperties": false
+    },
+    "RollRef": {
+      "type": "object",
+      "properties": {
+        "roll_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "method": {
+          "enum": [
+            "d20",
+            "jiaobei",
+            "dice",
+            "deterministic"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "result_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "roll_ref",
+        "action_id",
+        "method",
+        "phase",
+        "event_id",
+        "result_fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "RollOutcome": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "d20"
+            },
+            "faces": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "minItems": 1,
+              "maxItems": 2,
+              "uniqueItems": false
+            },
+            "selection": {
+              "enum": [
+                "single",
+                "higher",
+                "lower"
+              ]
+            },
+            "kept_index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "modifier": {
+              "type": "integer",
+              "minimum": -10000,
+              "maximum": 10000
+            },
+            "total": {
+              "type": "integer",
+              "minimum": -10000,
+              "maximum": 20000
+            }
+          },
+          "required": [
+            "method",
+            "faces",
+            "selection",
+            "kept_index",
+            "modifier",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "dice"
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "sides": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 1000
+                  },
+                  "faces": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1000
+                    },
+                    "minItems": 1,
+                    "maxItems": 100,
+                    "uniqueItems": false
+                  },
+                  "modifier": {
+                    "type": "integer",
+                    "minimum": -10000,
+                    "maximum": 10000
+                  }
+                },
+                "required": [
+                  "sides",
+                  "faces",
+                  "modifier"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 100,
+              "uniqueItems": false
+            },
+            "total": {
+              "type": "integer",
+              "minimum": -1000000,
+              "maximum": 10000000
+            }
+          },
+          "required": [
+            "method",
+            "groups",
+            "total"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "jiaobei"
+            },
+            "code": {
+              "enum": [
+                "HOLY_CUP",
+                "LAUGHING_CUP",
+                "YIN_CUP"
+              ]
+            },
+            "purpose": {
+              "enum": [
+                "attack_hit",
+                "ability_check"
+              ]
+            },
+            "success": {
+              "type": "boolean"
+            },
+            "damage_scale": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "numerator": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "denominator": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 2
+                    }
+                  },
+                  "required": [
+                    "numerator",
+                    "denominator"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "method",
+            "code",
+            "purpose",
+            "success",
+            "damage_scale"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "method": {
+              "const": "deterministic"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": -1000000,
+              "maximum": 10000000
+            },
+            "rule_ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "method",
+            "value",
+            "rule_ref"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PathCursor": {
+      "type": "object",
+      "properties": {
+        "path_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "path_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "input_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "geometry_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "segment_index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "offset_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "distance_travelled_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "movement_spent_u": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "processed_boundary_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "path_id",
+        "path_fingerprint",
+        "input_fingerprint",
+        "geometry_fingerprint",
+        "segment_index",
+        "offset_u",
+        "distance_travelled_u",
+        "movement_spent_u",
+        "processed_boundary_event_ids"
+      ],
+      "additionalProperties": false
+    },
+    "ContinuationFrame": {
+      "type": "object",
+      "properties": {
+        "frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "root_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "parent_frame_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "phase": {
+          "enum": [
+            "preflight",
+            "cost_commit",
+            "before_attack_roll",
+            "attack_roll",
+            "after_attack_roll",
+            "before_save_roll",
+            "save_roll",
+            "after_save_roll",
+            "before_ability_check",
+            "ability_check",
+            "after_ability_check",
+            "before_damage_roll",
+            "damage_roll",
+            "after_damage_roll",
+            "before_hp_commit",
+            "hp_commit",
+            "movement_boundary",
+            "effect_apply",
+            "finalize"
+          ]
+        },
+        "trigger_event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "path_cursor": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/PathCursor"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "processed_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "frame_id",
+        "root_action_id",
+        "parent_frame_id",
+        "action_id",
+        "phase",
+        "trigger_event_id",
+        "path_cursor",
+        "processed_event_ids"
+      ],
+      "additionalProperties": false
+    },
+    "ActionReceipt": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ActionReceipt"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "intent": {
+          "$ref": "#/$defs/ActionIntent"
+        },
+        "request_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "budget_quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BudgetQuote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "completed"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "executed_phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "phase": {
+                "enum": [
+                  "preflight",
+                  "cost_commit",
+                  "before_attack_roll",
+                  "attack_roll",
+                  "after_attack_roll",
+                  "before_save_roll",
+                  "save_roll",
+                  "after_save_roll",
+                  "before_ability_check",
+                  "ability_check",
+                  "after_ability_check",
+                  "before_damage_roll",
+                  "damage_roll",
+                  "after_damage_roll",
+                  "before_hp_commit",
+                  "hp_commit",
+                  "movement_boundary",
+                  "effect_apply",
+                  "finalize"
+                ]
+              },
+              "event_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              }
+            },
+            "required": [
+              "phase",
+              "event_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "paid_costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PaidCost"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "roll_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RollRef"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "event_range": {
+          "$ref": "#/$defs/EventRange"
+        },
+        "continuation_stack": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ContinuationFrame"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "pending_window_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "path_snapshot": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/NavigationPath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "enum": [
+                    "succeeded",
+                    "failed_after_start",
+                    "interrupted",
+                    "countered"
+                  ]
+                },
+                "reason_rule_id": {
+                  "oneOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "final_event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "status",
+                "reason_rule_id",
+                "final_event_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "action_id",
+        "intent",
+        "request_fingerprint",
+        "budget_quote",
+        "status",
+        "revision",
+        "executed_phases",
+        "paid_costs",
+        "roll_refs",
+        "event_range",
+        "continuation_stack",
+        "pending_window_ids",
+        "path_snapshot",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "ReactionResponse": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ReactionResponse"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "response_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "window_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "root_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "responder_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "decision": {
+          "enum": [
+            "accept",
+            "decline"
+          ]
+        },
+        "option_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "response_id",
+        "window_id",
+        "root_action_id",
+        "responder_id",
+        "expected_revision",
+        "decision",
+        "option_id"
+      ],
+      "additionalProperties": false
+    },
+    "ReactionResponseReceipt": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ReactionResponseReceipt"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "response": {
+          "$ref": "#/$defs/ReactionResponse"
+        },
+        "response_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "status": {
+          "const": "completed"
+        },
+        "paid_costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PaidCost"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "event_range": {
+          "$ref": "#/$defs/EventRange"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "response",
+        "response_fingerprint",
+        "status",
+        "paid_costs",
+        "event_range"
+      ],
+      "additionalProperties": false
+    },
+    "ReactionOption": {
+      "type": "object",
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "definition_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "costs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Cost"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "action_intent": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ActionIntent"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budget_quote": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/BudgetQuote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "uses_reaction_resource": {
+          "type": "boolean"
+        },
+        "policy": {
+          "enum": [
+            "ask",
+            "auto",
+            "off"
+          ]
+        },
+        "auto_policy_rule_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "option_id",
+        "definition_id",
+        "costs",
+        "action_intent",
+        "budget_quote",
+        "uses_reaction_resource",
+        "policy",
+        "auto_policy_rule_id"
+      ],
+      "additionalProperties": false
+    },
+    "ReactionWindow": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ReactionWindow"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "window_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "root_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "trigger": {
+          "type": "object",
+          "properties": {
+            "phase": {
+              "enum": [
+                "preflight",
+                "cost_commit",
+                "before_attack_roll",
+                "attack_roll",
+                "after_attack_roll",
+                "before_save_roll",
+                "save_roll",
+                "after_save_roll",
+                "before_ability_check",
+                "ability_check",
+                "after_ability_check",
+                "before_damage_roll",
+                "damage_roll",
+                "after_damage_roll",
+                "before_hp_commit",
+                "hp_commit",
+                "movement_boundary",
+                "effect_apply",
+                "finalize"
+              ]
+            },
+            "event_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "subject_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "phase",
+            "event_id",
+            "subject_id"
+          ],
+          "additionalProperties": false
+        },
+        "responders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/ReactionOption"
+                },
+                "minItems": 1,
+                "maxItems": 4096,
+                "uniqueItems": false
+              }
+            },
+            "required": [
+              "entity_id",
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "selected_response": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ReactionResponse"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "continuation_frame_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "opened_seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "closed_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "window_id",
+        "root_action_id",
+        "trigger",
+        "responders",
+        "status",
+        "selected_response",
+        "continuation_frame_id",
+        "opened_seq",
+        "closed_event_id"
+      ],
+      "additionalProperties": false
+    },
+    "Grant": {
+      "type": "object",
+      "properties": {
+        "grant_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceRef"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "bonus_action",
+            "reaction",
+            "movement",
+            "interaction",
+            "spell_slot",
+            "class_resource",
+            "item",
+            "limited_use"
+          ]
+        },
+        "stacking_key": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "eligibility": {
+          "enum": [
+            "any_action",
+            "attack_only",
+            "movement_only",
+            "defined_actions"
+          ]
+        },
+        "allowed_action_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "refresh": {
+          "type": "object",
+          "properties": {
+            "on": {
+              "enum": [
+                "turn_start",
+                "round_start",
+                "short_rest",
+                "long_rest",
+                "never"
+              ]
+            },
+            "owner_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "on",
+            "owner_id"
+          ],
+          "additionalProperties": false
+        },
+        "expires_at_turn_end": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "grant_id",
+        "resource",
+        "kind",
+        "stacking_key",
+        "capacity",
+        "remaining",
+        "eligibility",
+        "allowed_action_ids",
+        "refresh",
+        "expires_at_turn_end"
+      ],
+      "additionalProperties": false
+    },
+    "AttackSequence": {
+      "type": "object",
+      "properties": {
+        "sequence_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "attack_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "source_action_grant_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "turn_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "remaining": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "eligible_action_tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "weapon_attack",
+              "unarmed_attack",
+              "throw_attack",
+              "grapple_extension"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "sequence_id",
+        "attack_action_id",
+        "source_action_grant_id",
+        "turn_token",
+        "capacity",
+        "remaining",
+        "eligible_action_tags"
+      ],
+      "additionalProperties": false
+    },
+    "TurnBudget": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "TurnBudget"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "actor_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "turn_token": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "phase": {
+          "enum": [
+            "not_started",
+            "active",
+            "ended"
+          ]
+        },
+        "start_hook_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_hook_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "grants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Grant"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "attack_sequences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AttackSequence"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "limit_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "scope": {
+                "enum": [
+                  "turn",
+                  "round",
+                  "short_rest",
+                  "long_rest"
+                ]
+              },
+              "source": {
+                "$ref": "#/$defs/ResourceRef"
+              },
+              "capacity": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "remaining": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "limit_id",
+              "scope",
+              "source",
+              "capacity",
+              "remaining"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "actor_id",
+        "turn_token",
+        "round",
+        "phase",
+        "start_hook_event_id",
+        "end_hook_event_id",
+        "grants",
+        "attack_sequences",
+        "limits"
+      ],
+      "additionalProperties": false
+    },
+    "RoundReadGate": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "not_required",
+            "awaiting",
+            "acknowledged"
+          ]
+        },
+        "completed_round": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "narrative_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ack_request_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "presentation": {
+          "enum": [
+            "none",
+            "generating",
+            "narrative_ready",
+            "narrative_failed",
+            "combat_log_selected"
+          ]
+        },
+        "settled_event_range": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/EventRange"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "narrative_failure_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "log_only_choice_request_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "completed_round",
+        "narrative_event_id",
+        "ack_request_id",
+        "presentation",
+        "settled_event_range",
+        "narrative_failure_event_id",
+        "log_only_choice_request_id"
+      ],
+      "additionalProperties": false
+    },
+    "CombatState": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "CombatState"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "combat_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "round": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "phase": {
+          "enum": [
+            "active_turn",
+            "awaiting_reaction",
+            "awaiting_round_read",
+            "ended"
+          ]
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "initiative_roll_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "initiative_total": {
+                "type": "integer",
+                "minimum": -100,
+                "maximum": 1000
+              },
+              "controller": {
+                "enum": [
+                  "player",
+                  "autonomous_player",
+                  "hostile_ai"
+                ]
+              },
+              "faction_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              }
+            },
+            "required": [
+              "entity_id",
+              "initiative_roll_ref",
+              "initiative_total",
+              "controller",
+              "faction_id"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "shared_groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "group_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "member_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "minItems": 1,
+                "maxItems": 4096,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "group_id",
+              "member_ids"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "active_group_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selected_actor_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "selection_authority": {
+          "oneOf": [
+            {
+              "enum": [
+                "player",
+                "engine"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "budgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TurnBudget"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "pending_root_action_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "round_read_gate": {
+          "$ref": "#/$defs/RoundReadGate"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "scope",
+        "combat_id",
+        "rules",
+        "round",
+        "phase",
+        "participants",
+        "shared_groups",
+        "active_group_id",
+        "selected_actor_id",
+        "selection_authority",
+        "budgets",
+        "pending_root_action_id",
+        "round_read_gate"
+      ],
+      "additionalProperties": false
+    },
+    "ClockSlice": {
+      "type": "object",
+      "properties": {
+        "slice_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "reason": {
+          "enum": [
+            "combat_round",
+            "combat_partial",
+            "action",
+            "travel",
+            "short_rest",
+            "long_rest"
+          ]
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "combat_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "round": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        }
+      },
+      "required": [
+        "slice_id",
+        "reason",
+        "duration_ms",
+        "combat_id",
+        "round",
+        "event_id"
+      ],
+      "additionalProperties": false
+    },
+    "ClockState": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "ClockState"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "round_duration_ms": {
+          "const": 6000
+        },
+        "slices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ClockSlice"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "scope",
+        "rules",
+        "elapsed_ms",
+        "round_duration_ms",
+        "slices"
+      ],
+      "additionalProperties": false
+    },
+    "Expiry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "game_time"
+            },
+            "at_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "at_ms"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "turn_boundary"
+            },
+            "actor_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            "boundary": {
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "remaining_count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "kind",
+            "actor_id",
+            "boundary",
+            "remaining_count"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "combat_end"
+            },
+            "combat_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "kind",
+            "combat_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "source_ends"
+            },
+            "source_effect_id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            }
+          },
+          "required": [
+            "kind",
+            "source_effect_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "permanent"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "EffectLifetime": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EffectLifetime"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "effect_instance_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "state_scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "source_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "owner_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "subject_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "scope": {
+          "enum": [
+            "scene",
+            "world",
+            "combat"
+          ]
+        },
+        "concentration_owner_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiry": {
+          "$ref": "#/$defs/Expiry"
+        },
+        "end_conditions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "expired",
+              "dispelled",
+              "concentration_broken",
+              "combat_end",
+              "source_ended",
+              "removed",
+              "death"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "dependent_effect_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": true
+        },
+        "triggers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "on": {
+                "enum": [
+                  "actor_turn_start",
+                  "actor_turn_end",
+                  "target_turn_start",
+                  "target_turn_end",
+                  "enter",
+                  "exit",
+                  "within"
+                ]
+              },
+              "actor_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "rule_ref": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              }
+            },
+            "required": [
+              "on",
+              "actor_id",
+              "rule_ref"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "ended": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "reason": {
+                  "enum": [
+                    "expired",
+                    "dispelled",
+                    "concentration_broken",
+                    "combat_end",
+                    "source_ended",
+                    "removed",
+                    "death"
+                  ]
+                },
+                "event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "at_game_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "reason",
+                "event_id",
+                "at_game_ms"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "effect_instance_id",
+        "state_scope",
+        "rules",
+        "source_action_id",
+        "owner_id",
+        "subject_ids",
+        "scope",
+        "concentration_owner_id",
+        "expiry",
+        "end_conditions",
+        "dependent_effect_ids",
+        "triggers",
+        "ended"
+      ],
+      "additionalProperties": false
+    },
+    "CombatEvent": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "CombatEvent"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "root_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "causation_event_id": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "cost_paid"
+                },
+                "cost_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "grant_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "type",
+                "cost_id",
+                "grant_id",
+                "amount"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "roll_recorded"
+                },
+                "roll_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "action_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "method": {
+                  "enum": [
+                    "d20",
+                    "jiaobei",
+                    "dice",
+                    "deterministic"
+                  ]
+                },
+                "phase": {
+                  "enum": [
+                    "preflight",
+                    "cost_commit",
+                    "before_attack_roll",
+                    "attack_roll",
+                    "after_attack_roll",
+                    "before_save_roll",
+                    "save_roll",
+                    "after_save_roll",
+                    "before_ability_check",
+                    "ability_check",
+                    "after_ability_check",
+                    "before_damage_roll",
+                    "damage_roll",
+                    "after_damage_roll",
+                    "before_hp_commit",
+                    "hp_commit",
+                    "movement_boundary",
+                    "effect_apply",
+                    "finalize"
+                  ]
+                },
+                "result": {
+                  "$ref": "#/$defs/RollOutcome"
+                },
+                "result_fingerprint": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "producer": {
+                  "enum": [
+                    "engine.dice",
+                    "engine.jiaobei",
+                    "deterministic"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "roll_ref",
+                "action_id",
+                "method",
+                "phase",
+                "result",
+                "result_fingerprint",
+                "producer"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "reaction_opened"
+                },
+                "window_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "phase": {
+                  "enum": [
+                    "preflight",
+                    "cost_commit",
+                    "before_attack_roll",
+                    "attack_roll",
+                    "after_attack_roll",
+                    "before_save_roll",
+                    "save_roll",
+                    "after_save_roll",
+                    "before_ability_check",
+                    "ability_check",
+                    "after_ability_check",
+                    "before_damage_roll",
+                    "damage_roll",
+                    "after_damage_roll",
+                    "before_hp_commit",
+                    "hp_commit",
+                    "movement_boundary",
+                    "effect_apply",
+                    "finalize"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "window_id",
+                "phase"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "reaction_responded"
+                },
+                "window_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "response_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "decision": {
+                  "enum": [
+                    "accept",
+                    "decline"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "window_id",
+                "response_id",
+                "decision"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "damage_modified"
+                },
+                "damage_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "damage_before": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "damage_after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "reason_ability_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "damage_id",
+                "target_id",
+                "damage_before",
+                "damage_after",
+                "reason_ability_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "hp_committed"
+                },
+                "damage_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "hp_before": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "hp_after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "damage": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "type",
+                "damage_id",
+                "target_id",
+                "hp_before",
+                "hp_after",
+                "damage"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "movement_segment"
+                },
+                "actor_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "path_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "segment_index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "offset_u": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "position": {
+                  "$ref": "#/$defs/Position"
+                },
+                "movement_cost_u": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "type",
+                "actor_id",
+                "path_id",
+                "segment_index",
+                "offset_u",
+                "position",
+                "movement_cost_u"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "discovery"
+                },
+                "observer_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "subject_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "subject_type": {
+                  "enum": [
+                    "entity",
+                    "object",
+                    "obstacle",
+                    "region"
+                  ]
+                },
+                "stop_reason": {
+                  "enum": [
+                    "unknown_obstacle",
+                    "unknown_hazard"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "observer_id",
+                "subject_id",
+                "subject_type",
+                "stop_reason"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "effect_ended"
+                },
+                "effect_instance_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "reason": {
+                  "enum": [
+                    "expired",
+                    "dispelled",
+                    "concentration_broken",
+                    "combat_end",
+                    "source_ended",
+                    "removed",
+                    "death"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "effect_instance_id",
+                "reason"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "phase_completed"
+                },
+                "phase": {
+                  "enum": [
+                    "preflight",
+                    "cost_commit",
+                    "before_attack_roll",
+                    "attack_roll",
+                    "after_attack_roll",
+                    "before_save_roll",
+                    "save_roll",
+                    "after_save_roll",
+                    "before_ability_check",
+                    "ability_check",
+                    "after_ability_check",
+                    "before_damage_roll",
+                    "damage_roll",
+                    "after_damage_roll",
+                    "before_hp_commit",
+                    "hp_commit",
+                    "movement_boundary",
+                    "effect_apply",
+                    "finalize"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "phase"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "action_completed"
+                },
+                "outcome": {
+                  "enum": [
+                    "succeeded",
+                    "failed_after_start",
+                    "interrupted",
+                    "countered"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "outcome"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "resource_refunded"
+                },
+                "cost_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "grant_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "amount": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "cost_id",
+                "grant_id",
+                "amount",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "resource_granted"
+                },
+                "actor_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "grant": {
+                  "$ref": "#/$defs/Grant"
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "actor_id",
+                "grant",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "effect_applied"
+                },
+                "effect_instance_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "effect_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "owner_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "subject_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                },
+                "lifetime_fingerprint": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "type",
+                "effect_instance_id",
+                "effect_id",
+                "owner_id",
+                "subject_ids",
+                "lifetime_fingerprint"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "condition_changed"
+                },
+                "entity_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "condition_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "operation": {
+                  "enum": [
+                    "added",
+                    "removed",
+                    "replaced"
+                  ]
+                },
+                "effect_instance_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "entity_id",
+                "condition_id",
+                "operation",
+                "effect_instance_id",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "healing_committed"
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "hp_before": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "hp_after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "healing": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "target_id",
+                "hp_before",
+                "hp_after",
+                "healing",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "temp_hp_changed"
+                },
+                "target_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "before": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "after": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "operation": {
+                  "enum": [
+                    "granted",
+                    "absorbed",
+                    "expired"
+                  ]
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "target_id",
+                "before",
+                "after",
+                "operation",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "turn_started"
+                },
+                "actor_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "turn_token": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "round": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "hook_event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "actor_id",
+                "turn_token",
+                "round",
+                "hook_event_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "turn_ended"
+                },
+                "actor_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "turn_token": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "round": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "hook_event_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "actor_id",
+                "turn_token",
+                "round",
+                "hook_event_id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "round_read_opened"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "gate": {
+                  "$ref": "#/$defs/RoundReadGate"
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "gate"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "round_read_acknowledged"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "gate": {
+                  "$ref": "#/$defs/RoundReadGate"
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "gate"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "combat_started"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "participant_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "participant_ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "combat_ended"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "reason": {
+                  "enum": [
+                    "victory",
+                    "defeat",
+                    "escape",
+                    "peace",
+                    "manual"
+                  ]
+                },
+                "ended_effect_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 0,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "reason",
+                "ended_effect_ids"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "initiative_set"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "entity_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                      },
+                      "roll_ref": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                      },
+                      "total": {
+                        "type": "integer",
+                        "minimum": -100,
+                        "maximum": 1000
+                      }
+                    },
+                    "required": [
+                      "entity_id",
+                      "roll_ref",
+                      "total"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": false
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "order"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "participant_changed"
+                },
+                "combat_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "entity_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "operation": {
+                  "enum": [
+                    "joined",
+                    "left",
+                    "incapacitated",
+                    "revived"
+                  ]
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "combat_id",
+                "entity_id",
+                "operation",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "clock_advanced"
+                },
+                "slice": {
+                  "$ref": "#/$defs/ClockSlice"
+                }
+              },
+              "required": [
+                "type",
+                "slice"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "door_changed"
+                },
+                "door_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "before": {
+                  "enum": [
+                    "open",
+                    "closed",
+                    "locked"
+                  ]
+                },
+                "after": {
+                  "enum": [
+                    "open",
+                    "closed",
+                    "locked"
+                  ]
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "door_id",
+                "before",
+                "after",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "object_changed"
+                },
+                "object_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "operation": {
+                  "enum": [
+                    "moved",
+                    "picked_up",
+                    "dropped",
+                    "destroyed"
+                  ]
+                },
+                "position_after": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Position"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "object_id",
+                "operation",
+                "position_after"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "scene_changed"
+                },
+                "from_scene_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "to_scene_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                },
+                "entity_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                },
+                "rule_ref": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "from_scene_id",
+                "to_scene_id",
+                "entity_ids",
+                "rule_ref"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "content_extension_approved"
+                },
+                "base_content_fingerprint": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "extension_content_fingerprint": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                },
+                "added_definition_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                },
+                "allowed_effect_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                  },
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "uniqueItems": true
+                },
+                "approved_by": {
+                  "const": "player"
+                },
+                "approval_request_id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+                }
+              },
+              "required": [
+                "type",
+                "base_content_fingerprint",
+                "extension_content_fingerprint",
+                "added_definition_ids",
+                "allowed_effect_ids",
+                "approved_by",
+                "approval_request_id"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "event_id",
+        "seq",
+        "scope",
+        "rules",
+        "root_action_id",
+        "request_id",
+        "causation_event_id",
+        "payload"
+      ],
+      "additionalProperties": false
+    },
+    "StateBinding": {
+      "type": "object",
+      "properties": {
+        "authority": {
+          "const": "engine_state"
+        },
+        "outer_state_schema": {
+          "const": 7
+        },
+        "before_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "after_fingerprint": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "subobjects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "SceneState",
+                  "CombatState",
+                  "ClockState",
+                  "EffectLifetime",
+                  "ActionReceipt",
+                  "ReactionWindow",
+                  "ReactionResponseReceipt",
+                  "BudgetQuote",
+                  "BudgetContext"
+                ]
+              },
+              "object_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+              },
+              "fingerprint": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            },
+            "required": [
+              "kind",
+              "object_id",
+              "fingerprint"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "authority",
+        "outer_state_schema",
+        "before_fingerprint",
+        "after_fingerprint",
+        "subobjects"
+      ],
+      "additionalProperties": false
+    },
+    "EventTransaction": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "EventTransaction"
+        },
+        "contract_version": {
+          "const": "1.1.0"
+        },
+        "transaction_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "rules": {
+          "$ref": "#/$defs/RulesPin"
+        },
+        "expected_revision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "committed_revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "root_action_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$"
+        },
+        "state": {
+          "$ref": "#/$defs/StateBinding"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CombatEvent"
+          },
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": false
+        },
+        "receipt_after": {
+          "$ref": "#/$defs/ActionReceipt"
+        }
+      },
+      "required": [
+        "kind",
+        "contract_version",
+        "transaction_id",
+        "scope",
+        "rules",
+        "expected_revision",
+        "committed_revision",
+        "root_action_id",
+        "request_id",
+        "state",
+        "events",
+        "receipt_after"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

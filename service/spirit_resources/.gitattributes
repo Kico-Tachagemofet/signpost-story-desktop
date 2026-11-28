@@ -1,0 +1,3 @@
+# Authored data and executors are versioned by their exact bytes. Do not let
+# Windows checkout newline conversion invalidate the meaning-pack manifest.
+** -text

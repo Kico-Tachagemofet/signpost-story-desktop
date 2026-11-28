@@ -1,0 +1,747 @@
+{
+  "schema": "stormwreck-world-operation-sources/1",
+  "scope": "finite_selected_world_spells_passives_with_actual_owner_duration",
+  "rows": [
+    {
+      "operation_key": "cast",
+      "source_key": "spell.03661c848d12b33a8ec62ece",
+      "display_label": "定人术",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "定人术"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.49f75602f466a8089496919e",
+      "display_label": "匕首之云",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "匕首之云"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.86100bccb9376b8a112d334f",
+      "display_label": "塔莎狂笑",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "塔莎狂笑"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.87f4908af7965151ba4bdea6",
+      "display_label": "妖火",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "妖火"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.90ca994e3bbebaaca2cfef59",
+      "display_label": "恶意嘲笑",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "恶意嘲笑"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.a421c84a9867ee8051e74c5e",
+      "display_label": "不谐低语",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "不谐低语"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.c0fdff40aefc5d04833329f0",
+      "display_label": "治疗真言",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "治疗真言"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "cast",
+      "source_key": "spell.e452f354c281dad0ed146b01",
+      "display_label": "小幻象",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_cast",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v2/data/sources/selected-spells.json",
+        "sha256": "4c55da02eb20869c6f35b60e0540bf4e39cfd2365a91858d89fb059a95652b58",
+        "spell_name": "小幻象"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "rest.short",
+      "source_key": "house.rest.short.v1",
+      "display_label": "短休",
+      "duration_seconds": 3600,
+      "duration_kind": "adopted_house_rule",
+      "module": false,
+      "source": {
+        "path": "dnd_bridge.py",
+        "reference": "_rest; approved60minutes; C owns end eligibility/resources"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "rest.long",
+      "source_key": "house.rest.long.v1",
+      "display_label": "长休",
+      "duration_seconds": 28800,
+      "duration_kind": "adopted_house_rule",
+      "module": false,
+      "source": {
+        "path": "dnd_bridge.py",
+        "reference": "_rest; approved480minutes; C owns end eligibility/resources"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "stand",
+      "source_key": "action.stand",
+      "display_label": "起身",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_action",
+      "module": false,
+      "source": {
+        "definition_id": "action.stand",
+        "reference": "actual C3 world_operations.preflight and survival.prone"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.C4.force_door",
+      "display_label": "尝试强开内侧顶住的舱门",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C1",
+      "object_id": "object.C4.door",
+      "method": "Strength",
+      "dc": 10,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "door.C4.unbarred",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 32,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 57
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.journal.rune",
+      "display_label": "仔细检查日志锁孔",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.scholar_journal",
+      "method": "Wisdom.Perception",
+      "dc": 15,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "knowledge.D4.rune_seen",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.journal.analyze",
+      "display_label": "辨认已发现的符文",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.scholar_journal",
+      "method": "Intelligence.Arcana",
+      "dc": 11,
+      "manual_no_roll": false,
+      "requires": [
+        "knowledge.D4.rune_seen"
+      ],
+      "fixed_consequence": "knowledge.D4.disarm_known",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.journal.disarm",
+      "display_label": "用锐物刮除符文",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.scholar_journal",
+      "method": "manual.sharp_implement",
+      "dc": null,
+      "manual_no_roll": true,
+      "requires": [
+        "knowledge.D4.disarm_known",
+        "actual_sharp_implement"
+      ],
+      "fixed_consequence": "D4.rune_disarmed",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.journal.pick_lock",
+      "display_label": "用盗贼工具开日志锁",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.scholar_journal",
+      "method": "Dexterity.ThievesTools",
+      "dc": 10,
+      "manual_no_roll": false,
+      "requires": [
+        "actual_thieves_tools"
+      ],
+      "fixed_consequence": "D4.journal_open",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.journal.break_lock",
+      "display_label": "尝试破开日志锁",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.scholar_journal",
+      "method": "Strength",
+      "dc": 12,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "D4.journal_open",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D4.cache.search",
+      "display_label": "搜查书房墙面",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D4",
+      "object_id": "object.D4.hidden_cache",
+      "method": "Intelligence.Investigation",
+      "dc": 12,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "knowledge.D4.cache_found",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 41,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 65
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.constellation.search",
+      "display_label": "按日志线索查找星图",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.star_map",
+      "method": "Intelligence.Investigation",
+      "dc": 10,
+      "manual_no_roll": false,
+      "requires": [
+        "knowledge.D4.journal_clue"
+      ],
+      "fixed_consequence": "knowledge.D5.constellation_found",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.statue.grooves",
+      "display_label": "寻找学者像机关线索",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.statues",
+      "method": "Wisdom.Perception",
+      "dc": 15,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "knowledge.D5.turning_bases",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.statue.detent",
+      "display_label": "转像时留意底座卡点",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.statues",
+      "method": "Wisdom.Perception",
+      "dc": 10,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "knowledge.D5.detent_found",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.quiet_passage",
+      "display_label": "安静通过睡龙所在区域",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.sleeping_dragon",
+      "method": "group.Dexterity.Stealth",
+      "dc": 14,
+      "manual_no_roll": false,
+      "requires": [
+        "actual_group_movement_participants"
+      ],
+      "fixed_consequence": "D5.quiet_passage",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.statue.north.quiet",
+      "display_label": "悄悄转动北侧学者像",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.statue.1",
+      "method": "individual.Dexterity.Stealth",
+      "dc": 14,
+      "manual_no_roll": false,
+      "requires": [
+        "actual_operator_turning_north_statue"
+      ],
+      "fixed_consequence": "D5.quiet_statue_turn",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D5.statue.east.quiet",
+      "display_label": "悄悄转动东侧学者像",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "object_id": "object.D5.statue.2",
+      "method": "individual.Dexterity.Stealth",
+      "dc": 14,
+      "manual_no_roll": false,
+      "requires": [
+        "actual_operator_turning_east_statue"
+      ],
+      "fixed_consequence": "D5.quiet_statue_turn",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 42,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 66
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "check",
+      "source_key": "check.stormwreck.D6.treasure.search",
+      "display_label": "搜查档案室中的物件",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_attempt",
+      "module": true,
+      "location_id": "clifftop",
+      "room_id": "room.D6",
+      "object_id": "object.D6.archive_contents",
+      "method": "Intelligence.Investigation",
+      "dc": 15,
+      "manual_no_roll": false,
+      "requires": [],
+      "fixed_consequence": "knowledge.D6.treasure_found",
+      "source": {
+        "worldbook_path": "packs/stormwreck/worldbook.json",
+        "worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pdf_sha256": "f0e9f0ae677c86ebbe68bba40b00fa8b6d72836445902e47dac98b0c05077e4b",
+        "physical_page": 67
+      },
+      "actual_C_preview_required": true,
+      "actual_C_runtime_status": "await_actual_source_bound_producer"
+    },
+    {
+      "operation_key": "bardic_grant",
+      "source_key": "action.bardic_inspiration",
+      "display_label": "授予吟游激励",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_action",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v3/data/sources/selected-abilities.json",
+        "adoption_id": "root.selected-abilities.20261028"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "song_of_rest",
+      "source_key": "action.song_of_rest",
+      "display_label": "休憩曲",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_action",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v3/data/sources/selected-abilities.json",
+        "adoption_id": "root.selected-abilities.20261028"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "equip",
+      "source_key": "action.equip",
+      "display_label": "更换装备",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_action",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v3/data/sources/selected-abilities.json",
+        "adoption_id": "root.selected-abilities.20261028"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "bardic_roll",
+      "source_key": "action.bardic_roll",
+      "display_label": "数值检定激励选择",
+      "duration_seconds": 6,
+      "duration_kind": "author_default_instant_world_action",
+      "module": false,
+      "source": {
+        "path": "service/combat_common_v3/data/sources/selected-abilities.json",
+        "adoption_id": "root.selected-abilities.20261028"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "investigate_illusion",
+      "source_key": "action.investigate_illusion",
+      "display_label": "调查当前小幻象",
+      "duration_seconds": 6,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "end_concentration",
+      "source_key": "action.end_concentration",
+      "display_label": "主动结束专注",
+      "duration_seconds": 0,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "relocate",
+      "source_key": "action.world_relocate",
+      "display_label": "沿当前来源移动",
+      "duration_seconds": null,
+      "duration_kind": "owner_derived",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "contact",
+      "source_key": "scene.A1.contact",
+      "display_label": "与Kilnip和Frub交谈",
+      "duration_seconds": 6,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "listen_sample",
+      "source_key": "feature.actor.listen",
+      "display_label": "聆听一分钟取得声样",
+      "duration_seconds": 60,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "mimic",
+      "source_key": "feature.actor.mimic",
+      "display_label": "模仿实际听过的声音",
+      "duration_seconds": 6,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "create_identity",
+      "source_key": "background.charlatan.identity",
+      "display_label": "建立本人的假身份",
+      "duration_seconds": 6,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "prepare_disguise",
+      "source_key": "tool.disguise.small_change",
+      "display_label": "准备小改易容",
+      "duration_seconds": 600,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "wear_disguise",
+      "source_key": "tool.disguise.wear",
+      "display_label": "穿戴已准备的易容",
+      "duration_seconds": 60,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "forge",
+      "source_key": "tool.forgery.one_page",
+      "display_label": "用实际材料伪造一页文书",
+      "duration_seconds": 3600,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    },
+    {
+      "operation_key": "use_item",
+      "source_key": "item.scroll.sleep.2014",
+      "display_label": "使用实际睡眠术卷轴",
+      "duration_seconds": 6,
+      "duration_kind": "root_adopted_world_operation",
+      "module": false,
+      "source": {
+        "path": "handoffs/t064/nonstyle-20261026/root/world-spells-passives-20261029/step-context.md",
+        "adoption_id": "root.world-spells-passives.20261029"
+      },
+      "actual_C_preview_required": true
+    }
+  ],
+  "ordinary_attempt_seconds": 6,
+  "all_targets_DC_and_duration_server_owned": true,
+  "C4_same_attempt_additional_B_clock_seconds": 0,
+  "composite_same_attempt_note": "Turning plus optional detent/required north-east quiet checks share the one actualC mechanical attempt/time. Do not issue independent6s attempts for its separate rolls.",
+  "knowledge_note": "Actor-specific findings need actual source/recipient; not automatically whole party. Physical door/trap state is separate from who knows it.",
+  "D6_loot_adoption_status": "root_adopted_two_once_only_instances; ordinary_success_discovers_one_in_book_order; known_valid_target_may_select_remaining; detection_locates_only",
+  "world2_reader_status": "await actualC closed shape; no wildcard version acceptance",
+  "D6_loot": {
+    "objects": [
+      {
+        "id": "item.D6.battleaxe_plus1",
+        "item": "+1战斧",
+        "qty": 1
+      },
+      {
+        "id": "item.D6.hold_person_scroll",
+        "item": "定人术法术卷轴",
+        "qty": 1
+      }
+    ],
+    "ordinary_discovery_order": [
+      "item.D6.battleaxe_plus1",
+      "item.D6.hold_person_scroll"
+    ],
+    "order_kind": "author_default_not_source_order_rule",
+    "successful_search_discovers": 1,
+    "failure_or_replay_discovers": 0,
+    "discovery_does_not_take": true,
+    "detect_magic_requires_real_selected_source": true
+  }
+}

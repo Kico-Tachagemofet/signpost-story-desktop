@@ -1,0 +1,70 @@
+{
+  "schema": "stormwreck-encounter-setups/2",
+  "origin": "应用初始摆位与区域支撑声明；平直沿岸、共同支撑面、同一高度0和无遮挡效果线均为应用制作参数，不是原书明确站位或正式地图几何。",
+  "catalogue": {
+    "path": "packs/stormwreck/encounters.json",
+    "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424",
+    "pointer": "/drowned_sailors/0"
+  },
+  "selection": {
+    "runtime_version": "2.2.0",
+    "execution_profile": "common.dual_space.v3",
+    "content_pin": "sha256:ae3ca41bc39d4484074140e5c7098b152dafee598fa75412417087d33d77af2d",
+    "spatial_profile": "abstract_space/3"
+  },
+  "declaration": {
+    "route_id": "app.stormwreck-beach.along-shore.1",
+    "offsets_u": {
+      "Ada": 0,
+      "Leon": -5000,
+      "zombie.0": 15013,
+      "zombie.1": 23013,
+      "zombie.2": 31013
+    },
+    "known_by": {
+      "Ada": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "Leon": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.0": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.1": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ],
+      "zombie.2": [
+        "Ada",
+        "Leon",
+        "zombie.0",
+        "zombie.1",
+        "zombie.2"
+      ]
+    },
+    "area_basis": {
+      "kind": "straight_supported_route",
+      "source_ref": "app:stormwreck-beach-area-basis/1",
+      "route_id": "app.stormwreck-beach.along-shore.1",
+      "support_id": "app.stormwreck-beach.sand-surface.1",
+      "elevation_u": 0,
+      "line_of_effect": "clear"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "stormwreck-journey-policy/1",
+  "official_rules": {
+    "url": "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring",
+    "edition": "Basic Rules 2014, Adventuring",
+    "checked_date": "2026-10-26",
+    "normal_miles_per_hour": 3,
+    "difficult_terrain_time_multiplier": 2,
+    "combat_round_seconds": 6,
+    "scope": "Travel calculation and time only; does not replace project house resource/rest rules."
+  },
+  "module_source": {"path": "packs/stormwreck/worldbook.json", "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321"},
+  "clock_declarations": [{
+    "id": "author.day1.0800.low.v1",
+    "kind": "author_default",
+    "name": "第1日08:00，从低潮开始",
+    "start_seconds": 28800,
+    "initial_tide": "low",
+    "tide_phase_seconds": 21600,
+    "tide_period_source": {"kind": "module_value", "uid": 15, "original_value": "tides turn every 6 hours"},
+    "adoption": "Day1/08:00/initial low tide are explicit production defaults, absent from the book. Low/high windows alternate every adopted six hours. Reads never apply this declaration; an explicit first write must choose its ID."
+  }],
+  "routes": [
+    {"id":"route.beach.hub.walk","name":"海滩上行至巨龙憩所","from":"drowned_sailors","to":"dragons_rest","mode":"walk","duration_seconds":600,"kind":"author_default","source":{"uid":14,"original_value":"arrival beach below the cloister"},"formula":"author-adopted 10 minutes × 60","adoption":"The source gives proximity but no duration; 10 minutes is an explicit production default."},
+    {"id":"route.hub.beach.walk","name":"沿路下行至海滩","from":"dragons_rest","to":"drowned_sailors","mode":"walk","duration_seconds":600,"kind":"author_default","source":{"uid":14,"original_value":"arrival beach below the cloister"},"formula":"author-adopted 10 minutes × 60","adoption":"Same explicit default for the reverse nearby path, not a quoted book time."},
+    {"id":"route.hub.wreck.rowboat","name":"划艇前往诅咒沉船","from":"dragons_rest","to":"cursed_shipwreck","mode":"rowboat","duration_seconds":6000,"kind":"module_value","source":{"uid":16,"original_value":"~2.5 miles north (rowboat, ~1h40m)"},"formula":"100 minutes × 60","adoption":"Adopt the module's approximate stated one-way time as a deterministic production duration."},
+    {"id":"route.wreck.hub.rowboat","name":"划艇返回巨龙憩所","from":"cursed_shipwreck","to":"dragons_rest","mode":"rowboat","duration_seconds":6000,"kind":"derived","source":{"uid":16,"original_value":"~2.5 miles north (rowboat, ~1h40m)"},"formula":"reverse same 2.5-mile route at the adopted boat rate","adoption":"Symmetric production return, no invented current/weather difference."},
+    {"id":"route.hub.caves.rowboat","name":"绕西岸划艇前往海藻洞窟","from":"dragons_rest","to":"seagrow_caves","mode":"rowboat","duration_seconds":12000,"kind":"derived","source":{"uid":15,"original_value":"rowboat around the west end (~5 mi)"},"formula":"5 / 2.5 × 6000 seconds = 12000 seconds","adoption":"Same adopted boat rate derived from the wreck route; the book does not state 200 minutes for this trip."},
+    {"id":"route.caves.hub.rowboat","name":"沿西岸划艇返回巨龙憩所","from":"seagrow_caves","to":"dragons_rest","mode":"rowboat","duration_seconds":12000,"kind":"derived","source":{"uid":15,"original_value":"rowboat around the west end (~5 mi)"},"formula":"reverse same 5-mile route at the adopted boat rate","adoption":"Explicit reverse-route derivation."},
+    {"id":"route.hub.cliff.rowboat","name":"绕东岸划艇前往崖顶入口","from":"dragons_rest","to":"clifftop","mode":"rowboat","duration_seconds":12000,"kind":"derived","source":{"uid":17,"original_value":"rowboat around the east (~5 mi)"},"formula":"5 / 2.5 × 6000 seconds = 12000 seconds","adoption":"Arrival is D1 overlook only; no bridge, key or hidden-room access is granted."},
+    {"id":"route.cliff.hub.rowboat","name":"沿东岸划艇返回巨龙憩所","from":"clifftop","to":"dragons_rest","mode":"rowboat","duration_seconds":12000,"kind":"derived","source":{"uid":17,"original_value":"rowboat around the east (~5 mi)"},"formula":"reverse same 5-mile route at the adopted boat rate","adoption":"Explicit reverse-route derivation."},
+    {"id":"route.hub.cliff.coast","name":"沿海岸步行前往崖顶入口","from":"dragons_rest","to":"clifftop","mode":"walk","duration_seconds":7200,"kind":"rule_derived","source":{"uid":17,"original_value":"coast walk (~6 mi)"},"formula":"6 miles / 3 miles per hour × 3600 = 7200 seconds","adoption":"Adopt the normal travel pace for this declared land distance; no invented stealth/encounter outcome."},
+    {"id":"route.cliff.hub.coast","name":"沿海岸步行返回巨龙憩所","from":"clifftop","to":"dragons_rest","mode":"walk","duration_seconds":7200,"kind":"rule_derived","source":{"uid":17,"original_value":"coast walk (~6 mi)"},"formula":"reverse 6 miles / 3 miles per hour × 3600 = 7200 seconds","adoption":"Explicit same-pace reverse route."},
+    {"id":"route.hub.cliff.overland","name":"穿过崎岖陆路前往崖顶入口","from":"dragons_rest","to":"clifftop","mode":"walk","duration_seconds":8400,"kind":"rule_derived","source":{"uid":17,"original_value":"overland path (~3.5 mi, difficult terrain)"},"formula":"3.5 miles / 3 miles per hour × 2 × 3600 = 8400 seconds","adoption":"Difficult terrain doubles time under the adopted normal pace; descriptive 'fastest' is not treated as a contrary numeric rule."},
+    {"id":"route.cliff.hub.overland","name":"穿过崎岖陆路返回巨龙憩所","from":"clifftop","to":"dragons_rest","mode":"walk","duration_seconds":8400,"kind":"rule_derived","source":{"uid":17,"original_value":"overland path (~3.5 mi, difficult terrain)"},"formula":"reverse 3.5 / 3 × 2 × 3600 = 8400 seconds","adoption":"Explicit same-pace reverse route."},
+    {"id":"route.hub.caves.tidal_walk","name":"低潮沿岸步行前往海藻洞窟","from":"dragons_rest","to":"seagrow_caves","mode":"walk","duration_seconds":null,"kind":"pending_source","low_tide_required":true,"source":{"uid":15,"original_value":"on foot along the coast (the low tide-pool route is open only at low tide)"},"formula":null,"adoption":"Full walking distance is not specified; do not reuse the rowboat distance. A later adopted value must pass the entire tidal interval check."},
+    {"id":"route.caves.hub.tidal_walk","name":"低潮沿岸步行返回巨龙憩所","from":"seagrow_caves","to":"dragons_rest","mode":"walk","duration_seconds":null,"kind":"pending_source","low_tide_required":true,"source":{"uid":15,"original_value":"on foot along the coast (the low tide-pool route is open only at low tide)"},"formula":null,"adoption":"Pending full walking distance in both directions."}
+  ],
+  "wait": {"minimum_seconds": 1, "maximum_seconds": 86400},
+  "pending": ["full_tidal_walk_distance", "actual_object_room_traversal", "C_world_effect_consumers", "C_rest_resource_receipt", "C_combat_elapsed_trigger", "untracked_legacy_clock_adoption_requires_explicit_choice"]
+}

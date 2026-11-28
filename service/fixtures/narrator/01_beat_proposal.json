@@ -1,0 +1,88 @@
+{
+ "_note": "假模型固定回复 01：海滩第一拍（探索）。按顺序取用；call_id 由校验器校正为输入包的值。（棒 BJ：台词先英后中，npc_lines.text 存双语整段。）（棒 BK：台词各自成段，叙述另起段，段间空一行。）",
+ "status": "ok",
+ "output": {
+  "narrator_contract": "narrator/1",
+  "call_id": "<call_id>",
+  "mode": "beat",
+  "prose": "沙子里的锈剑比你想的要长，剑身一半还埋着，刃口挂着一缕湿透的黑发。退潮线那头的礁石后面传来一声压低的呼救，又被浪声盖过去。\n\nLeon 站在你身后半步，没有蹲下来。\n\n“Don't touch it. See what's under it first.” “别碰它，先看清楚它底下压着什么。”",
+  "stop": {
+   "reason": "check_or_engine",
+   "detail": "锈剑下面压着什么，要扒开湿沙才知道",
+   "awaiting": "roll"
+  },
+  "check_proposals": [
+   {
+    "proposal_id": "cp-1",
+    "actor": "Ada",
+    "key": "察觉",
+    "dc": 13,
+    "justification": {
+     "uncertain": "沙子湿重，剑下的东西只露出一角，看得清与否不定",
+     "consequence": "扒错地方会把那缕黑发连着的东西惊动起来",
+     "not_direct": "不扒开沙子看不见底下是什么"
+    }
+   }
+  ],
+  "time_skip_proposal": null,
+  "options": [],
+  "action_suggestions": {
+   "ada": [
+    {
+     "text": "先去礁石后面看那声呼救",
+     "source": {
+      "kind": "module_hook",
+      "ref": "hook:loc.drowned_sailors.wreck_debris"
+     },
+     "role": "advance"
+    },
+    {
+     "text": "把剑整个拔出来再说",
+     "source": {
+      "kind": "wild",
+      "ref": null
+     },
+     "role": "cost"
+    }
+   ],
+   "leon": [
+    {
+     "text": "去沉船残骸里翻那只装船长日志的铁箱",
+     "source": {
+      "kind": "module_hook",
+      "ref": "hook:party.leon.wreck_craft"
+     },
+     "role": "his"
+    }
+   ]
+  },
+  "next_register": {
+   "occasion": "exploration",
+   "length": "short",
+   "mood": "浪声盖住了礁石后面的呼救"
+  },
+  "npc_lines": [
+   {
+    "npc_ref": "Leon",
+    "text": "“Don't touch it. See what's under it first.” “别碰它，先看清楚它底下压着什么。”",
+    "prose_span": {
+     "start": 88,
+     "end": 151
+    }
+   }
+  ],
+  "env_changes": [
+   {
+    "description": "退潮线那头的礁石后面传来一声压低的呼救，又被浪声盖过去。",
+    "prose_span": {
+     "start": 33,
+     "end": 61
+    }
+   }
+  ],
+  "new_facts": [],
+  "nothing_happened": false,
+  "sidequest_signal": null,
+  "sidequest_trigger": null
+ }
+}

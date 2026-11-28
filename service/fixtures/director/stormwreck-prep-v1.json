@@ -1,0 +1,74 @@
+{
+  "schema": "module-prep/1",
+  "module_id": "stormwreck",
+  "prep_id": "stormwreck-handwritten-director-prep",
+  "prep_version": "2026-10-29.v1",
+  "source_refs": [
+    "module_source:packs/stormwreck/manifest.json",
+    "module_source:packs/stormwreck/hooks.json",
+    "module_source:packs/stormwreck/map.json"
+  ],
+  "causal_view": [
+    {
+      "id": "arrival-and-survivors",
+      "location_id": "drowned_sailors",
+      "text": "开局先处理脱身上岸与被堵幸存者之间的现场选择；救不救由玩家决定，不把救援写成强制路线。",
+      "source_refs": [
+        "module_source:packs/stormwreck/manifest.json",
+        "module_source:packs/stormwreck/hooks.json"
+      ],
+      "authorship": "source_fact"
+    },
+    {
+      "id": "road-to-dragons-rest",
+      "location_id": "drowned_sailors",
+      "text": "海滩之后已有通往巨龙憩所的去路；是否、何时沿此推进仍由实际游玩决定。",
+      "source_refs": [
+        "module_source:packs/stormwreck/hooks.json",
+        "module_source:packs/stormwreck/map.json"
+      ],
+      "authorship": "preparation_inference"
+    }
+  ],
+  "entry_points": [
+    {
+      "id": "wreck-and-captains-log",
+      "location_id": "drowned_sailors",
+      "text": "沉船残骸与可能藏有船长日志的铁箱提供调查入口；锁具状态没有被指定，不自行补写。",
+      "source_refs": ["module_source:packs/stormwreck/hooks.json"],
+      "authorship": "source_fact"
+    },
+    {
+      "id": "survivors-as-social-entry",
+      "location_id": "drowned_sailors",
+      "text": "被堵在礁石后的幸存者可把玩家接向岛上其他人物与地点；只承接实际发生的接触。",
+      "source_refs": ["module_source:packs/stormwreck/hooks.json"],
+      "authorship": "preparation_inference"
+    }
+  ],
+  "review_policy": {
+    "points": [
+      {
+        "review_point_id": "drowned-sailors-arrival",
+        "location_id": "drowned_sailors",
+        "node_id": "main.act1.drowned_sailors",
+        "once_per": "scene_instance",
+        "rationale": "首次到达手写开局节点时检查场面重心；没有新安排可以 noop。",
+        "source_refs": [
+          "module_source:packs/stormwreck/manifest.json",
+          "module_source:packs/stormwreck/hooks.json"
+        ]
+      }
+    ]
+  },
+  "authorship": {
+    "source_fact": "只使用当前模组包已经写明的地点、入口与玩家选择。",
+    "approved_adaptation": "本版本没有新增改编事实。",
+    "preparation_inference": "场面联系均标为准备推断，不作为已发生事实。"
+  },
+  "human_edit": {
+    "editable": true,
+    "runtime_writeback": false,
+    "note": "运行时不得把任何一局的发展回写进这份跨局底稿。"
+  }
+}

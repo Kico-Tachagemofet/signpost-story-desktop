@@ -1,0 +1,68 @@
+{
+ "_note": "假模型固定回复 02：检定掷过之后那一拍（pending_engine_results 里有 check.resolved）。（棒 BJ：台词先英后中，npc_lines.text 存双语整段。）（棒 BK：台词各自成段，叙述另起段，段间空一行。）",
+ "status": "ok",
+ "output": {
+  "narrator_contract": "narrator/1",
+  "call_id": "<call_id>",
+  "mode": "beat",
+  "prose": "你把湿沙一把把扒开，剑下压着的是半截船员的手，指骨上还套着一枚刻字的铜戒。戒面朝上，刻的是“罗盘玫瑰号”。你盯着那圈铜绿，声音不自觉放轻了。\n\n“…A ring. Someone's ring.” “……戒指。是谁的戒指。”\n\nLeon 的声音从你头顶落下来。\n\n“Things from the wreck have crawled ashore on their own.” “沉船上的东西，自己爬上岸了。”",
+  "stop": {
+   "reason": "new_info",
+   "detail": "剑下是罗盘玫瑰号船员的遗物，溺亡水手与沉船连着",
+   "awaiting": "ada"
+  },
+  "check_proposals": [],
+  "time_skip_proposal": null,
+  "options": [],
+  "action_suggestions": {
+   "ada": [
+    {
+     "text": "问他沉船在哪个方向",
+     "source": {
+      "kind": "recent_event",
+      "ref": null
+     },
+     "role": "advance"
+    }
+   ],
+   "leon": [
+    {
+     "text": "往高处的圣堂方向看路",
+     "source": {
+      "kind": "module_hook",
+      "ref": "hook:party.leon.wreck_craft"
+     },
+     "role": "his"
+    }
+   ]
+  },
+  "next_register": {
+   "occasion": "dialogue",
+   "length": "short",
+   "mood": "铜戒上的刻字还很新"
+  },
+  "npc_lines": [
+   {
+    "npc_ref": "Ada",
+    "text": "“…A ring. Someone's ring.” “……戒指。是谁的戒指。”",
+    "prose_span": {
+     "start": 72,
+     "end": 112
+    }
+   },
+   {
+    "npc_ref": "Leon",
+    "text": "“Things from the wreck have crawled ashore on their own.” “沉船上的东西，自己爬上岸了。”",
+    "prose_span": {
+     "start": 136,
+     "end": 210
+    }
+   }
+  ],
+  "env_changes": [],
+  "new_facts": [],
+  "nothing_happened": false,
+  "sidequest_signal": null,
+  "sidequest_trigger": null
+ }
+}

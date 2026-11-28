@@ -1,0 +1,60 @@
+{
+  "action.item.drink": {
+    "count": 2,
+    "delivery": "item",
+    "excludes_types": [],
+    "family": "restore_hp",
+    "flat_modifier": 2,
+    "maximum_range_u": 0,
+    "modifier": "none",
+    "sides": 4,
+    "source_recipe_key": "healing_potion",
+    "targets": "selected_or_self",
+    "version": "1.0.0"
+  },
+  "action.item.feed": {
+    "count": 2,
+    "delivery": "item",
+    "excludes_types": [],
+    "family": "restore_hp",
+    "flat_modifier": 2,
+    "maximum_range_u": 5000,
+    "modifier": "none",
+    "sides": 4,
+    "source_recipe_key": "healing_potion",
+    "targets": "selected_or_self",
+    "version": "1.0.0"
+  },
+  "spell.398fec96eaab1307556e0b24": {
+    "count": "selected_slot_level",
+    "delivery": "spell",
+    "excludes_types": [
+      "undead",
+      "construct"
+    ],
+    "family": "restore_hp",
+    "flat_modifier": 0,
+    "maximum_range_u": 5000,
+    "modifier": "spell_ability",
+    "sides": 8,
+    "source_recipe_key": "source.cure_wounds",
+    "targets": "selected",
+    "version": "1.0.0"
+  },
+  "spell.c0fdff40aefc5d04833329f0": {
+    "count": "selected_slot_level",
+    "delivery": "spell",
+    "excludes_types": [
+      "undead",
+      "construct"
+    ],
+    "family": "restore_hp",
+    "flat_modifier": 0,
+    "maximum_range_u": 60000,
+    "modifier": "spell_ability",
+    "sides": 4,
+    "source_recipe_key": "healing_word",
+    "targets": "selected",
+    "version": "1.0.0"
+  }
+}

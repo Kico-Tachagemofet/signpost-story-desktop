@@ -1,0 +1,44 @@
+{
+  "_note": "Stormwreck Isle 场景名册（T-013·supersede T-015-A 薄怪表）。键 = map.json 地点 id；值 = 该地点【在场实体】列表，每实体一条。实体 schema: {name, disposition, count?, mode?, label?, flag?, persona?, secret?, role?}。name 引 statblocks.json（有战斗数据者）。disposition ∈ {友善,中立,敌对,可转化}——核心：敌对=进战斗(僵尸)；可转化=在场非战斗、可翻脸→战斗/转友善(真菌人/鹰身女妖)；友善/中立=纯社交、不进引擎(Runara/Tarak/Varnoth)，被激怒才翻敌对。分流：进引擎战斗=敌对+翻脸的可转化(potential_foes)；友善/中立/未翻可转化=只进 GM 社交注入(social_cast)。mode ∈ {可避,强制}（仅敌对/可转化用·缺失→默认可避 fail-safe + 面板轻标）；强制=进场自动开战，可避=面板显潜在敌情+玩家点[战斗开始]。persona=GM 用短人设(别报秘密)；secret=GM-only【不自动注入·防提前泄】；role=任务/钩子。count/label/flag 沿 A。Scenic 无名 NPC 不入数据（GM 随手起·见 npcs.md）。",
+  "dragons_rest": [
+    { "name": "Runara 卢纳拉", "disposition": "友善", "role": "圣堂守护者 / 安全网（队员将倒时出手保命）/ 海藻洞+沉船办完且 lv3 才给崖顶月光石钥匙",
+      "persona": "龙息圣堂沉静睿智的老修士长，办庇护所、教导慈悲、护着一窝守序善良狗头人",
+      "secret": "伪装的青铜龙；百年前杀了蓝龙宿敌(Sparkrender 之祖)，今厌争斗，藏一处秘密龙穴。earned 才露，别提前泄" },
+    { "name": "Tarak 塔拉克", "disposition": "友善", "role": "quest:海藻洞窟（把洞里收成做成治疗药水/健康灵药）",
+      "persona": "人类植物学家、中老年、打理回廊花园、与海藻洞真菌人有贸易" },
+    { "name": "Varnoth 瓦诺斯", "disposition": "友善", "role": "quest:诅咒沉船",
+      "persona": "粗豪而敏锐的退役雇佣兵将军(Wender)，带石匠工具" }
+  ],
+  "drowned_sailors": [
+    { "name": "僵尸", "count": 3, "disposition": "敌对", "mode": "强制", "label": "岸上一波·溺亡水手" }
+  ],
+  "seagrow_caves": [
+    { "name": "孢役章鱼", "count": 1, "disposition": "敌对", "mode": "可避", "label": "海蚀洞水口", "flag": "守水口；墨汁掩护逃遁，可绕/可谈",
+      "spatial_scene": "seagrow_caves.main", "party_spawn_node": "tide_mouth", "spawn_node": "tide_steps" },
+    { "name": "紫菌", "count": 1, "disposition": "敌对", "mode": "可避", "label": "蘑菇丛伏击", "flag": "伪装成蘑菇丛、近身才显形——伏击向，触发才算遭遇",
+      "spatial_scene": "seagrow_caves.main", "party_spawn_node": "fungus_south", "spawn_node": "fungus_pool" },
+    { "name": "刺血蝇", "count": 4, "disposition": "敌对", "mode": "可避", "label": "成群刺血蝇", "flag": "成群才危险（Myla 即受害者）；惊扰才围上",
+      "spatial_scene": "seagrow_caves.main", "party_spawn_node": "larder_entry", "spawn_node": "larder_nest" },
+    { "name": "烟雾龙崽", "count": 2, "disposition": "敌对", "mode": "可避", "label": "晶洞守卫", "flag": "为砸橙水晶（火元素蛋）可能被迫一战，拿不准默认可避；砸碎晶体会孵出火蛇×1→GM 临场 /dnd/foe 火蛇",
+      "spatial_scene": "seagrow_caves.main", "party_spawn_node": "crystal_entry", "spawn_node": "crystal_core" },
+    { "name": "真菌人", "disposition": "可转化", "label": "海藻洞真菌人（首领 Sinensa）",
+      "persona": "怕人却不伤人的真菌人，靠孢子心灵感应沟通；初敌对但不恶",
+      "flag": "提 Tarak / 给供品 / 灭紫菌 → 转友善；砸橙晶解枯萎、首领 Sinensa 醒 = 一键全转友善。无 statblock：要真打需 GM 手动 /dnd/foe 真菌人 <hp> <ac>" }
+  ],
+  "cursed_shipwreck": [
+    { "name": "僵尸", "count": 2, "disposition": "敌对", "mode": "可避", "label": "船长室·起尸", "flag": "诅咒护符驱动的溺者，不断起尸", "spatial_scene": "$lane" },
+    { "foes": [ { "name": "僵尸", "count": 1 }, { "name": "食尸鬼", "count": 1 } ],
+      "disposition": "敌对", "mode": "可避", "label": "沉船下层·异动", "flag": "积水中有动静",
+      "spatial_scene": "cursed_shipwreck.lower_deck", "spawn_node": "central_deck" },
+    { "name": "鹰身女妖", "count": 1, "disposition": "可转化", "mode": "可避", "label": "桅顶鹰身女妖",
+      "persona": "桅顶归巢的鹰身女妖，蛊歌引船触礁吃人",
+      "flag": "蛊歌 DC11；可谈判（还赃/挑拨两妖相斗）——优先非战斗。[敌对]→开战 / [友好]→止戈退场",
+      "spatial_scene": "$lane" }
+  ],
+  "clifftop": [
+    { "name": "狗头人", "count": 3, "disposition": "敌对", "mode": "可避", "label": "狗头人守卫", "flag": "含 Myla 兄弟 Mek & Minn；守序邪恶，可潜可谈",
+      "spatial_scene": "clifftop_observatory.surface", "party_spawn_node": "rotunda_west", "spawn_node": "camp_ruins" },
+    { "name": "蓝龙幼龙", "count": 1, "disposition": "敌对", "mode": "可避", "label": "★Sparkrender（高潮 BOSS）", "flag": "硬刚 or 潜行绕过先救 Aidron；战或避玩家选，拿不准默认可避。仪式未成 ≤10HP 则逃。傲慢可激/可谈",
+      "spatial_scene": "clifftop_observatory.surface", "party_spawn_node": "tower_bridge", "spawn_node": "tower_floor" }
+  ]
+}

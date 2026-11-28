@@ -1,0 +1,101 @@
+{
+  "ruleset_id": "dnd.bg3",
+  "version": "1.0.0",
+  "variant": "normal",
+  "contract_version": "1.2.0",
+  "interpreter_version": "1.0.0",
+  "spatial_contract_version": "1.2.0",
+  "authority": "engine_state",
+  "outer_state_schema": 7,
+  "source": {
+    "kind": "frozen_design",
+    "reference": "brainstorms/2026-10-19-独立文游软件研究/战斗模块完整设计草案.md",
+    "adopted_revision": "frozen-v1-2026-10-21",
+    "observed_on": "2026-10-21"
+  },
+  "rules": [
+    {
+      "id": "initiative.bg3.d4",
+      "decision": "Engine rolls d4 initiative; adjacent same-faction actors may share an action group without sharing control or turn tokens."
+    },
+    {
+      "id": "budget.independent",
+      "decision": "Movement, main action, bonus action, reaction and simple interaction are separate grants."
+    },
+    {
+      "id": "attack.extra_attack",
+      "decision": "Eligible Attack action creates attack-count quota; it never grants arbitrary casting."
+    },
+    {
+      "id": "action.action_surge",
+      "decision": "An explicit class-use cost grants one additional main action, distinct from attack count."
+    },
+    {
+      "id": "action.haste.normal",
+      "decision": "Normal-mode Haste grants a separately sourced main action compatible with normal Extra Attack; honour mode is not mixed in."
+    },
+    {
+      "id": "bonus.thief.fast_hands",
+      "decision": "Base bonus plus one Fast Hands grant; equivalent legacy bonus uses the same stacking key and cannot stack twice."
+    },
+    {
+      "id": "reaction.cutting_words.legacy",
+      "decision": "Retain attack/check/damage reduction; damage modification precedes HP commit. No additional save reduction."
+    },
+    {
+      "id": "spell.dissonant_whispers.bg3",
+      "decision": "Damage plus frighten/immobility, without legacy reaction-flee or that opportunity-attack chain. Exact values belong to the selected definition, not this contract."
+    },
+    {
+      "id": "concentration.combat_end",
+      "decision": "At combat end terminate all concentration and dependent effects through the end chain; preserve unrelated world state."
+    },
+    {
+      "id": "adjudication.leon.jiaobei",
+      "decision": "Replace the designated hit stage with existing jiaobei adjudication. Never add a covering d20 or convert bonuses to cup probability."
+    },
+    {
+      "id": "seat.autonomous_player",
+      "decision": "Autonomous player seats retain control and pay the same mechanical costs; sharing initiative grants no takeover."
+    },
+    {
+      "id": "read.round_gate",
+      "decision": "Read and acknowledge completed-round narrative before starting the next round; mechanical actions within a turn give immediate feedback."
+    },
+    {
+      "id": "pending.single_root",
+      "decision": "One pending root owns continuation; nested reactions form its stack; independent response IDs are idempotent."
+    },
+    {
+      "id": "spatial.worldxy.height",
+      "decision": "Free quantized world coordinates and explicit actual height, with no tactical grid snapping."
+    },
+    {
+      "id": "interaction.simple",
+      "decision": "One simple interaction per turn is free; additional simple interaction uses a main action."
+    },
+    {
+      "id": "extension.feed_potion",
+      "decision": "One main action and one potion at reach; a software extension, not a claim of identical BG3 behavior."
+    },
+    {
+      "id": "clock.explicit",
+      "decision": "Only explicit game actions/rounds/travel/rest advance time. Full or residual round slices are accounted once; real waiting does not."
+    },
+    {
+      "id": "movement.jump.fixed",
+      "decision": "Jump pays one bonus action and fixed 10ft movement at cost_commit, retained on interruption; maximum landing distance and actual arc distance are separate and jump path segments have zero distance-based movement fee."
+    }
+  ],
+  "coverage_status": "contract_only_not_mechanical_coverage",
+  "future_owners": [
+    "BP-B:definitions_and_coverage",
+    "BQ:geometry",
+    "K3:transactions_recovery_and_effect_pipeline",
+    "K4:content_adapters_and_map_authoring",
+    "K5:interface",
+    "K6:autonomous_and_free_input",
+    "K7:lifecycle_and_narrative",
+    "K8:live_acceptance"
+  ]
+}

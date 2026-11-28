@@ -1,0 +1,11 @@
+fastapi==0.136.3
+uvicorn==0.48.0
+pydantic==2.13.4
+httpx[socks]==0.28.1
+socksio==1.0.0
+jsonschema==4.26.0
+numpy==2.4.6
+Shapely==2.2.0
+PyMuPDF>=1.26,<2
+Pillow>=10.0
+# Optional offline scanned-PDF OCR: pip install rapidocr-onnxruntime>=1.3

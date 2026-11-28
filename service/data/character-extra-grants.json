@@ -1,0 +1,78 @@
+{
+  "schema": "dnd.character-extra-grants/1",
+  "version": "2026-11-11",
+  "source_notes": "Subclass/domain/oath/circle/pact extra spell grants for character levels 1-3. Rules text is PHB 2014. The local classes5e subclasses only carry prose feature names; this table preserves the grant names, counts, ownership and source separately. None of these grants are mechanically executed in D1.",
+  "grants": [
+    {
+      "class": "Cleric",
+      "subclass": "Life",
+      "level": 1,
+      "spells": ["祝福术", "疗伤术"],
+      "mode": "always_prepared",
+      "counts_against_prepared": false,
+      "source": "PHB Life Domain",
+      "optional_expansion": false
+    },
+    {
+      "class": "Cleric",
+      "subclass": "Life",
+      "level": 3,
+      "spells": ["次级复原术", "灵体武器"],
+      "mode": "always_prepared",
+      "counts_against_prepared": false,
+      "source": "PHB Life Domain",
+      "optional_expansion": false
+    },
+    {
+      "class": "Paladin",
+      "subclass": "Devotion",
+      "level": 3,
+      "spells": ["防护善恶", "庇护术"],
+      "mode": "always_prepared",
+      "counts_against_prepared": false,
+      "source": "PHB Oath of Devotion",
+      "optional_expansion": false
+    },
+    {
+      "class": "Druid",
+      "subclass": "Land",
+      "level": 3,
+      "requires_choice": "land",
+      "mode": "always_prepared",
+      "counts_against_prepared": false,
+      "source": "PHB Circle of the Land",
+      "optional_expansion": false,
+      "choices": {
+        "极地": ["定人术", "荆棘丛生"],
+        "海岸": ["镜影术", "迷踪步"],
+        "沙漠": ["朦胧术", "沉默术"],
+        "森林": ["树肤术", "蛛行术"],
+        "草原": ["隐形术", "行动无踪"],
+        "山地": ["蛛行术", "荆棘丛生"],
+        "沼泽": ["黑暗术", "融身入石"],
+        "幽暗地域": ["蛛行术", "蛛网术"]
+      },
+      "notes": "融身入石在本地 spells5e 标为 3 环；Druid L3 只有 2 环法位，授予保留但当前不可施放。"
+    },
+    {
+      "class": "Warlock",
+      "subclass": "Fiend",
+      "level": 1,
+      "spells": ["燃烧之手", "命令术"],
+      "mode": "expanded_list",
+      "counts_against_known": true,
+      "source": "PHB The Fiend expanded spell list",
+      "optional_expansion": false
+    },
+    {
+      "class": "Warlock",
+      "subclass": "Fiend",
+      "level": 2,
+      "spells": ["目盲/耳聋术", "灼热射线"],
+      "mode": "expanded_list",
+      "counts_against_known": true,
+      "source": "PHB The Fiend expanded spell list",
+      "optional_expansion": false
+    }
+  ]
+}

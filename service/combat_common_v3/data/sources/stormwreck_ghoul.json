@@ -1,0 +1,191 @@
+{
+  "editorial_template_key": "stormwreck_ghoul",
+  "label": "食尸鬼",
+  "english_name": "Ghoul",
+  "not_runtime_protocol": true,
+  "stage": "SOURCE_BACKED_AUTHOR_TEMPLATE_NOT_MECHANICALLY_INSTALLED",
+  "source_evidence": [
+    {
+      "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+      "physical_page": 75,
+      "printed_page": 42,
+      "section": "Ghoul",
+      "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+      "status": "actual PDF text read; relevant two-column pages visually checked separately"
+    }
+  ],
+  "rule_adoption": {
+    "basis": "Stormwreck scenario source-specific full block; supplements/corrects compressed local block, not a generic BG3 monster or player class",
+    "local_source_retained": true
+  },
+  "identity": {
+    "size_category": "Medium",
+    "creature_type": "undead",
+    "pc_class": null,
+    "race_template": null
+  },
+  "reference_statistics": {
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "proficiency_bonus": 2,
+    "ability_scores": {
+      "STR": 13,
+      "DEX": 15,
+      "CON": 10,
+      "INT": 7,
+      "WIS": 10,
+      "CHA": 6
+    },
+    "ability_modifiers": {
+      "STR": 1,
+      "DEX": 2,
+      "CON": 0,
+      "INT": -2,
+      "WIS": 0,
+      "CHA": -2
+    },
+    "saving_throw_totals": {
+      "STR": 1,
+      "DEX": 2,
+      "CON": 0,
+      "INT": -2,
+      "WIS": 0,
+      "CHA": -2
+    },
+    "explicit_proficient_saves": {},
+    "skill_totals": {},
+    "speed_ft": {
+      "walk": 30
+    },
+    "initiative_modifier": 2,
+    "challenge_rating": "1"
+  },
+  "defenses": {
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "charmed",
+      "exhaustion",
+      "poisoned"
+    ]
+  },
+  "senses": {
+    "darkvision_ft": 60,
+    "passive_perception": 10
+  },
+  "languages": [
+    "Common"
+  ],
+  "traits": [],
+  "actions": [
+    {
+      "editorial_action_key": "bite",
+      "label": "咬",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 2,
+      "reach_ft": 5,
+      "ranged_ft": null,
+      "target": "one creature",
+      "damage_parts": [
+        {
+          "dice": "2d6+2",
+          "damage_type": "piercing"
+        }
+      ],
+      "sequence": [
+        "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+      ],
+      "on_miss": "no base damage or hit rider"
+    },
+    {
+      "editorial_action_key": "claw",
+      "label": "爪",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 4,
+      "reach_ft": 5,
+      "ranged_ft": null,
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "2d4+2",
+          "damage_type": "slashing"
+        }
+      ],
+      "sequence": [
+        "命中先slashing伤害，再若目标是非elf且非undead的creature则CON DC10",
+        "失败paralyzed1分钟；本人turn_end重试CON DC10成功仅结束此来源，最长1分钟按10turns/时钟",
+        "elf与undead是来源明确的类别豁免，不以名字字符串子串判断；half-elf不等于elf"
+      ],
+      "on_miss": "no base damage or hit rider"
+    }
+  ],
+  "bonus_actions": [],
+  "reactions": [],
+  "growth_and_recovery": [
+    "固定该冒险怪物版本，无PC职业等级、法位或总等级戏法成长；HP/已用recharge/附着/免疫24h等实例事实须持久化",
+    "普通动作/bonus/reaction预算按统一生物基础规则；未列专属reaction不等于创建无来源职业能力",
+    "每个recharge在本人真实turn_start按源掷d6一次；已满不需重掷；短/长休恢复按原书附录B，不能共享组选中就刷新"
+  ],
+  "physical_body": {
+    "status": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+    "editorial_body_profile_key": "medium_biped",
+    "not_runtime_body_protocol": true,
+    "source_fact": "来源size_category保留；下述是本软件碰撞包络，不是原书精确身高/宽度/占格，也不因creature_type自动套用",
+    "radius_u": 1500,
+    "height_u": 6000,
+    "squeezed_envelope": {
+      "radius_u": 1000,
+      "height_u": 4500
+    },
+    "source_size_category": "Medium",
+    "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+    "versioned_values_file": "templates/physical-profiles/stormwreck-body-v1.json",
+    "rationale": "来源Medium、双足形态；与Zombie同作者包络而非共用其抗免/六属性",
+    "movement_policy": "整次所选子动作同一个已钉包络；挤行每ft额外1ft、与困难地形加价相加，实际结束不得自愿重叠；改变姿态不能免费位移/恢复预算",
+    "line_and_effect_origin": "默认沿已批BQ实际body中点，未自造眼高/俯仰/斜顶Area字段；具体breath有限厚度另走作者采用",
+    "request": "11个具体作者包络及固定挤行值已经主审批准；空间例仍NOT_RUN。正式使用须可信安装pin与实际入口核验，不由此status字符串授权；源size/速度/体重与行动权限不由包络反推。"
+  },
+  "local_source_differences": [
+    "旧claw bonus+2错误，+2是Bite，Claw应+4；Claw slashing与Bite piercing不同",
+    "原书补足undead豁免、最长1分钟/每target turn_end重试，旧on_hit字段未完整写",
+    "本地claw免疫精灵规则仍保留，但按可信种族/类型身份，不靠字符串列举"
+  ],
+  "semantic_cases": [
+    {
+      "kind": "positive",
+      "given": "合法非elf非undead被claw+4命中且CON失败",
+      "when": "结算",
+      "expected": "2d4+2slashing后paralyzed，后续本人turn_end重试",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "negative",
+      "given": "elf或undead被爪命中",
+      "when": "结算",
+      "expected": "有爪伤害，无此麻痹save；不把免rider当免伤",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "attack_identity",
+      "given": "食尸鬼选择Bite",
+      "when": "命中与damage",
+      "expected": "+2、2d6+2piercing且无claw麻痹，不能把两个action拼装",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    }
+  ],
+  "execution_status": "NOT_RUN_K3_PENDING",
+  "source_refs": [
+    {
+      "source_path": "packs/stormwreck/statblocks.json",
+      "pointer": "/食尸鬼",
+      "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+      "value_fingerprint": "sha256:80872dd1cf6303fbb37448a1cc353bdc8bb7246afcd56e23566ac76c4469d724",
+      "bp_b_occurrence_id": "occ.046ae1710e89c9340e0e2dd331b86b26b84b28f7a8f425443b0c46b8ad23dc36",
+      "source_value_canonical": "{\"ac\":12,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"nearest\"},\"attack\":{\"bonus\":2,\"name\":\"爪(麻痹)\",\"weapon\":\"2d4+2\"},\"behavior\":\"无脑\",\"cr\":\"1\",\"hp\":22,\"init\":2,\"note\":\"下层甲板；命中非精灵需 DC10 体豁，否则麻痹\",\"on_hit\":{\"cond\":\"麻痹\",\"dmg_save\":false,\"exempt_race\":[\"精灵\",\"High Elf\",\"Elf\",\"Wood Elf\",\"Drow\"],\"note\":\"爪击麻痹·精灵免疫(RAW·半精灵不免)\",\"save\":\"Con:10\",\"save_ends\":true}}"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "status": "candidate_not_automatic_new_game_default",
+  "pack_relative_to_combat_rules": "data/bp_b/packs/1.0.0/e8569b116cf1cbec8d1125c1529a0bdccbc8da8c0b53e9f2b39e4eb0ee36e5a1",
+  "rules": {
+    "ruleset_id": "dnd.bg3",
+    "version": "1.0.0",
+    "variant": "normal",
+    "contract_version": "1.1.0",
+    "interpreter_version": "1.0.0",
+    "spatial_contract_version": "1.1.0",
+    "content_fingerprint": "sha256:e8569b116cf1cbec8d1125c1529a0bdccbc8da8c0b53e9f2b39e4eb0ee36e5a1"
+  },
+  "bp_a_approved_baseline": "sha256:1dad491c438b63571fa46e832e8c9abe8fe7acea445dbffd6606de66fb54de64",
+  "catalogue_fingerprint": "sha256:e2affad6bb13401d7e1b47300d5b35a0da4bd667f883f47339f4b0b794608e3d",
+  "coverage_fingerprint": "sha256:5a4e162ddc48ce984661cf00128921bbcf8d61fca35e7423dbb21d637d7f3274"
+}

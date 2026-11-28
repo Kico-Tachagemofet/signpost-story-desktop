@@ -1,0 +1,101 @@
+{
+  "schema": "style-module-manifest/1",
+  "version": "0.1.0-candidate",
+  "status": "code-complete-unverified",
+  "mode": "modular",
+  "base_file": "actor_base.md",
+  "director_prompt_file": "director_routing.md",
+  "selection": {
+    "min_blocks": 0,
+    "max_blocks": 2,
+    "unknown_id": "reject",
+    "duplicate_id": "reject",
+    "order": "director_output",
+    "exclusive_groups": {
+      "place_familiarity": ["place_arrival", "place_revisit"]
+    }
+  },
+  "scales": {
+    "moment": "一个动作、一次观察或一个局部反应",
+    "exchange": "一个完整话头或一轮有来有回的交流",
+    "scene": "同一场所内一个完整的到达、辨认或关系经验",
+    "sequence": "数个已经授权、无需新决定的连续步骤"
+  },
+  "length_bands": {
+    "brief": {
+      "hanzi_approx": [80, 220],
+      "paragraphs_approx": [1, 2],
+      "soft": true
+    },
+    "standard": {
+      "hanzi_approx": [180, 500],
+      "paragraphs_approx": [2, 4],
+      "soft": true
+    },
+    "expanded": {
+      "hanzi_approx": [400, 1000],
+      "paragraphs_approx": [3, 7],
+      "soft": true
+    }
+  },
+  "scene_blocks": [
+    {
+      "id": "place_arrival",
+      "file": "scene/place_arrival.md",
+      "exclusive_group": "place_familiarity"
+    },
+    {
+      "id": "place_revisit",
+      "file": "scene/place_revisit.md",
+      "exclusive_group": "place_familiarity"
+    },
+    {
+      "id": "anomaly_recognition",
+      "file": "scene/anomaly_recognition.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "investigation",
+      "file": "scene/investigation.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "relationship_interaction",
+      "file": "scene/relationship_interaction.md",
+      "exclusive_group": null
+    },
+    {
+      "id": "travel_transition",
+      "file": "scene/travel_transition.md",
+      "exclusive_group": null
+    }
+  ],
+  "model_adapters": [
+    {
+      "id": "gpt_positive_actor",
+      "purposes": ["beat"],
+      "model_family": "gpt",
+      "file": "adapters/actor_gpt_positive.md"
+    },
+    {
+      "id": "gpt_positive_director",
+      "purposes": ["director", "director_light"],
+      "model_family": "gpt",
+      "file": "adapters/director_gpt_positive.md"
+    }
+  ],
+  "model_matching": {
+    "model_name_regex": "^gpt(?:-|$)",
+    "case_insensitive": true,
+    "reasoning_effort_ignored": true,
+    "provider_kind_is_not_model_identity": true,
+    "unknown_alias": "no_automatic_match; explicit family mapping is not supported in this version"
+  },
+  "compatibility": {
+    "new_mode": "modular",
+    "legacy_modes_preserved": ["default", "sultan"],
+    "legacy_without_presentation": "existing prompt path unchanged",
+    "modular_without_presentation": "actor_base only",
+    "legacy_sultan_not_combined_with_modular_blocks": true
+  }
+}

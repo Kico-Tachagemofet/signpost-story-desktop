@@ -1,0 +1,31 @@
+{
+  "schema": "story-extension/1",
+  "id": "sillytavern",
+  "version": "0.2.0",
+  "name": "酒馆小剧场",
+  "host_api": 2,
+  "backend": {
+    "modules": [
+      "service/sillytavern_import.py",
+      "service/sillytavern_sqlite.py",
+      "service/sillytavern_store.py",
+      "service/sillytavern_memory.py",
+      "service/sillytavern_runtime.py",
+      "service/sillytavern_maintenance.py",
+      "service/sillytavern_routes.py"
+    ],
+    "entry": "service.sillytavern_routes:register_sillytavern_routes",
+    "maintenance": {
+      "entry": "service.sillytavern_maintenance:maintain",
+      "actions": ["status", "migrate"]
+    }
+  },
+  "electron": {
+    "entry": "electron/entry.cjs",
+    "methods": ["catalog", "chooseFile", "operate", "stSources", "stRoot"]
+  },
+  "views": [
+    { "id": "main", "label": "小剧场", "slot": "page", "entry": "ui/index.js", "css": ["ui/style.css"] }
+  ],
+  "data_roots": ["sillytavern"]
+}

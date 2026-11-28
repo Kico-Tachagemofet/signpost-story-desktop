@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54">
+  <rect x="0" y="0" width="1200" height="54" fill="#efe8d8"/>
+  <rect x="940" y="6" width="260" height="37" fill="#e4dbc8"/>
+
+  <!-- Top Hairline & Double Solid Baseline -->
+  <line x1="0" y1="6" x2="1200" y2="6" stroke="#b9ab93" stroke-width="0.75"/>
+  <line x1="0" y1="43" x2="1200" y2="43" stroke="#1a1613" stroke-width="1.85"/>
+  <line x1="68" y1="48" x2="1200" y2="48" stroke="#1a1613" stroke-width="0.75"/>
+  <line x1="940" y1="6" x2="940" y2="48" stroke="#1a1613" stroke-width="1.1"/>
+
+  <!-- Left Sunken Obsidian Seal -->
+  <rect x="0" y="4" width="68" height="46" fill="#1a1613"/>
+  <rect x="4" y="8" width="60" height="38" fill="none" stroke="#efe8d8" stroke-width="0.8" opacity="0.85"/>
+  <rect x="56" y="11" width="4" height="4" fill="#8e1b22"/>
+  <text x="32" y="33" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua','Times New Roman',Georgia,serif" font-size="17" font-weight="700" fill="#efe8d8" letter-spacing="1.5">IV</text>
+
+  <!-- Diamond Rivets -->
+  <polygon points="82,22.4 85.6,26 82,29.6 78.4,26" fill="#8e1b22"/>
+  <polygon points="940,39.2 943.8,43 940,46.8 936.2,43" fill="#1a1613"/>
+
+  <!-- Section Title & Tracked English -->
+  <text x="96" y="32.5" font-family="'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',Georgia,serif" font-size="19.5" font-weight="700" fill="#1a1613" letter-spacing="1.6">安装与首次使用</text>
+  <text x="258" y="31.5" font-family="'Palatino Linotype','Book Antiqua','Times New Roman',Georgia,serif" font-size="11" font-weight="700" fill="#7d6d56" letter-spacing="2.8">·  QUICKSTART</text>
+
+  <!-- Right Astrolabe Vernier & Compass Pin -->
+  <line x1="964" y1="43" x2="964" y2="33" stroke="#1a1613" stroke-width="1.05"/>
+  <line x1="979" y1="43" x2="979" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="994" y1="43" x2="994" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1009" y1="43" x2="1009" y2="33" stroke="#1a1613" stroke-width="1.05"/>
+  <line x1="1024" y1="43" x2="1024" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1039" y1="43" x2="1039" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1054" y1="43" x2="1054" y2="33" stroke="#1a1613" stroke-width="1.05"/>
+  <line x1="1069" y1="43" x2="1069" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1084" y1="43" x2="1084" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1099" y1="43" x2="1099" y2="33" stroke="#1a1613" stroke-width="1.05"/>
+  <line x1="1114" y1="43" x2="1114" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1129" y1="43" x2="1129" y2="38" stroke="#7d6d56" stroke-width="0.65"/>
+  <line x1="1144" y1="43" x2="1144" y2="33" stroke="#1a1613" stroke-width="1.05"/>
+  <text x="964" y="23" font-family="ui-monospace,'Cascadia Mono','Consolas',monospace" font-size="9" fill="#7d6d56" letter-spacing="1.6">LOCAL · PORTABLE</text>
+  <circle cx="1172" cy="24.5" r="10.5" fill="#efe8d8" stroke="#1a1613" stroke-width="1"/>
+  <path d="M 1160.12 16.18 A 14.5 14.5 0 0 1 1185.14 30.63" fill="none" stroke="#7d6d56" stroke-width="0.75"/>
+  <polygon points="1172,19 1173.13,23.37 1177.5,24.5 1173.13,25.63 1172,30 1170.87,25.63 1166.5,24.5 1170.87,23.37" fill="#1a1613"/>
+</svg>

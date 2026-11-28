@@ -1,0 +1,16 @@
+# requirements-dev.txt — DnD 引擎/桥 开发依赖（换机 / CI 跑桥测用）
+# 版本对齐本机 2026-06-28 已装（Python 3.13）。装：pip install -r requirements-dev.txt
+# 跑测试：powershell -File scripts/test.ps1
+fastapi==0.136.3    # dnd_bridge.py：HTTP 桥（FastAPI app + CORS + HTMLResponse）
+uvicorn==0.48.0     # dnd_bridge.py：启 ASGI 服务（main 末尾 import uvicorn）
+pydantic==2.13.4    # dnd_bridge.py：请求体模型（BaseModel）
+openpyxl==3.1.5     # 5E xlsx 库读取——工具链已备；reader 待 T-010 接（当前代码尚未 import，见 task-board T-010）
+pypdf==6.10.0      # T-054G-lite local PDF text-only map-authoring draft; no raster extraction
+httpx==0.28.1      # T-062 ElevenLabs v4 HTTP transport and independent narration translation
+socksio==1.0.0     # httpx SOCKS proxy support when ALL_PROXY=socks5://… (local Clash); without it outbound calls fail before sending
+jsonschema==4.26.0
+numpy==2.4.6
+Shapely==2.2.0
+PyMuPDF>=1.26,<2
+Pillow>=10.0
+# Optional offline OCR: rapidocr-onnxruntime>=1.3

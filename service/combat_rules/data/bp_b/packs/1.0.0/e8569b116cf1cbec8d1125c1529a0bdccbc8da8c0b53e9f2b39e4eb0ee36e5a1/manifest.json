@@ -1,0 +1,2992 @@
+{
+  "content_fingerprint": "sha256:e8569b116cf1cbec8d1125c1529a0bdccbc8da8c0b53e9f2b39e4eb0ee36e5a1",
+  "contract_version": "1.1.0",
+  "definitions": [
+    {
+      "content_fingerprint": "sha256:295962f82dce1e58b05ac1c8404fb836695a5033eb4052f9c59d829bee736250",
+      "definition_id": "action.move",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:838c38e19b61e4fbeab73ba163fa8a4b31b520aa1f5f5b9c5fd8810fdcded851",
+      "definition_id": "action.attack.weapon",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e614039ba2ad2f5448d3d11e562c09e4448d90c5ba586427f2a14311ca3ee7be",
+      "definition_id": "action.strike.weapon",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a6962e28c93a3ce92e8d9d0c22f332d998d2ae63173de6676e18645a63101cf0",
+      "definition_id": "action.attack.unarmed",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7bf29071be17802bbbf6743ccc93ce03d377ea3fbd6136c51fd230b37a87b1e2",
+      "definition_id": "action.strike.unarmed",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0d7c500d303337f0ca92a4305d47106e4f1f9133b8abfe5bbacb6a788929ccaa",
+      "definition_id": "action.attack.throw",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6232d87e59f2696f10d57dd61275a8af08f47a4a2912a9dd80a82c6ab2f05392",
+      "definition_id": "action.strike.throw",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f14f8a9cceeecfa69ba43c418303eb2d27037d7a3b4b2e9c4ffb90110fac7012",
+      "definition_id": "action.offhand",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a21ea8771bb8b7b9ad2d92372ff51a0d31de9f8bdbf19f5e1d254873c7ea1c57",
+      "definition_id": "action.dash.main",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9c33cac8ee3ee877adb3bc6d72f7460e20ba52ff71e6907b90424b1e7e382d52",
+      "definition_id": "action.dash.bonus",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8abd3fdfd49be72f7715a72c8aca2421d82a4b6ff9a8cabd5cd63614f9bad71a",
+      "definition_id": "action.disengage.main",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ff88462c6ceeac83d68113ea897bfb07883d89d71373072a9ae2001ceff60f99",
+      "definition_id": "action.disengage.bonus",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:afdc4dd8db409e29a6668afabaa073533b8ca2b91b7d847526387214fbdb8016",
+      "definition_id": "action.hide.main",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2b3a80c00db3a6ee0fcf051aaa809a19f3d47f280df07fc0b4cfb33e808f8e1f",
+      "definition_id": "action.hide.bonus",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d51819cd2fbe26b237ee4bf279405fc88e0fa5ac5ab3bd8bd2297d0807919b5f",
+      "definition_id": "action.jump",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7fd8d0a06c0013dfcd6489a087d52b14331f76d8f63883dba193528b91348eca",
+      "definition_id": "action.shove",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0b4591fe6b17ae6752fd6226a8870088e983c7dfa9cfdc274cf3031da64b9c84",
+      "definition_id": "action.item.drink",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8a2f700b3e245735e220e557821638d1573349e986c1f9638c884ff8f3690cec",
+      "definition_id": "action.item.feed",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:30217fb7580f78c77b439fa3e283834d12803fb088cd1817c1ba72b0a57e7c9d",
+      "definition_id": "action.item.scroll",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:98a1154019d22d8cd23d2c4dc54703ccccca9ff88365057cacdf5eac8bb3a434",
+      "definition_id": "action.item.coat",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5609ff3ea8464b71172f8b8257b047c8f3fa848f1ef6f8b2c573e0ae52714d08",
+      "definition_id": "action.weapon_set.switch",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f49ff84ffa7cb22e39c12ba801866f4db52a12d4622ab1245197b3f79aece2e3",
+      "definition_id": "action.equip",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:37387d6bd11b7c4c36e50bfb96e32c64571b9bad2bb684b06394709434472c47",
+      "definition_id": "action.interact.free",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4cd6a970107da0a8e25fc4a08d3b935f482d1e58abb6c0a28e6f22653a1cab8a",
+      "definition_id": "action.interact.main",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f0fdb98b2147d37b4b319f8cd8a64f9d84368bb7951c2331e787e01e3dee1dc5",
+      "definition_id": "action.help",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bf5bd9d7fbdad7c3c551154e4b8a7d755b8ddab2c33c0a48cf03d7e5fea8c4d9",
+      "definition_id": "action.search",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ade8e756e43a98bd5853c9c7038d4fb40d984ac6c80f786feb2bd644ce5774be",
+      "definition_id": "action.stand",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:57f2b700514260f320a123ae5eef4fd1c5884e4e9fdafd8a7eeef24e12f32fd9",
+      "definition_id": "action.dodge",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:91bb5c53671f74e8d21486ce5e002768d896c8555b7fe444dc068dc7b3ee166e",
+      "definition_id": "action.ready",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6a426679802dc861ad16ee86c99a9f6675616d12fcb35ef25914ca5c7348fc25",
+      "definition_id": "action.escape",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e6932f33661f9b52bf847aefa85d6229138cdb878678cd365bb4917505d7f429",
+      "definition_id": "action.grapple",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7e2e3aa8ffd94b0256bdcd174169ee38e46b2a608d6bf45d230d797e794eedd1",
+      "definition_id": "action.strike.grapple",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:464b9a40a334d4e5715ca0949fb9de11893872a850b364570e4af9c9bd7f6208",
+      "definition_id": "action.ready.respond",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6a51b2aa8d9aba54593ced6ca5fefc63ac8fc82800fbe803eb6b2f5c5095dea4",
+      "definition_id": "action.opportunity",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a374d0a7d067dfb77155029642bbc39cecff2757d7007aa223839535691477fa",
+      "definition_id": "action.cutting_words",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0a2d19402228d5b474ab004a4df0ef173331ab2d80ff46b364f245caa12e896b",
+      "definition_id": "action.action_surge",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6042d71d8c062f4fda9d075428a3328b4637ca776692b8555de7c3f663f91d6a",
+      "definition_id": "action.rage",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:665809aea42ca426537724e5b1f71993e3bd45f429a38055cdfae6c83eab5d60",
+      "definition_id": "action.rage.unlimited",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f46f95fd56938e456b9b0c37a7c4e84462900ea997e9ac01c913fc6989592828",
+      "definition_id": "action.class.cleric",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0fcb7d314eab854d03c0a2450b8bc53606a2f5d0f339e583a4a2ca437e8bc3ff",
+      "definition_id": "action.class.paladin",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a3ad4fcd6512f42d0da5ed780409cb0c1d54ec51d15ae0198801acf384d91cbb",
+      "definition_id": "action.class.monk",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0c83704a43fc87c519608b8097f8ae68c534c2908e157ee4cf36f3ab5bd28b30",
+      "definition_id": "action.class.druid",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2129c7ffc78559b95c2390c23aad49f066011aece530b8192bac9664834121be",
+      "definition_id": "action.end_turn",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d46c43f91bb9cc1b7b600cb8a217432ebf0aa9f26fc943f3733e1564efa8b7b1",
+      "definition_id": "action.attack.weapon.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ddc575ae7e26dd91b8f55876ae3e03321c5815260878810630bfb7e63ad402de",
+      "definition_id": "action.strike.weapon.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fa9a651622e9703c2011ea4bfe820134a654d238730f12309cb372227360e9d4",
+      "definition_id": "action.attack.unarmed.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b9874c68515b876a515dc47546a7c2597e659cc9525495dc6838474af1636b4f",
+      "definition_id": "action.strike.unarmed.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:90069a3ed9d6eef428cd77c1dc97b24005255c1d734af03ca2bda6fd1837eb2c",
+      "definition_id": "action.attack.throw.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5a1f3af1b17fcc01bed4cabb06bd33affa2e39dd28b947d942415332caafee43",
+      "definition_id": "action.strike.throw.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c1a359cb7009569d9db2074694479ec2f996780e1352049579e36eae70e67c47",
+      "definition_id": "action.offhand.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1ad820c528096b0b36ed97bcd645174f750e6c46e6b0e730729789da1e861611",
+      "definition_id": "action.opportunity.jiaobei",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1bd7098de025c531abec514b994452b74846159fd16588ad4392992b2d10fa66",
+      "definition_id": "spell.90ca994e3bbebaaca2cfef59",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:031b9101992fc7449865fcb603320423a1f24032739cd82f99c7a4ff1c971737",
+      "definition_id": "spell.e452f354c281dad0ed146b01",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e3bf652f126afc15e34dfcdac302d1282d5cf338ab6d3767dcc4b08f67cfecf9",
+      "definition_id": "spell.c0fdff40aefc5d04833329f0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9e0b97d674a1dfbf3b94c1ffa0cbf2591da2d905639eab15f035b6d3b451c168",
+      "definition_id": "spell.87f4908af7965151ba4bdea6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3650e874e9c2cda00fa7a278a4572818146cc9e9e8e518ac33ecf0b5341b809b",
+      "definition_id": "spell.dfd7be6109e507471fd02dd3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:941226b0e24c7323f0a4c0a8a3b8c228d77622fb61f2f2c46caba5be665d51a9",
+      "definition_id": "spell.86100bccb9376b8a112d334f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:42492640c15fdee3b7d410be12e3ca1b5ba9b0b1cca319b9e9ad2fb017468335",
+      "definition_id": "spell.a421c84a9867ee8051e74c5e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8e7be735d882771e230a9256d26ef300cafaea9024d88d5f45344e25f182e6de",
+      "definition_id": "spell.03661c848d12b33a8ec62ece",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:da6151c3a1d0a125bac571d21ac365ffbb6eda058c7054e0ebc766987ec29639",
+      "definition_id": "spell.f8aff93035cc881088d924c7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:24a3ad4b556419f9d19b11e4c36e3f5e0beb9c7fcc2105f8b7cc22dda98f73b4",
+      "definition_id": "spell.49f75602f466a8089496919e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:94e299117a33d7c33a825c8e2ed3efaf2996301986c95657a6eb116643dcad0b",
+      "definition_id": "spell.a65504d8012db4255b6884b2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b02370cb5fde5e6f9bcb3ab97203b8ff35e72e0f66c5183e19fde0273ba94d0b",
+      "definition_id": "spell.81c701ee79afd9d01a764ad3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0261fac5b3f8fa17abe61de339cced6bdcaff8183cd4cb836aaa5449fecee085",
+      "definition_id": "spell.253e4ff3cdefde20a76a4336",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:41e613f8d6d5ebea74655d1e5ebd75ba2f336a03a338a3ce227c9f65620d51e0",
+      "definition_id": "spell.086b2748b09bbb97cabdaca6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e48fa081be882c0afbc27d6af2f5d93c2dd8865ffdc63b66e79397d581d956ee",
+      "definition_id": "spell.a17191c1d03a9661413b359f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:adb361ccafcba395b1afe60eab03a8304c20bfe332bca543329f05a1ded553da",
+      "definition_id": "spell.07fd2a494954126657c495c2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:707b07bb47f11ce8f13f94f5e8c15a56c1210c838e942e1dce28b56a9633c828",
+      "definition_id": "spell.72fb05481173f7eac92033a2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:97a1abfa1840e6b7479a9ae3391eedc10ca80651d7d55fb2d80805ec94795df4",
+      "definition_id": "spell.61c7f365f76ab08a9418d108",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:88d93d35bbbd1fd3fab1f85c24f6a00ea218338c611fa0893be87f6dc8a0b4d3",
+      "definition_id": "spell.cfaf21b2407c1f59d24834ba",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:56255cb4ea41b2b3302cbb1a67ffc9d297d87a9a0ebcb4ca1b721abedce59644",
+      "definition_id": "spell.5bf874d81a02094e3a1f5ebb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3863898497462fa8223911ccd8cfe3dab1f0887e1c1288060ed36ab48ffb5ac6",
+      "definition_id": "spell.48cd30e2889ad7d29a3a44b9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d6a4d96c702565c356dc726580a923ab5c4ded5c6392434e10bc551fb9309d15",
+      "definition_id": "spell.fa91df336edbdb789576e571",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9ac2b3b6f2ce0cc5453af4c1ddfb15ec2babf3789d42aa68e18dcdf49b278e4e",
+      "definition_id": "spell.07b66fab938172c4d1149906",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:51a45f8b23bdaaafae863b0c3e743c933f98317e97859dda91cf74e7f74dbc68",
+      "definition_id": "spell.be82a387c29a792a23c56238",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9f773811e959eb8a468b94d22c90464769f65db0e1428d56d3dd11d7fcec381e",
+      "definition_id": "spell.562d79290a2599ee526d9013",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3cd0b5d21f446eff259d45182c5dd4a5baca41ab7766513251ef4700a4a0adf7",
+      "definition_id": "spell.b1d0ffff341cef9297303f5b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1acdacbd3a408261c77514746827f3a653fa68226b325d5217321b504aa42eae",
+      "definition_id": "spell.2b5b1226b986b80c024b99f1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8877a3aaa7819f7121038660c9fbf5ff4c4c2cf8f93e9ac19f3eb686ebeb9d5c",
+      "definition_id": "spell.147f9bb3225afeb3e89ef3ae",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:026da2dd3c8acdea63e537dab5184f17efdee1105083a2c606d9a65c95c8b70b",
+      "definition_id": "spell.7b5cc534654b37e8d33e89af",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:87481e6c545759fb359e7df948d1e8983fef782c2e7e55488445b9a73b8af452",
+      "definition_id": "spell.85c534c614a7ab8fef5dd83d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:335e1e289b7361243e9df3219bac0e52362d523d62940465765a4dcbfa4f0495",
+      "definition_id": "spell.148973824afe76dc4c8f4cec",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:af1475b559666ea20fe53875f6b441afe78b440ef64cb60640737f7fc9f468ba",
+      "definition_id": "spell.a887a346c018396bc209e4a3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:cd9e23d4bc8ce655702ef03b020c20161e88b41f5cf200fa76aab2882e975933",
+      "definition_id": "spell.b2f39317a9a6234a98041069",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bf8c39fc4eb1413ba01e93e42659de3485dd2243f0c9d3dcc8756f3e09803243",
+      "definition_id": "spell.8489f2a58cb294a82a70a30b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f6dba8309d4dc6402d8ab70ccb584f754e5cd3cca5f6825b6df4c6e864d4228d",
+      "definition_id": "spell.0754d9651fa8a4e3ac2e93f4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:11b2c07379ef58b2a383612dd9f1a29e25be65c26ce33d2e2d8108fd3f1ed668",
+      "definition_id": "spell.ee5e1d57fd6c4d9cb3c71494",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:47ec0bc55cb9bd462c957a89337e00742632cef493030d2a562412b523ba7024",
+      "definition_id": "spell.54359d817fd34f286d58d15f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0c93743b288c03259bc5ff7e0811378201ca7d51abe93a2536cdea553f535381",
+      "definition_id": "spell.09a91d4fd00ccbfa758ccce8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d4c4bf8046a859cb1fdd7bb25b5f8eaafa61e923b8e72bf45e38b5ef0cd9fa1c",
+      "definition_id": "spell.1f949c0f5e985aac5d0f1be1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:83a78c765b92be9253a0664520860ead833fb22596d5d061f6032c85add38660",
+      "definition_id": "spell.7268d506676b400fb29ab5a3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:69cc9844ca681ad22b745a2fcc94b25e11497d71cf622336d395311626fc289d",
+      "definition_id": "spell.d0dc60db4637fc6faa757041",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:902acc028f033ddd4fe1d87b888004c79d97aff232852b8f4d549246c6df400b",
+      "definition_id": "spell.39dca663fb47e283e26057b8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5a33d10049b7fd599b1c94639df0435aa48ddba558e449feb3bec989b1cde19c",
+      "definition_id": "spell.a1bf9a01fd32072bb6d4ee23",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:40ae1a130979067278791c8c7a36225ec51960912fec3164bdea13e04c6c7b10",
+      "definition_id": "spell.24327833b80bed74ae66167e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:53153903de3e8468cd0bdf994e60c5513442b36e91d721a9edd2909fd284d17f",
+      "definition_id": "spell.834624d40070f3b9b5df93fb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4bf8219e4f9cf121c0747659030b6d77f43daa3f30f7989cdd4596f167e4ae02",
+      "definition_id": "spell.3e4552653adccb82b6848e24",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5a4f8f27e91175c7d2620efdded52b854d87f74bbcb18acf95a59a012781023d",
+      "definition_id": "spell.8391a72ba40dd47b44eee298",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2e6d929b11fc5c06f420fcfc72ada8c9d8013aaca9dcfb6a829699d34673e930",
+      "definition_id": "spell.0df221c9a383f88311d79677",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:70e0b644d37002b9ab8944617dda734496e056b66283e647ff00d02367088235",
+      "definition_id": "spell.4f66086fe1aaee3b21d4a8a8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6570213d01b3f03bf98c210c67b7880601e530cff40ea46e09ae3ed974506bdc",
+      "definition_id": "spell.c50c1a6c79ba917777f53e44",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bde91b65f74ef06d6741dc69dce5825a988c0ef64ec4d319f2a1a9c77ef184fa",
+      "definition_id": "spell.f1334b0447e729079aa61e38",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:83df194dc49de0623203c3e33081e90f9c09d89fa4badab20822cfbc6178eac7",
+      "definition_id": "spell.9252baccdee9958a4f482faf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a5e2d01247954298e292bb509a1c6be438cd414fc74b6878279feab7dff15507",
+      "definition_id": "spell.0bd0b8f8864e1609e8d02412",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:96bf06f02d786c7f2c41b6f13441730be654b8930da0bf08147041462651194f",
+      "definition_id": "spell.b22c025b51cec2ae0432034e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:92572372a700c4d72873a1e3d7dd7e5d5eabeefd2c61652f0fb1a59d3b41f695",
+      "definition_id": "spell.581a40d288c2bb62dd05008f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b2fb50fe6848da565e4e7e4bf8b9d7f3f261c2a25a1230514e68662e72fef690",
+      "definition_id": "spell.433dfbbb61878a2ea26deca3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f49693293763455945b6996b94b386a0f164ddbe1567a85617ce3e499c603067",
+      "definition_id": "spell.8f98aeb34f489921e9143b17",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c9ac83ff12321502e46c01aef21412fc2edcbb63fefb9f677afd124f172d5801",
+      "definition_id": "spell.c651c7d347b30cac2b0bfdcc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7ab59657b46da4884beab233ade210cdd8c20f612f72fbeac9dd9e773ed9d7c0",
+      "definition_id": "spell.9f69c8eb329b8f8db56e3539",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4e622609ab86f95c328e7ab5e1664e14d3c9be3fa94919fbbadc864d5831aba0",
+      "definition_id": "spell.bb0d7eeba0b17162cffb5c05",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:93dd9704b4f26fc5c94f4ee83f8c009b614a0d2196914cdcda09fa949df8eb2c",
+      "definition_id": "spell.5742519f95b22cf840628c7a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:745b352082d93da9ace5427455534e85c79d75acbad7dba94fe1bf92a75e11ec",
+      "definition_id": "spell.383088831bbfb8f8e0447021",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8e228bb47c586c3d3879253011f0b36faa23d74ae3812fdd4980ed6ed673ed53",
+      "definition_id": "spell.ac4447606d713d142d0be365",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:26c0b247ca6e13154664507732a4d64f5879df86f6f78f6398fb29e23baf1249",
+      "definition_id": "spell.24146fa5553abdd362cd52da",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:dc16fb5bd66e3512243782d79f7cbb5894850fb5db673448da512f1b79b6a808",
+      "definition_id": "spell.37e053d48469e386d9383889",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9b4df18bcf8caf5aa039815f1284c718b771daa2a61cc2ca0a316bd8756f6acf",
+      "definition_id": "spell.28fbfaa98fdfb0d860de8005",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1ae75789a7743062f98fac64806191221db4e0a337677194e587c9243d5a00a2",
+      "definition_id": "spell.3049dee5ba76cb9b7542538c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:25924f3c3749825553fd4c99816d3c179278f0ddb707a770514eeef29ab99d52",
+      "definition_id": "spell.cfcbbb06e518840329b0a3b9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:783d4a08d381370f83d816c424dc1bc054e526882e65a957f6f8d08bb77a52f5",
+      "definition_id": "spell.665dee3f5fdc9c7b71d5bae4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7789f14d027bbd739b4e5027fedbdcde3e07d0b503148c1e4f984c1692955444",
+      "definition_id": "spell.398fec96eaab1307556e0b24",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b7ed7eb50a03a83e075903a6b065c11d6c9c95e023a26fca01b50b9318409702",
+      "definition_id": "spell.84a208120ba47a52a77efd31",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:02f018a3c921137ddf7ea0b3ddd3a8ab1d38cdb38daea1959b70d605e3aece42",
+      "definition_id": "spell.2af86904b289ae0895e4219c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bdfa4bd3c0d8a4d58cb7a140930631c4fd5cf856b6eadfa2695719bcb68201ba",
+      "definition_id": "spell.a1da7cb2c27b9824f02f2ab0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b0a7d9d54d0550aa4b5f47541647a8ac78ccd1b5547ea76b0f8118c3ed40c891",
+      "definition_id": "spell.3047da397875193397b899ac",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:cb9ffc08b57cb30ef340e27e2996906f93aafb8f26c5d605010f9672c441cf70",
+      "definition_id": "spell.a23eb8324fc3ab525fede354",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ce48780bb0b554687921664380194ac1a99c184104a8a2e3e4190558cc4463d9",
+      "definition_id": "spell.1b4cf0175ea63590990f2de5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f861cbc82d4db0a93916546a633be78e4dc97252f32e546a8a5aaa4208b7c982",
+      "definition_id": "spell.c0c434aab8de07a00b229769",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5cfc3b3e87611fc517d4036b9115b40ef69eec980f81356e3d81155f7b9f6e03",
+      "definition_id": "spell.d2a3c360bcc2201bf8024f80",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2770e82de031ba7da8e5188731f2e48485ece65d802a52acc14573aadf08a5fb",
+      "definition_id": "spell.bac71e8abe202d57d9e69745",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:28fc7b779a2ee5e02959f01e1334836059b3445b687b1e7cdaa88a96987ecfb8",
+      "definition_id": "spell.ceb7ab25643a96843692cfec",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0eee2adf80fc06b4a7f6b42183811f1a9f5087383c39b1a20580f3b151fac7f9",
+      "definition_id": "spell.ce1e1044a7ade3041f3f2faf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2bb602289b99105f3ebbea0c70247b0feb4ee8f6cfec6d66be9329a89bb61ef1",
+      "definition_id": "spell.2c9ab7d608beb6d83b51e0a2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bb9bd574b9600cd6f185c835894dc7712392931297d91a817bb4f6e13e130198",
+      "definition_id": "spell.2a103a4ea5c8a22d85aa949e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4aabba1df0d73ca4df142b95c749b1596535b747283d4d177dbe0f4523918df4",
+      "definition_id": "spell.0137a04760d7397785d5db10",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:74e36699a7f39075d3c3bd37f3bbff636b2a4b091b61a6911aae584f7640a51d",
+      "definition_id": "spell.e100ad1d12db2f432bfaf9dd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:88ccfa62dd873254c1a0ec071739f76b0603ce2035a5d89792582da2124e86dc",
+      "definition_id": "spell.1592141e6de0cf62ececf803",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d413dbead1ae3bcdbe062bb14dcbc46e65a7ca133e96c6419fc88bb14a58d47f",
+      "definition_id": "spell.f6e937e3caa7d5a63e82056e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:85b25424909d50dc986700f75528d8f7e40b4b9e6a0a6c02b9672adc8afc312a",
+      "definition_id": "spell.69f87ec2b38f53bd7aa645a0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c093974f9b09306360cb063718a8cf01444d3324404c4402ced9e1a74fd6f447",
+      "definition_id": "spell.d8ac9bc935928dc4732d7d1a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6cb29ed08f4901a4b66fb67b8cb18902e0bc0a5d524956aa7067838f07895618",
+      "definition_id": "spell.990a387fc22aa5417cbb2b2f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:aec066c6a0175fbcdecbca927dec2d98acbf2a208cd36f171f09792fa2c734cc",
+      "definition_id": "spell.20d7fe4ff532b1878107e13e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b70f6a839121168d8352988c34aceb09f7738571bbb8dee731f5d256fdbd8211",
+      "definition_id": "spell.3c698e97eddc5bf4b3d9f4e5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1695180c4af1e74a88eba26d943e1ac32416bbb094dd4a93b9945e63924e4391",
+      "definition_id": "spell.6c3ecc6517889db567e0ad42",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8612ddbb75408bffe789d6554d0fbe132dc2e62a9cfa67dd175e3a46610c2741",
+      "definition_id": "spell.a9dfd74640b4dc30f36bbdf6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:addae0873dfaf90eecb24571f4cd60190760d1170df45b6e1f7f93b663b05de9",
+      "definition_id": "spell.a2831b31ede315abf9b9e730",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d46919f114a3286233862d981a2a3feecff403e197f7e9be3c0b7a958b5fbf76",
+      "definition_id": "spell.4af210b3c62d8e5df98780db",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:aa498053405e68f465f565126e51c863c205f55118801817e66fe867a45680d2",
+      "definition_id": "spell.9c76b3f6e90e70bf37145608",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:eb6e3e62dbba1f575a296d2d540e4fcbc73b02e538d905a9e76e1df3a03ebc71",
+      "definition_id": "spell.d6405f0446373e25ad3e1b3a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b70e28955777aeccbc1bae1ffae87c56be4db0e472beea6e68e57e8bb33c294a",
+      "definition_id": "spell.cd3a1eed9cec2052d1c42aef",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9d033ded0c1247b1bbfc58e1f5d376abb0344d8ccbc8c1f870e49a6eccd7750d",
+      "definition_id": "spell.eaee021af848026bf12959ae",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:00a14b41cf6d8f707c0f3197644fdd8341fa66de300c98e6f3684fd2b3a7730d",
+      "definition_id": "spell.8d096254112b2e3eb154fbb4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e83a4ab5f31d9db3fed1f129834dc764d63c070413979f7805ff3b52d4e23462",
+      "definition_id": "spell.18a07d9b1f988ecc6ecef89e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7d2610338c466cb344bf87228b78fd23c5952d9751d58564829d78366b0fba24",
+      "definition_id": "spell.0d9ff66a1bbbb6a698ac6531",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8b08f4f6021c001d1712621569b3f5c27147030963e854cb47f3817d998bbb67",
+      "definition_id": "spell.536eff7f5145f10459169f42",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7013760626ac2bfd6c55400f04fc7f7c230a322cd92d03f1b906cf5066fbc8f3",
+      "definition_id": "spell.99eaaad0baca461563bf9f6b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:558e52f5a7669d72c4ac4e26470f35a707973d0025011191bd9863b604614372",
+      "definition_id": "spell.c5c3f0de90308b25f5a73576",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:28da3438264f25b23fe753ef44f6bdc7d615efdf4716accddae29a62bf81b287",
+      "definition_id": "spell.eb42a0cbf557e6bb142c36c3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c3abee033ec0ff97083ffbfeb9660555e8586822d07b3deaa46a2768af2ee1cb",
+      "definition_id": "spell.7ef269de453ef7b345d194d7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:65243dc8fe4fdbd217e072135943ddf3c8395023925bcd07a7c3970b15cd8a6c",
+      "definition_id": "spell.e4bc67a52c45d194ff2692cd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:beb4d9b4a618f5e2c655902d9c546d3831c37154ad90d1fc893dd0d325299694",
+      "definition_id": "spell.fcacc77ec242f1b0341cc9fc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:140af0bde849abfb51c053489a7d28f7615f409cc153f07926785f8add0f71a5",
+      "definition_id": "spell.a070eaff16c53e4a873cff9c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:983b9ccfeb63f089e3ae6644c9b4879f712a337db9013b66c091b469dc23d30e",
+      "definition_id": "spell.feca9047f21c8a27de9b07df",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9e3eb44f731dfe1a261898c4ee55a2e83f1f0ccf5a019fc19b1b63475c810c3b",
+      "definition_id": "spell.3bd948419b299eb25dce517a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0b1a169aa3d569d0e18ce5526098847983653da9e7e2f6982d6e7cb221cec89c",
+      "definition_id": "spell.3814f08965d9184ca38a92db",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2a926073a52508fa44fc43dd8190688d98cf6b5bc80b491bfee07424a071687c",
+      "definition_id": "spell.82cab9727a99065c95ed26ac",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:cf90d71adeb48191454c4c3590df44f91906fb9fc75533167f3ff859a86d3737",
+      "definition_id": "spell.cf71923e5da6bf5b9b839c07",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:21e440dabe6cc6dd8766674066e58f9bdaa365f8140f2cebe0f1887885b72572",
+      "definition_id": "spell.d6ba6a1806eb55fdc0028bb7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0dfbb40888a66f8d4ba014cb4b8dd141b4814022fbe0739cb2c2965a764ce7e5",
+      "definition_id": "spell.569071c859f97ac7c2e24940",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4cdf6fb6cbfae29d26009e147ca0e68c4a5fe786eef0b8450764986b247da405",
+      "definition_id": "spell.ed6691a6913db72de86f8986",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f78c94472af60ea6085a24b0f4bd6fb675d79c81d279c39cbf475aa86983b73a",
+      "definition_id": "spell.dfcf6552bd3623a253d32162",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:75587fc13506db72525b077ea7716ab26c553688fbf70306fb0e74d1f5cc3ebc",
+      "definition_id": "spell.a654e54fb7c1e0b6fdc15bfb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4644b48b1e1bd96618d9637ccc8a75926293bad600c0b86295a85ee3563ba516",
+      "definition_id": "spell.3dc03c49d1525072e614174d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4121f904db0cf4f2f2e32988c79e74b9425c9e76c1bb6887eacc1c311286270c",
+      "definition_id": "spell.5a4651551ea0baba80f43117",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:414d23c43a43b10999908f662fdf26714cdf4a50e64a60573c4b7ca7a4136aca",
+      "definition_id": "spell.ee0bbd7b259839b79dc54604",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:45fdb1c6d49de3717ce59167248a119a3ebc5d44633b74d12cc5661f70fe574e",
+      "definition_id": "spell.6ae1c3fcff0a37a782b1f6f8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e4ed7d53b311180ba20658a45346a2f1e59d3d7699549d0dfe7c83fab3b667d4",
+      "definition_id": "spell.30201fe1ce7eba19614381cd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c711b6a53a0eebf4900d8aa9b0a07809376d891c7a5ad2faa69c0091e125d339",
+      "definition_id": "spell.da6cbb865f226d7ee3224ebc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6410595fd11a0ec5dba537a4a99070d7fa5e954f108df0214def67f6c3368401",
+      "definition_id": "spell.4f944c81f3c16929ff0c4a2a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:501e99c6d3c76f6411f64c1a12a3597dd16c77a61fbda1e24f03d89605b9c6ef",
+      "definition_id": "spell.be537e21fbe4d5a830369fb8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ca1ce3ee3edec330514f7eff6b4697d5647e10e6e9f3c26189118e653d0daecc",
+      "definition_id": "spell.ab94426bcfe6264bc563546a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:194e570775cc7e291c4bf79f81d474faf3ed9d7b3ebaaa89d4fb9076fd8b16a8",
+      "definition_id": "spell.6fb3199f883a44031e136193",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:83667af0b401e4d8f602002a31f015d99a7e12365b63d10af869b99756491b57",
+      "definition_id": "spell.4e4d4869180769e8990a6e68",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:566dd9893e158a66566c88ded644f02516d008de8a00ed8b4e45138ff432e6dc",
+      "definition_id": "spell.17f4475933e6b71221878c1a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0a6f3e719b74fb597cd8c689fb956060e9aac1ee8a7cb825f5a56644a329bea6",
+      "definition_id": "spell.715dccba2f70fa532a6f1e14",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:349e3dd858cf2a6a33a37010e7425aeb87c437325645a685bcd1e315fe58e2bb",
+      "definition_id": "spell.91b84cb7a848f90b4820435c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:992e5498a51162c2924c612a5f4c8487b4188f95970a3e14cd5bce2a9e3185c2",
+      "definition_id": "spell.dee02e2098dab4de2dc2aedb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:955c0cdbb9d5345c201502efad7b061309b83f7441c177ec386973cd0f968ca2",
+      "definition_id": "spell.7d27a223c29cafebb0128fce",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:062a1a425eaffae6a133c9eea4a80972510e86aeac1788cd3067abefa847be93",
+      "definition_id": "spell.8d8469ef44072686a6c3424e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:236ba52204d907b5289a00388327e1539f384ac4318833aba8fdb9a883786558",
+      "definition_id": "spell.724057674a2c3878354ba048",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8f1a8034ee93374ebf0f00bd7a3fc6b9e6314a4f7ff995f8f82a4d24cb3a90e3",
+      "definition_id": "spell.f4759c0bca0d9f96a2d2d8a1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2da2e51005b22665c0d51fdfc3204dba13b46d542b5a782529ffad55c6816fb1",
+      "definition_id": "spell.a2329cf1bb0525eb8b5c80d9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2ad37e151bc186638b2849e8081a002c6416cff292f68f9c652f940099f510d7",
+      "definition_id": "spell.13e67dec19663d390136c683",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8a78fd59001e30893ea1f7e67768719c45829dd9810241ee1c22d42627787154",
+      "definition_id": "spell.598eee1057850bcae7b6b2ab",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9b96a271032b6f4424143b54684bec2a1151bd67dc8f1aff91e2f7f2c5584fca",
+      "definition_id": "spell.f6c35e709b2f18bbfab42c15",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ab57285e6d2790ad36a8a4c05b452170babf2e2770403c3d22d3021f21da1077",
+      "definition_id": "spell.8d43cdc80d7d71e456fa6319",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3007e07d5c8dda44d6bb97269da8fca3a23f918844f650377e148bde8784efa9",
+      "definition_id": "spell.514fbfce9a6efe6955110173",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1666e31a616ce70c798b1de952086510d071f413f7beed729bff31d9bd2571bf",
+      "definition_id": "spell.4ac32c6323aec67c9af3ab89",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:262a4d85685ec257104634b55353070866cd0746071e6dbff1cdab04d385bed7",
+      "definition_id": "spell.202fc9d9567e6c40c9ef5d64",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:53117c477d1433715688f2e38847252c9e816bc0e9abc5dcce8f6aca255d233c",
+      "definition_id": "spell.8030f9e22307b9fa8d5c4984",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:beb1aaff2b6c9d88d24f51c3fe44ac6cad517760a21eb1a7992f3c7cdbdadc1a",
+      "definition_id": "spell.1535760ff697a3c8a387ac29",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:84aeb88740a36e6ec90a8dc7de26e7b208a768d065c31598266c63d9a2a2517c",
+      "definition_id": "spell.97a908979680fb0e760c2828",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2923f772792a2f719e5986a734871c1192c28566792e329bf5e1d5f720f228f2",
+      "definition_id": "spell.264f8d2138d6064b0e1a65ab",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4ca33e9b24c6a37f69406b60f6bda77b16a5369a6b329f68e4db0309559c44bd",
+      "definition_id": "spell.d64c1e957d573461396a3989",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:86a74a60052593092d01efdee5c750c1c12ef24e5d5d030cebe3c000a31ca70e",
+      "definition_id": "spell.a2cb8839475fbbb2433808ad",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b930c51963fe579ba4a2722675ea858f613c7f6ec874ea72312036472a77e588",
+      "definition_id": "spell.064ec7139e5bac51e12d9d75",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0d9fa7480352af3ef5b24143e9add44f6fba7cdf3cdb59e7a96b1f8f3ef3dcd1",
+      "definition_id": "spell.8fdd666c0427c05f98c0e82a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:82e79a0bc9ec6383824de795fd12d614c17b96cbc0d23e6461f1e7d54b1978a2",
+      "definition_id": "spell.0ab3986e15795537a5e45fd5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5394f0569129309dd94e328324b92be730fdb855b0b59b48f73b8433f39e04c6",
+      "definition_id": "spell.23b9e967a14c3651d11ba4b3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bee2ce1c2fce23dc557ef049fa40f12be8a7b92e1f58a75b3a50661e56099e98",
+      "definition_id": "spell.eb3aaa2a768fb887e7a701a6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2ab4539e107845467d2b795130e75d8b01017de18f625a4b5ef32f4f209d333c",
+      "definition_id": "spell.a351f41d6f449f1198c820c2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2621aaeb44814e4596e822a8d048c09a935fe6c27d3b3292dd44ccbeacc9fade",
+      "definition_id": "spell.1452b1e181d30b8fbedb5cec",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5e58849f3be1570141d1f0c80b5302b21a0c22d7a6c7ae3f196013e9f0a03c9a",
+      "definition_id": "spell.4c884ce4560b2930b7bc6eed",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:12f2225e2f445e09f75762f96b68d2fb4d1be357c9b198b3ac821621ddf0c444",
+      "definition_id": "spell.680fb3bd2c9a000f295425f3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0de038cfc0ccad0e4ac5f5b9288b4e0a86afe578b6dd060e3dcf51bcc0657b17",
+      "definition_id": "spell.a21f10fb1c000954758dc7c8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:100f5d566fb3dded098ea83032839e324761e643bb8065a91ce8ce4de817b5cb",
+      "definition_id": "spell.87cd561ebf361f981de11d16",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a8796a14b6dc813103b60cfda66533b6feb1ac9dc6a6fa4445d78df0b2cf322e",
+      "definition_id": "spell.db6911a3b89f36c4422fbf52",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:533448d3b1b194735fe8bb2779aee7c82d172159372465e6e38f0671b87b6b17",
+      "definition_id": "spell.fd94d6f333ee492d4cf65848",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3802f0bf463e5c776f48706ec41a6c666b9905e459968b79e4d9b10337523d9c",
+      "definition_id": "spell.7c9fc94c2d146670f3adda46",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:503b149061ae7aa9d91384911e5d847681d388f8d2ebe1c82c1de08e23050a73",
+      "definition_id": "spell.13828bb0689d7f0f0f857dd9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e60941c356011ead17d42eb98e0de7052996b0d0c489feb5d02dc6bcb23541b4",
+      "definition_id": "spell.b059ac50217dce9f7454ba2c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8cc723fc847f9f26be8421b65cf8affc80ef071c8bac0125d8894ae310b54817",
+      "definition_id": "spell.0b8cac5edd24110263073bd2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b6111fa9d1ebb1c021d0831c902e48b43247890e26f14f7c082a821896154b5c",
+      "definition_id": "spell.8f1e2666d66c4ac1350f8bd2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7ec53589e1de8518102e970703a965cbb73b91e135cd2a6856e3704ba558e1dc",
+      "definition_id": "spell.5a7511fa988c7056824cf170",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:56a01326391cccc68e2c38a2e7f6d58066c916c48a21b5166cd911dc33131d41",
+      "definition_id": "spell.749aa7b4801e1a662ec4f1b6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3f01d7e7312aa5a1eb4883c804ab268e4918f4ce5f981b938c852668a84bb0cb",
+      "definition_id": "spell.c6b35c3b23925dedfeaef013",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7885c15e43924b71bf68b12df4b011635559174f24738af265a94e3a8c39cd95",
+      "definition_id": "spell.53737b3c80351b9ad4711b89",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:337432dc8a767e3520107b263443b14f0a2b785c9e0176719afa904b77b2cedb",
+      "definition_id": "spell.6ff00cbbd8df77ba0c89bce6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:42e7f718ae21e5ad1d7358e317e3dd9bb0976e367f80fede92d56317134b45c9",
+      "definition_id": "spell.aaf444c6c2eb44de64cd8262",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4e02a158445a9d46fc8419e491ddc2d0f6b771db6c4fbef8bbed1d78cf72668e",
+      "definition_id": "spell.559db4ba573133f3b1c005fe",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:21679b84f7b0aa04b882db07c07b822473a916e95ed38d19ab7ac319ac2f639f",
+      "definition_id": "spell.655937085834333c61a090f0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c8c66e20fce5d2285214983fcd3a7561231fdca654ff9c54cbee9ae62bc69c91",
+      "definition_id": "spell.3375c86e358590d8c821ccaf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4d2e20ab228f313ec1ced81ed14cb3f9dade6c1ec4378abc5655743ab1cfa965",
+      "definition_id": "spell.2a290dbbca7595a94c45a200",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f10f2255deed9c33d5ab990248e9ba1847e36955c8494fdc3cf3ba2f25f32642",
+      "definition_id": "spell.7d87f10357b9466651b61c7a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4f68d1e6dd89641f5cb379582dc9d6fccd067f2bab0285c4783f63665c3ca86f",
+      "definition_id": "spell.65b2e2c99cbd9b03e2243974",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:91b579ea5f481581e48a4befb73bb010086f5444e8796e3e936f4234fb28f7e6",
+      "definition_id": "spell.ae41d5e28b77d2b2636e5505",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:29cea5eaee0b33b283755885def0bfd2a04546f90ebe7fa7e8785904e95577a9",
+      "definition_id": "spell.a5e2ece531750cca8d11fcd0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5b20127d9b82f19b321edae188094066c97ff52e66e41382c867d1a5f2f4d286",
+      "definition_id": "spell.6df40e94ce80bf5c81bf021c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:dffc1e000b007e5d44bd4daca440661cfedf9ca0f249b850a962b2715c43a50a",
+      "definition_id": "spell.ca8990724bde6236e0c585ae",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0bf308786c5264319e032faedf590cab6b20bfabe35a46ee184cc44895ca1e00",
+      "definition_id": "spell.a5ff196f2b6d9276a929ef06",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b8d8d5998d4dded0e50692b468069aac5aed0e2e39467aea7f388cadfe492f57",
+      "definition_id": "spell.e02415d7475f234d5c8c09ef",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:167a1261e1bb97c608a17b6896ce344cde18092229256e7ab7f2c753c7f65eab",
+      "definition_id": "spell.1e5addd670dbeb798da1dcf0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:27b3f3a6d80ec8359402a662218df3fb2b8977451a4cbddb0793feccc22df97d",
+      "definition_id": "spell.1143a595ba02cf30a69b0060",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4d6b20ecb1ed56d05fc13fdcd8c9775ab02635e13672b2e25fbc04e77d5faa1a",
+      "definition_id": "spell.3fe119d0cd8275b93c755817",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b40307d49755b2553cc40924d873946ab31494a583e8cd16e8072d2cc18e02dc",
+      "definition_id": "spell.8123689ea672ae2f75a94285",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3cc002289a6d814ac9a186eea17635ca3311d8df60129fdc1fc85eec0be0c8e4",
+      "definition_id": "spell.5626768032ab9be047387b53",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3cc45d49f8743370a68781788a82a2513a1ff33ae4dcb91ffd152e7fa7e71cf8",
+      "definition_id": "spell.b24ff2f0ef61b1878745190c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:72841e59b7fdb75cd51b9772169f5a37735aab83cacc000722bdd1550b318af4",
+      "definition_id": "spell.1e96b6b9f1cf1b80f748cbaf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:92708a66784db95447cd2fee4360afbeef86932e767fa25c0eeb7afc9f5e1adb",
+      "definition_id": "spell.b913644b10286027713edbbc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:80729df93e54446a2301bd7440c34ac16e440d0c49b0eeb80ba89e10bc1cfefc",
+      "definition_id": "spell.a6c924ef1e176de9607ff868",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:169a437a1f31adce58c464557bb99b4b3f08669816593e8e7b5d7a1e4dd70ba7",
+      "definition_id": "spell.fe4fba85ca11b14edbde7080",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:687c38beb5d2bba8d866c387492b1689697388e4aaa33859b12ec4deb4466b13",
+      "definition_id": "spell.a258e28b6fd8d697c99324e9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e13635a453b8e65a8f2c3da47fe7324cdea01302c2868fdfa838435c94fce1a8",
+      "definition_id": "spell.b552b3a66bc5e157e04d9352",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4bcb4ee0beccc93b02ec7d65ce6b028d34629fe6c4693a0dd8c7717261bf17de",
+      "definition_id": "spell.1a23b42563d544ba73fa88ba",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f24d665ca5360cfcd27d1a2774faff1cc2128c5fecd1e974a4b78c708fecc753",
+      "definition_id": "spell.20e36772bea1d133e7fe26c5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:aedd637895a7be345d877e4adda17bf8923b2e5dcc0fc3b1f65f1a3df8d8db77",
+      "definition_id": "spell.3e2ad089275e9c854fc796c7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:087185703266a51fbc686f9874704fc5c131410ac569313e60ee67b951e425dc",
+      "definition_id": "spell.0c76ff90515e75dd99f6b080",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:35ec5af08ee9455cf550e1546e2ea6259a2c9c7827994065ebf37ef5ce96dfb9",
+      "definition_id": "spell.ba0c167559976705c86bdce4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1836833fe62dd37827e705b116f3a93fb90ff103f630ef168c5a968ea8b1fbb0",
+      "definition_id": "spell.928f21f942b918afd0adce06",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ac430dfa1ded8527c243ceaabaf7a296aa17963a99973e507041191fbb7f12ed",
+      "definition_id": "spell.a020ac7ac0d650cf6c59cc8a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6eb14f505299da6e13a4fc538fefe9800a60f4e8a0b72a6e08bcd7a0a866ee42",
+      "definition_id": "spell.19c7b84512a946f9dde4fd67",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c6233c96cc6cfcd4f1f40da65f8c65872c1e310390bed7f0e9a48c38d32c3b51",
+      "definition_id": "spell.7f1fcf99b77286173041da70",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:07a79cdb66a377241f6ea1c2e587282fd1d765169e2eb2012a89ea7e711ee34b",
+      "definition_id": "spell.3dcc3aad6a4f9dda32f556b1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:80b9a222b4bffaed06147cb2b7e288cdaf625f83895f29a5cbe9d852e4b9cdef",
+      "definition_id": "spell.74a5afb225e3249535d3eacc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2d007d2e4da5a8360047d8c31ae52ad92b8286843e86cd4670a19ae8f4c951ba",
+      "definition_id": "spell.9288bf9ef82e447dcd4f57d0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a14d9a9564f896ebbfebdfc7accf1501c970c2a42217daa8e35051770b00a6f7",
+      "definition_id": "spell.72f64233b6ba059b319db09a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3fccd558daf5f0eb7c56730af736e49007cb3d1abbf2041d1f6025095914734b",
+      "definition_id": "spell.8bc73bc9994731710a126df0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9f5819c07cf155f835d4feacbec58080742c0e3972c572c220007995ee5bf250",
+      "definition_id": "spell.54b7bff9c1fd1fa8a00da5f0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:440cf11638bea4746672973b139443045dacc942ee1c28d59e7d2e66136f7a3e",
+      "definition_id": "spell.4a223c9e7a6e82e807e4efe4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d49ef13f34645e9dcceaf097015ba80a7225d5f6961e46bc5aca0d8c4eb24360",
+      "definition_id": "spell.726de0bea9ffbd22b223ca4f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:eda00037c611d45ae51e5cda7f945449cd38ad48cd74167a832789ac02f5c4c9",
+      "definition_id": "spell.7f3c654d7e32d6e66c004c0f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a7fe8d71bf281d4dcc3a7d22bf6dc96223093ef376c4bcae5c5a2de0a2518c17",
+      "definition_id": "spell.5d43cfee2c33a76958f982b5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e287688c2a265da229bb8403814da6d97cc16a7e6ebed313fe02bda5bade4723",
+      "definition_id": "spell.bf95a2f00b0b6cc344be2894",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fa29d1de6d07f177b2931cd2ccd1169a2e44cd91e1e6e6c0bed655a85557f1b4",
+      "definition_id": "spell.c6df25613578613c73c767fd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:03177ddb46673d6202eda0ce599f8d1bb460187352f91154b8856dba48fa938b",
+      "definition_id": "spell.606e379ad87f811eb23658fe",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:01a85408b425e382802f5259b67bbdfba1acd4eaebe4d0e16affc434f6dca88d",
+      "definition_id": "spell.2e7cfe6aacf8d657e015251d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9ffdb9a5578990f80753b074e1e579c21557db6faabf261b67793dcbc6bb80ce",
+      "definition_id": "spell.dc699712f84f5f1754450f8f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5cad5b1e487395bc6d322c638333a26005f6e7a975ef42e6811d99dfd1a03142",
+      "definition_id": "spell.8f5f8fc78d969d1107f813bf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d14b230a094f9b741d3735a4119cecd5f1460834ba96bdac36e1508b02c61fa5",
+      "definition_id": "spell.6624b199b9a7216298d39ddd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f71d52a10e07406c0da7949d631882496d7e06ca079fd65ba56c6b8ad0900d1a",
+      "definition_id": "spell.82b0acf0fcfe6f0b6ee707e6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f2400bda8ee6d3eda9fc70554d2a6dc3e796998db71a47031b6705559cad5a84",
+      "definition_id": "spell.74711bff8b82c63cce308827",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c338b553b2de435e1f4df994ed97a6490c00811bdba04be0338624a95bbfcafe",
+      "definition_id": "spell.95bc893386893ac0d1784d21",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:60c4ef4fc286442bb9568c8dd30b80829e29335d4a93b1cf4f55ad32d7b5fc1f",
+      "definition_id": "spell.3826b5e62d3e538f02695a35",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f3e9f89c365bf0f214abc8534109cd3120bd254d98e0c99493561d242af40cfa",
+      "definition_id": "spell.0e819dd3b20685c76279d02e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c0a563051b0c8dc29222839bcee7cc83f587b1021a621d97020384dda9d4949b",
+      "definition_id": "spell.b7466532de0d881f164e7d9f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b6dd3f1c32bc85fba47b3a5695cf07f0aaabc5c4b75383dbe73f343108366e22",
+      "definition_id": "spell.13aafcb7468a8642d5e960d5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:063d662cde624267a68f7a1e69d61cf4546c3a25cd57f52e8f1f9b63b8b75e6d",
+      "definition_id": "spell.a23acef01847127272441736",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4225dbfe1826e0c83aa001587e441d8dbf28c7b99f5a83e14a5e89fe8d0aca1a",
+      "definition_id": "spell.6d6b071222e578498d4d035d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4fccd603c08d5b5df5cc2a75cb2ef9e721e1c5d83fb48eb30db9befb9793b28c",
+      "definition_id": "spell.37cfc1ec386792331b66d341",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:62c723c1d90eacb9d5a5553f45100238cb4c7909538baadafedffdcf9eb17eed",
+      "definition_id": "spell.911ce05bad7ab05688b4271a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:07890e3be82b499f1c06af18fb1701459a1784cc754ae0b706ce8094342af7db",
+      "definition_id": "spell.8c1fcab78d1bb71bb6df4e12",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2239f0620a51508b468d18211b11a2e51110f7a143606f3c7abb8e88b583ca45",
+      "definition_id": "spell.63493680d92120b29631d117",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d003905de6f34111a2c58e73b2b272d17c3db74ab05f0ddec7bde47d870349d3",
+      "definition_id": "spell.0c1b19ed2c4fcd06d0181ad6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c6a858e1c18fd8d2a8105755df784a8e6f725918dee07074d4b04dfe5274d169",
+      "definition_id": "spell.8ba4cb57f253a50bdc49fdcc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a8f2b7ebbc17869092ef33c14ae0eddc5855f8a92241e8876cb559dd4cfd838e",
+      "definition_id": "spell.5a69d55441b3e1db8a2e4e9f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5fc36781f6efac5db3c5d5a3dd799765435200eca84c6e61a01687416105b3d5",
+      "definition_id": "spell.b9edef086b62cd421952fb8b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:31ca3d5441375122492832d222ecb4cc320fdf5cf471e8edaa0315f3607c6d8c",
+      "definition_id": "spell.a3a3ffcf98c92b774a4c64cc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5628216ad095871eba13cec0e546e274ae300cd5bf2871560dff17f8d9144950",
+      "definition_id": "spell.7d41851b11acd271fe147f8f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:68b5d1d41452790d0566c59498338779dc8a2cefe33e5c99b2a947a9c66ca9e1",
+      "definition_id": "spell.dc369ea39db3c25c2c2c4389",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:506a6e5bf43b98a3c653d89ade38ec066d198029932479099b2eb3a79d0041ef",
+      "definition_id": "spell.1abe93b7dd7e8d4ae89e7b5e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:50c21a396803d1f3f7f93cdf087fa31423817cdee29e327b57907c14ef5997fd",
+      "definition_id": "spell.36d8fe6d995427f4c1170b64",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:83f1c2f775a734816afd1bf1509c9996350be22529084ec212b968583b5fc98f",
+      "definition_id": "spell.6bafc1e8c9b2856cea1e1ec8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:796f1b7d408ffdb7b5e01073980cf752a1dd6d828479f028d6ddcf5b754f8d5d",
+      "definition_id": "spell.ea6342139e6df830c85b5073",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:05a445518da8ecdf4f413584bbedb9f109f581bd8dd934f53491c3d00a841a66",
+      "definition_id": "spell.92892aee38ed368aea03e134",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:117ac0422265e49b2b5527d611af176a557f18d2f8a4fa5be9a6c3efefa07def",
+      "definition_id": "spell.8c1df97f72d4a13bec58da37",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9020cc464be6800a8a252a4d8131b3b68b1d8b5ef5de44772150885bd14ceebe",
+      "definition_id": "spell.81bba9a8bdb147f055d8ae5d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:75fabdaf4c033bc832e8221d4fa4f062f66ef8f9142081e547f2d8855e94b76b",
+      "definition_id": "spell.4caa3d9fc88629c6cf8a9bd3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8cf7e02bf07186020f5d3df93576798269c62c806f7698e6a6651af387fd4556",
+      "definition_id": "spell.f5cda26b6f5564843600c492",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d0295f78b93e0942d79dd41e38988084e91eadf30072c598e3fee1057f851c7a",
+      "definition_id": "spell.01b29f15a83d397d98ed7ec3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ed3cdf8ebe31a148b20ae9258493f5de8a401484dbc32da0576da5b31e9acdee",
+      "definition_id": "spell.4e573d87b9defff34d8c5901",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:341485e9451854c9eef472bdfb99c59c4eed69dcf04a3b0852c0dfbcb9c56c1e",
+      "definition_id": "spell.546e46ff81ba0d0a5a97de1e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2ed98f09652c0fc075c7f104e41b7d8f9436aa4e592e3d88e3a8ec78c24c6868",
+      "definition_id": "spell.fca090c8f474a8bd7ee1a1e7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d26a64a7d58455cda46c2c948ea3de22493ea2fac2ff9b1ddf38f2ded590d739",
+      "definition_id": "spell.d795d4c08d2a927ab8150b45",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1a6c0eee8f51a61c7d0289161651c25843756c81440ce0c0219b277d2f2a1639",
+      "definition_id": "spell.a2f92c5e62e6cac38efc2623",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:46cc0073c33ce05efcd512235622fd9a0ec4e3be05818f6a705a5156c65cf7f7",
+      "definition_id": "spell.5679ed552e42c7720a7103d9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:195550f346269672ab87cba6fc7db7cd4c75cc01dd50daa208e423474354137d",
+      "definition_id": "spell.4eed7d0a91d6ceb40d5648a3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:755c1c925efdfb19938f6a34da89a4040f834454d1b1c504996a830e5cbe8cff",
+      "definition_id": "spell.eaa7f29cac8c442b1b616db8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:46a3862d95a484e5529f3a4022655796ede1ac6cb40ed677899310e0758d38bb",
+      "definition_id": "spell.c0e10fcd49d66a989112b47b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7a81f6b6adddd4b3b968c25bc0d83107bcbee37c68f309e0647dfa60cd77710e",
+      "definition_id": "spell.07fa3f9866b892db223d7505",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:89510c09b37ea12dd482a1c65d038a046d7245aee53fdc3d8813e6134b3ac320",
+      "definition_id": "spell.7a67e79463a19da8c4d9e64d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c45d4abab1bbffc6784c0e3182f8cb909851d7ac8c735c660704cb38126d3ecf",
+      "definition_id": "spell.91ced342b89f4f1623de151a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3e2cafdd96967a82e01328ae801859e761c6f2ea6b1376df0e56cc740ad1ba80",
+      "definition_id": "spell.19f76b81fe7d455013c84d0e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fde70ddd2975d43f0f9549040ddd14468b531e94d70036462f52f53d81341b52",
+      "definition_id": "spell.201a21226341e5f5a0cefba1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2cb46e232146c75c3501950f96b7d05bfb37d54d6790b2ab83fd36dd598cc48b",
+      "definition_id": "spell.80c8f577ebbc3886a096e179",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:482fd1835bab6c81ecd8f4e159c3049e9bfb7f136bd1626ed43cf67b5b118a8a",
+      "definition_id": "spell.5f929efb838ce55359a2d2dc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:49de363702d614e8d2427f9668e66a23bd242c7b9b38a083232b82dc3c40428f",
+      "definition_id": "spell.52f074de747206179b91b78f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:dc3f520bd464d2d90862b6c686d3d4e0c1a30d24912ab4e44182528dfd1db322",
+      "definition_id": "spell.0b4962ede88bf8d12ec5a5f7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8a3cc003beebf9e8bc3b03cf2a65241e8296eafdcee6af43d446fa3ee33b864d",
+      "definition_id": "spell.12db490586147f9294179c04",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2558ee91619d7aea073b28ffedc9094104f889e96748740cd18b425b7d7aaf19",
+      "definition_id": "spell.cb3f85e1b879912e16907e88",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3f98a6347212fb722ce7b834660ef6295b6bab42a7e018b003e2ca068ca5898b",
+      "definition_id": "spell.22ae3359f969ef38e437cfd8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c92559d176348ae4ca48af97847ad7b09de5e7304365bdb2d84ccdead5735733",
+      "definition_id": "spell.80eadfb2e971fbf8edb5c8f1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8e18fd72942bc59982841d39dfd091b98337fee09eb942aa1d03e1251ec39c64",
+      "definition_id": "spell.dce23a009a2d30e872a0d13f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e0bd8e79ac0ff36529b7db4605a6fa09ff1b7be8ed30f3e8ce1a2a214c131a84",
+      "definition_id": "spell.a89b9102946d3304632fca85",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9b85cbea1b35dbefee69cfa35b056d53b5da1eb1585cb1daa9196e697e84f496",
+      "definition_id": "spell.6d0f4b45c92b1abf5cbb8d0e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fe75e28693e7e83cf47bc198be7869baf6e53a9248b226c35bfda5da78c0f86e",
+      "definition_id": "spell.6cd8049754f5e774168470ea",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:618b055303d1cf7c59790761abcffaeee173da5193e2b0c9a5f8f7e24046dc25",
+      "definition_id": "spell.73a4559f978fc77069d6e452",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e783b7896b690244e782de18d5740672b5b815148da28f8e563bbac30b955373",
+      "definition_id": "spell.664db42f4230d673291f75ba",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e91705a90775ad4fd495e03d2d11f1a18da333031c8bf5aaa9c6eea40f4deebe",
+      "definition_id": "spell.8dc5d04fbc102a7400f6c0a1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:488ff636a6024019e7130370c814932c1b8ef40deeda52b535af9a06fc223e7e",
+      "definition_id": "spell.c94d112d4a3dc19ac0cc210b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:57307e0eff2647620268843b555fd4f3ae4506ee3f85bb60b8af72352d8b3217",
+      "definition_id": "spell.0f4003210b37244c8f6b9edc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2a5cc84c86b6a26aed2038afcd1caf1df7875c9dc7466f80409b6687da18a6f0",
+      "definition_id": "spell.3e3fdd7bf5f1d95c299ea021",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a0f76469b16cd798f1d6e91f92c88cbab419d5d222faf40155db9e601aaa0680",
+      "definition_id": "spell.32fde95cb1de996e24543b52",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c17804ab8e33223925caebd6e4766cdfa92f302ee38850029dabaeaaff4a0daa",
+      "definition_id": "spell.fffd43dbd97e159bde9b5bc0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:206619d901082ef2a6b9733078a5840961416580bf07a84a5cf959f5c7731678",
+      "definition_id": "spell.3b170007dc971291af818ecf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f8e27210c981bcb80ebd91dffdd2d2bdc4b7f7e140db0498765ea9d358ec3922",
+      "definition_id": "spell.067a319f0123fc7d28fd4cfd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4d375dc49aa614f401f334a98240ed70093818abb7f1c5b7421dbf5a94f3bbfa",
+      "definition_id": "spell.e9acdd57a2b8ce402cea70ed",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bf55dfbc1735058cc4fbb9b4be77109d8ebdee814671da70c9b53c2026b5459e",
+      "definition_id": "spell.b683e4d0e0049c33e95eafac",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2d71d9202c59c2c571528a5f820792113aa7a6241d859d5cbc75b81378e4fa0c",
+      "definition_id": "spell.14f47fea8d1f1fb5e89bf48e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b88760b3274e50bc244ce5f003cf96394141eb08af7bfe4263a58d20f0ebbbe5",
+      "definition_id": "spell.64bff27729a9740359c3cd83",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bf9b33fab823fcebf3bd6077f780b9a90c023589f37dc7249c5e77ca3dfb2b6d",
+      "definition_id": "spell.4c4ee94a1ba6f47690302b6d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c37c3d05cf18d32720a56762ae4448af4c1c37d046f22afddb875434389035a4",
+      "definition_id": "spell.9ad5b53e47eceb7be6683133",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:42f717b51faa86d638a4c4a6ee30fd451d740c7a355b8c1dc66cfbb31db33712",
+      "definition_id": "spell.649aaf2b89993790f43d58f8",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:be71201d18629c757e6fb570a5e4014247d2639c3e19e649865e57f34ed18504",
+      "definition_id": "spell.6f7bbb6c82c19e11e38876c1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5344c32215f7bf4ad62f220083113abb54eaf71e30557b161621f7a297d51769",
+      "definition_id": "spell.ff44fe679423371210b9cc55",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d85f6ea0d744f49396fe889bc5503ac1756ee4d3d4e3ebef2764acf750ce9c57",
+      "definition_id": "spell.6328790427f47191fc8e4f40",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0ff2cd22dd0bf2d8e23fbc9f56e1af0b8669b6d98615383ef5121d2759ec2713",
+      "definition_id": "spell.fe62046647c7be11df82f43a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:96d4646ff7a9ca52e6296840a18ec599bce2e345296dc9b96564f86b065bb2c6",
+      "definition_id": "spell.5fc3ab60b55812451a65c811",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:999e6983d584ac6bd405ef4de2d5ee02e716a413a03493364e2595db63dd9981",
+      "definition_id": "spell.b0144ca089bf74473d5e5b82",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1278c884a509171fafd11f7b2efa93b24137b06eec3b5b33722455da8aa7f22c",
+      "definition_id": "spell.3a91cd8668dcd28ea747364d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:05937bb7ba7f0900f569c10e925e70b7e2c3f8415286e97f7ce1a35d071c566d",
+      "definition_id": "spell.6da2d7cbbf7488a7dee6d781",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:42bf93b52795306622e3fab1904bfaf08e5ff5a6235a65acd3e19d97770bbc16",
+      "definition_id": "spell.d592ba837a9947c41e23a5ce",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:09631bc0a1b2a3f46c1c26b9c410c63c8d97c83b0da13a1acff914b579758f04",
+      "definition_id": "spell.325572dbaf02d9f626509b7e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ac9a9f3b62cd026cd5ca2844ed42e1288d188d108554200cd1b31e669b54f4a0",
+      "definition_id": "spell.4fcac06e36c8961589e1b6d5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:02cceb65c3ea2d1f79394da6c3dd31bad6f3c51b535cb74e287337d5a860df4e",
+      "definition_id": "spell.7ef8b7dfeefc44109b10550d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d1f7464db5a616267fab08f10139a39106a2968304a9f5ee582e00ca9116cfbd",
+      "definition_id": "spell.f51bb88ca5e168d0a6a18229",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:120e62bcba4693d23ae80b2311402979782f69deeb69acf781234096d9f739c2",
+      "definition_id": "spell.f27fd0cb060848a027ae51e6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2ca9441d7349bad537513df015b019e8ba8589a8010d0d515bbb2ed69c61fa8c",
+      "definition_id": "spell.303ded0e5c9410d72a7af7c2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:395466c895fdf335dbe04e228585c02723716d1b3d97a3d5d092ddec6c857e67",
+      "definition_id": "spell.d8b6f088dd68ea9126cc18b5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:040169b7b17c35cbc2faeffa76ddb8933bcb1eaa07412e548355371c8395648f",
+      "definition_id": "spell.f8fd91de23182024980d9e62",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a8bf1b9d70c4bc544c296a11978d66af19dca915398be2bba54a3f87518d9da9",
+      "definition_id": "spell.925f9027d98dd81ab63a4d7d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0cf780e2ca552e6018250a9847779cc69799063b4aac75802560e852945c837f",
+      "definition_id": "spell.a274fc709a0d3ea7e1d885ec",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:197cc7feaf0a4145bd9a371590f828814f42c3a6d925db640c3e2be327ddc27d",
+      "definition_id": "spell.8d0bf15d921569078220c3ff",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:00b89892273dfde247a8e558455990a3ce3929fffd49fe5206653fb64cf8542e",
+      "definition_id": "spell.0816d28e31ab31fdac57a7bf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d025fd24fb473a32b72a14c2bf9637dc903211e8a200d465f21c6f3dae7c8d4d",
+      "definition_id": "spell.933a467c43bf6a4580af0a6e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0bff4da97c5a6b258a00364f683539bcfb20bb878da760ceddf7b11d9dc57873",
+      "definition_id": "spell.e554a5d4c2546f48d6545426",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:27bb1d435bb3aa79fdf677443ca11c8c8edd5aec1786cbfb6a2fef766cc63bfe",
+      "definition_id": "spell.0df7ce1ceebbc7d0f26205b3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:dae07963bc9f918a8b22f2533e378f54c8933fd6f7cc6c16aef38c977f894857",
+      "definition_id": "spell.8e2abab6ea7c72ed89205735",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b2b5f117f317fab25edbe0cdf0fc7909adc87f39215e04bd4f47b18fdd5969f4",
+      "definition_id": "spell.3c380a3247a7f323321fb267",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d5d656377ea229b979b562a8b4b479312c0661481b6569f8a832317b53e03031",
+      "definition_id": "spell.17f2e8d620fb0f8a6a70b709",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7d08b6a8e8a97179670c1b0f79b17b0bc3cf9b78608a64582d562194e6c7b1ff",
+      "definition_id": "spell.f482aabb3760866ed0205444",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b21db226dfc05283bdb02a6ed86931c42cff2dc4d52c2a1a5382db731e955727",
+      "definition_id": "spell.4dafbc74a3b3fdd6ce91b12c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ca63d8f997b17929f97ec56fc1cb335266a5a730c62eed66bc725d963bd5064e",
+      "definition_id": "spell.3b5ab04f0ee3d364a9e62cf3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:23548bae72473ea120e9ec946c3b740aeb58f0fb0d13d879d059fc24e75bc3af",
+      "definition_id": "spell.4596e6db0893a6f11460c49a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0566912ac23a9083cce702443ed7893bd7fb17c9f87da228f853efa062993940",
+      "definition_id": "spell.9fc917de394e56fd39b3d6a0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:459635036b70205c03edc7d665861c1547b60097ab600c71fab6dd2ebce03257",
+      "definition_id": "spell.8e397b5c9136c4746832e90f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ba3d024436d966476bc55dce544c83e60e3079c3511adcc62de2f962b8d7cc6c",
+      "definition_id": "spell.4e98f85eeee37a402c2f23e1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1970a7dd8781f76456aacb24edb128998ff3b3cb9e656ec59e8121ea50c839ca",
+      "definition_id": "spell.d791966b619d8171c095ea3c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0b808065c5db0141f003789039945fdc123b14cfec4de076d9698a0b56daaa84",
+      "definition_id": "spell.6ce92857e7e9224783cc1b44",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0fad49dc42a9fbe913a587c89bdaa590f9ac37801de96bc54ac7a9f34f75592f",
+      "definition_id": "spell.6b2b065d39e937a5fe8647ea",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:94d768182062b8799773d31753d85b2173daa1b23db30a411a805a5de0fe5906",
+      "definition_id": "spell.746fa97d2d185cf1a173fc4b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5b7982ba38d3b983caebd38b7bd7e1aaaadc4b04448cb225b487d77679fc2324",
+      "definition_id": "spell.878c3795604e2ced7f5bddd0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c6f886d9b3dd9e05bd15f18f53bfc320162525ff71954e780b839aeb0ae7a21f",
+      "definition_id": "spell.0fb9807152ea68f835aa2ea9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9237d8a10d4cb38b08d440a2d04f2691f02fa2d24f2a2d15720bd64b83fcdf69",
+      "definition_id": "spell.c65c984f36bfb3aa72400640",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4094cc9876374a48c3c302d6be4f3631d29f05d64f0f658534528002c1a4b4b8",
+      "definition_id": "spell.f4893d710cd43277738834d5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:87bdf384b182efa2d5c71da118706e85d08cea77c8bc8392325b888ae1d53775",
+      "definition_id": "spell.1f5b6758d986a7366b6dabd1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:689f1e3bc739e60796bf314a028a1ec26776563eb2c948421739c360aa170735",
+      "definition_id": "spell.180c251a993adc2f3446d627",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ea817c9c4b5c3cbc4fbfffa0ca96b9b29b247bb361db2a97679292a22d502ba7",
+      "definition_id": "spell.55f2bc4f325aadcc62e9b29e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e489aefad8d1b53fa8713feb4088a2c4cb7f84580618716fb30fbd90159b7978",
+      "definition_id": "spell.534953c8197bd585e97eec89",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c4d6968465d2cbcf2bd27c01d6cc8903416a31425ccfabaf838ef1e6c18f2784",
+      "definition_id": "spell.ed12e3656df5f4a56be3b9fa",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f99b1f05e20d2b7c0ea38fa2133b2f980670760f0b872670aed688231a13257a",
+      "definition_id": "spell.5fcbc4ecf87378faf2bfb358",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a089b63817ed485647e3becbb622fec12f14474405800401509b7564410aaf6f",
+      "definition_id": "spell.068d82124c286e8fc6e74381",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ba9a0d5dca1a04b9ea10b565226da55a1f7c853f4044b1431b16804b4f85eea1",
+      "definition_id": "spell.1cc04cb2b56ba7fd7b157feb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ef513197091e4128217feb6cf8dbcd2a7298e8cd2af2e7015c40822ceeea01d7",
+      "definition_id": "spell.1df8aac346fdc052eb224bca",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6dbd61afa1501a10dbccaf21c121a7df2fc79370277a20a523e3024bc452d7d0",
+      "definition_id": "spell.1951cfd4cfcb1834b757c810",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d70221c5f9eea21cea18b5a91092d87e486bd07f77c8371b980eb95b23324e33",
+      "definition_id": "spell.50265cb53920d29055535919",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:32a15bd5c7f7af0a38c896e5128e9d6066f7f30467311afcd64d4fb864e16005",
+      "definition_id": "spell.b30de4c0855e8c4562ab0bb7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9a07417aa0cfd91087cf579d7bf5784c013bfb734b36ceb7d04cdb3a6ec73589",
+      "definition_id": "spell.8d6430aae16e770f93f73072",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7d89b21387aaa655d8d4eda4749a88f4f3d858d46b1a0917ae70cbc12684348d",
+      "definition_id": "spell.daebeb07d10e80a0093db4bf",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:da4f1ad55dc0831b5cb15db9003b728154233c4445ae5670236b792949598295",
+      "definition_id": "spell.8615a6a625e46ce3c4095acd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c973bf0db5b034371b8b8d3bb78e11dc32b81651f660c61703d81721342515fc",
+      "definition_id": "spell.d2b41f63d34d0add7110e87c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:be3da1382dec7865f458d14f7f6574cd800a4b1a5330125ad48d3b0e8f5b31ab",
+      "definition_id": "spell.ce826e24d8349b3b197eba7f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d8982a8e41df691166ec87a673d23cea4e8907bbaa16fd5e4e6cccdda401bb72",
+      "definition_id": "spell.fda5fa0147f9b0d714082e39",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:76e5c72ae8fabac38dbc332dffe9a020e0153da99ff339afb4562e5a505e3894",
+      "definition_id": "spell.d201fcea7e7c58e203851795",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:966ec82092d20ccd9f1029d7a8a77ff3ec23a2f0bb976acdf5486692a88dcc8d",
+      "definition_id": "spell.fa9a0cedcd25e45d7384af23",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0168925bd56c5ed08b34eccadbc91d69daa08be9f30a2f8eb1992855f55f0267",
+      "definition_id": "spell.6ae1221e57c2b8cd314ec308",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fd4a4839c0c8953270d70bc6e9b14cd686644d219fb181f3ae4f47d4f9c89379",
+      "definition_id": "spell.1885e46ea0cd91fd6fc5c5ff",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a7f073e25dda672a79efbb560c1f9e71f641b15fa20bec61c21b520abea4835d",
+      "definition_id": "spell.b21d846a73c6b4dbb2949653",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a15c12f89d3208f02fde85fbf99e37b862ff10426abde6a8f8f35112d650e5f1",
+      "definition_id": "spell.fcb0926b0a48fe28c3b99955",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e33dca8a575a598da316568a643a476e4a4e9072e5dadf45743bbb3c5ec98347",
+      "definition_id": "spell.db62163e96216de880245aca",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:951432e4bba52ef16f5111bd4bbb970d8f68366bca4e31df13ba139c27a1b19f",
+      "definition_id": "spell.66796ac39b380dadce75d711",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d9d591dfafddf53367287c7a8a2335f834ad7d8ca2303b03370364dfed42a99a",
+      "definition_id": "spell.ecba386ce62baa7146e65d18",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:53dfae956e9a463f7f8a0a2bb0bbd6fc0241727b4587f01e9b310a0e03e6f241",
+      "definition_id": "spell.bb96bea1e6d2b64e1a6054bb",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3f0015b490d81aba6a2d9456ad6bfda58c054c58d7409bedafc7e03619858677",
+      "definition_id": "spell.9a2ad57c063fa68676757e5f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:40adcedfdbde6a84fd2636c6788e52a620a65a80fdf485c3009ec5f2a5533c88",
+      "definition_id": "spell.52b92f750f39e61bc9ed85be",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:028e2cacf922315fd6a5369b23901f15621e988bcfa716276ea679cd5b94c091",
+      "definition_id": "spell.a266562a814f93569c8b4ff3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0535bd3b08bc54adea65cec68b2c4a1810a229fa9753199c085e1cb0f19113cd",
+      "definition_id": "spell.0dc1fc9e0735420041f571c1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e9dad5afdd98841ba263e41ed353cf999bb96e9786763aae6e999f71bb0ecbd0",
+      "definition_id": "spell.c426221bf750ae762c773674",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:076eb3bc5b8e9f34e88f302ffd6a00311b631fce010e86fdd02c73071cfc050f",
+      "definition_id": "spell.00f222289789a91b2b14fa38",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4abaff9487a198bb2ae70ce8bc709c97830704b786d4ccaf199bec716b6844ba",
+      "definition_id": "spell.552f8bfd91b6e82ee02bfe39",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a19a2fc3386c8fb6d1577f4ac2fbd3bc94fc3f3b5303b05f70671517457d6342",
+      "definition_id": "spell.ffdb126cbbb84294665a3f08",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:3e526958a564231c4afa0dc4dcd9156ecd734dd7c86a3fcedfb6291e595ba4fd",
+      "definition_id": "spell.953b33ed938216f01f3156e7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b9f123fab4250b1af8d5b2575aeb6934c8c90c2c44192261d4367e199562dd58",
+      "definition_id": "spell.f19db214e64481e27c594589",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1f5ee0170ba3305955661f24213134508a9d6259038810ad957c716956a6d64c",
+      "definition_id": "spell.517314678b550e073b69c945",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6340736abac23036d8f9f6241fce7d633783d692ab0fc18a1aa6231df7cef816",
+      "definition_id": "spell.d54909b0c0ecd532ef2e70d9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ebf98fce763c7a612783f0ef4b46c439bb57adfbf5d1a8ac404b4e91324c4dfb",
+      "definition_id": "spell.1a5eda037d4ff2e44f5cf9bd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:565fab346d3eb40067bcfc3b9173072315f18ad65cafd21d6cf835d3c6d0f642",
+      "definition_id": "spell.dbf759bfb44b54466d650838",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:68f77cb629d74dfd64de9fa6a8c623167edbb7aeec618401cb4ea26030cde27f",
+      "definition_id": "spell.c6dc5405fbe3e118f9d4d42a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:49cce82b806839db86f38dee3ccb53927768450e9168bd0e96c3bc7e3ed19846",
+      "definition_id": "spell.817a88480397e4f10601d01d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2944420ae4dab3d7ff1a93bf1f9ce065f57b900d85e22abb82f6616a0a13b8f9",
+      "definition_id": "spell.88b6c6a7aa287063ef1b084b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c2d12b4686bfc8fb326b49c3f6fd3de90825de905ea3c32fdf6a2f8104a2bde9",
+      "definition_id": "spell.054ffb21843aebd8dd617913",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d4ae659b6a517b64894f3105a3e6fec14ba9cf526ab1fd7f733cbaee3e79911a",
+      "definition_id": "spell.b1c7e67021e6bc3d6f130df3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f59938d47b12d5bc5c6df53acee2f3a1f1c049a3eb9062731e1c0911ee396bbe",
+      "definition_id": "spell.10aeee15afac295d4f0c5d1c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9ffa1440444decfcf987d229f2fb47c9fd5d5ce96b3ae7169681730fcf8deacd",
+      "definition_id": "spell.0c29a55ae83290befd69673d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:22e223005917206fee38ebff043da47cc88af8d3cd875959ffc29ca299126459",
+      "definition_id": "spell.9c972eb2b0846b12aff66a7b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6206e01cf094a4bdd0299fec4dc5ab9f8d9ca3dce62d68fe9db846145c07a24c",
+      "definition_id": "spell.28fafba8484acba5f1dc1e74",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bb8a7b0e1c68e2d70a28fe52af35e990ff50598794b7d6352b16c71977dce910",
+      "definition_id": "spell.6ab9420a081eedcafa5a1f7c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b47954b0e92519f0a9c8fc34db8d1bc87346c791e011be2befa62d8e5c002d6e",
+      "definition_id": "spell.d974629ff11b4e425784a667",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ca58efac14fea46db083c9a7e24cb97f30ce04865c5037eaa6e64492d022abc0",
+      "definition_id": "spell.9cd416967093802b2772e892",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:778a27f7d1e00ea0e505069ce4dca4f67cd56467d8a91e4d6da1ae788ab90180",
+      "definition_id": "spell.3291e76f2a52ddfcea9bd296",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0c2fdc53d5d2bf864407f00f4e8d0fde7fa73f8d03533f0d722524c4ce8542e1",
+      "definition_id": "spell.3d5a3926b6f6b1a0a6e8cd3b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8e7d1a1d2aafe0d3cfd81586ba539106b2976ffba152966a2b597be389caf65e",
+      "definition_id": "spell.b65ed365243cccd52c74a27a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:612dc3293b0bdbe9734519422a676e467da643a3bb985b688cf09d860df66d13",
+      "definition_id": "spell.dbc7801fd7ec99415c8f66ee",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:36e77b72af21aa9b6a9cc05e815c73a229dfca0b86ee5eefa605ae6f944fed6d",
+      "definition_id": "spell.02d327ea54a1018b6767c8ae",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:74f3d547cce14a780f33f762e2de022e279f1741e2a814332143e822a6026bcb",
+      "definition_id": "spell.f349e56649b7c1c886f2e865",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b34a6c97032f83d372b9ad3584e6a013834d5462ecb937f7a0e5718d3d64468f",
+      "definition_id": "spell.b4fb07063c144a473f569927",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:402c6f4726df4cfe9a18261ff9459a0415dc6ced8f6b195daad8e44d9f701e52",
+      "definition_id": "spell.0c473cac62bc355f5856929f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:17fe255f579e23842b2ea47146b3adae5bb349e38af6043a29917a81537444c5",
+      "definition_id": "spell.53b8b90e208f7dbb57f75a27",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:eac50fce710246b6bf5b543f3493043f33d4376c4420b0500fb0f42af84c442e",
+      "definition_id": "spell.91bcab7ddd3a942f793301d5",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:47dea3be0c02a0462bb0ace0837b82b3f8b3e544408eb920cded824076ec59ea",
+      "definition_id": "spell.839717802fb37ba32540dac6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c8553099a4827318ac9c4fd41c4f5abac143e276a9894769b4a834dca7f88850",
+      "definition_id": "spell.110491973fc9051ea21d5023",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a7fdecd7302141d71bc69db0bb5ee17394dec87191ddb3f9598fe0a9d01da866",
+      "definition_id": "spell.cc6477bfd0cabc1645c696bc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b9ae2ff02066f55c3e5bfe78e7d32afa08eb2e62891be4c2fd686138ca46f400",
+      "definition_id": "spell.414532df01a4ce5b1988ae0e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f823a092a835381c5c88f0aa337f3d8581bc7392f317e4319918983bc9ecd0b5",
+      "definition_id": "spell.528d1da9f4ebc749124e2013",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:dbafb07f1b4b1563126163809209bf0b9f030d9631c498a0befd3d7b9383ca7a",
+      "definition_id": "spell.9538c903d6eaa1277c92cc7d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d53cf8177bdae8c3e52fc776c385c01391f277912d91761afaf509c25b9732f6",
+      "definition_id": "spell.531e6cc701df3255a0538fbc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:74b3b521e6e4a865a20e030f1a3e7610765c0a4ef5ebe5350544d9cf98a2e315",
+      "definition_id": "spell.cc34a964307b20905e43ff2e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:838e374edc06d670ec6867e9e66d40aeb66b08fbc9bdd99732bb6bcaa499fa2d",
+      "definition_id": "spell.69edca9b2fef4eafccf4f4f3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9f815d8ec8c4b12ccf331f8e62aae5adabec3dc831c9481616c5bbe44335e811",
+      "definition_id": "spell.48ffda2b346d95a46c8b17b9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:612f671652b256df587fd486272f772cb4483ad2ded3db3de0e4ae56ccfd0ca8",
+      "definition_id": "spell.396bb2b05287954f43cf23d2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:664432baf6e85e6b4dd205f946be3a4e219bd1b76acb99d4f295988541b6dcad",
+      "definition_id": "spell.285c1dbc31148bd1b79c9828",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:17df640ff6f53fefaa1714f05490883d3342e580fb6e357f87b37c8ae8159aff",
+      "definition_id": "spell.1166a515957ad1aa17ac7bf9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:55b8968883f2006b66766eee1c8acd0c074325cfd8e7b40e7016c3e93341dbc5",
+      "definition_id": "spell.1a4d27a2044351a0c42b589c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4315651cb59046d7c702276857b146e264f936eb1ecea1dd4918fe6a7d860a80",
+      "definition_id": "spell.89d89230809a64039083736b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4ea5fb87ea52484fdafd03fe7b05a35da26db165fd4e55d83ce3b0f4d732f394",
+      "definition_id": "spell.74c349ea7bd2d498b21ff5d6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:90b8078214afc2b9cb415062a9861a9e74b51045545dbce9ccf3d2a21f1608cc",
+      "definition_id": "spell.735b409520eb410c32e42b41",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:91b0cb9481d0e121404834c942c0e368d539eb7b0521e0862e784d931c81828f",
+      "definition_id": "spell.1fdf9fb8991b83af004b4e8c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:801fb8962acace33c8f458becc62752b08f279287d163349e3956c246b78592a",
+      "definition_id": "spell.997bb9f39d6cb57557b728c2",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6620e211acc4e9905ac2d9ac0d08525de24923a5ce83acdf6befcd98d4c178e8",
+      "definition_id": "spell.af64ec47d1029b5fecebff9b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a2bb4719f97e615ff7cc0f4a2d61cad72de5b406c6209ab91449dac93751ccf8",
+      "definition_id": "spell.bd0f75ff9727cdd1849f0698",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b2cbbd37d3d8c2756e20e55a5865200ab3e6e278816dd64aafb7108f275e2bfe",
+      "definition_id": "spell.ee0e79a3b472a01eb14dd21c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:711011ebe12b40528a11bf086422054ccecfad26eafaec05c5d44830b67362dc",
+      "definition_id": "spell.11f21e674650c401fdfdfc1c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ecc45d74b74e5fb30089feacb5fa12c17ff3405c090eb872995c216244bb1866",
+      "definition_id": "spell.97350e8eabd81b5da3e9aee7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:308f22a61a53cd2bcdfcdda721ada739ff19b2f57b9cabe6ad3ff82882d6b752",
+      "definition_id": "spell.5709723f60d9720c3aae4412",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5143077ea5a7276b0f1f688f70d8481773e6637cc106b28007874ad18c78f3af",
+      "definition_id": "spell.60032ae01f881d4399542cd3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1044c79c974cc10787d402e5537ca738fc3f4e1cc45360633af21c974c728259",
+      "definition_id": "spell.a0e92978251e32863d953bdd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:59741571ba1b4cc41b3f7f9c871e42c9078863bf3a51778acef1565d523db795",
+      "definition_id": "spell.905b5d9e327af7fd96f93357",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ddbc08a3210f98caf535dd99d93cc403f92864f228423390656df6e6853936b2",
+      "definition_id": "spell.ac18ccb3e62db7e846fd4224",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8b533046b174073b4a032b922fb5df5358ecc4965826cec322725e4be37e1c0f",
+      "definition_id": "spell.a3c3488925074218471c6879",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1c874c038b9d8f2179c95ed49dff3cd8447b5fc5ab8dbb2c2d63134d47d47db4",
+      "definition_id": "spell.07fa55303dddf3fa139a8ee4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8a07d9bed9791854904d2ca1315492b52a34af79d850c56ba30d01f7e8b40198",
+      "definition_id": "spell.38049dbab2b0a725171bc50d",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5873fb1546f701cb2ffff2b746487ff253c7f347a9321785c1528c3c96941e04",
+      "definition_id": "spell.949f31fa9d8632f0a6c16ff0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bdcffa175b5c8a085cee16ebbeab0a53aceee5c8bba01ebe3f17b08f225802ff",
+      "definition_id": "spell.715d1f0cae29904047b6a019",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:516624b4878a712bf2714819350f702730a3526964087cb2bdb87336447dc577",
+      "definition_id": "spell.1b2c1eeae1258bcfcb67e95a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7a26c0b2113e2548b7a97ad73b12381fc9caf86a77406e6b06c72f7a6360d622",
+      "definition_id": "spell.250c7fbcac7e9d9e9fe1fe18",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4fdc5bf130e4d66c65b8c272d381a5ff1bca11a6900fd057f1e98c6c1a460b22",
+      "definition_id": "spell.deb75ce90f7a921d6c016d92",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4c8e40b9169245fe543c827086f4db7e4476e8ad48cc5ff424fcce90505efe8d",
+      "definition_id": "spell.60709ab4156be480c9bfa515",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:af2feae18f1354888c509636d3a5a939f2a2b58f2b4de3afbc5b6b154a9a85bb",
+      "definition_id": "spell.bbdf4d79b4b641a22010bfba",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fb43ab27f989622c95f47a9785e9b3d72fe93c5f7ef7c2ef29aacb0e6051a8ff",
+      "definition_id": "spell.c0bb9b5d445e60533383f202",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1ffbca1633fda24b4992eb4e91ef627412731f4313828202019a03bba5f119f0",
+      "definition_id": "spell.2896a4ad305b6ee03bca4c5c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:637497c55d1a72c5453964f52d977766a93cd2e41771aad06172c911fce7e6ac",
+      "definition_id": "spell.ce28ac25c1451c8f2ff0aebd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c841bbb35e01d74e8d6252dba8cfd6e27944fe8f48d7eea8fe0d1f1ebd86e9cd",
+      "definition_id": "spell.f934ee3ff4783a946a258902",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:877bc3182378c94c6406f5c56e5754504a8b99656bb0ff5070c30a0c62743352",
+      "definition_id": "spell.2bc3381a3e6c1e2a836f1f66",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5aecd5206d75ade1fe548b055972755079143c3d4ef5908479b2a5ca138467d5",
+      "definition_id": "spell.ec4a06b74483b14d2838dafd",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:24ef9c588a7b1ee68f4ebf433d12f63414048f492280ca21b76233e932675837",
+      "definition_id": "spell.835e94be8145f9bdafd5e314",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1904b6eecf51bb6173d91ae6e0fcc42f62991f9371f55958bb4cd9cefe84a269",
+      "definition_id": "spell.e7c00f612e3b2d54fd68c71e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f06c18ab2bcc2ee3ba891596ef9a329ad8d090775b43972cb6519aedf84fb023",
+      "definition_id": "spell.d39c87f70d927794b6a4780c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7caa31cbc59253e00428ddc14707fbcd5f40ec4f67d6d198904a6c21e30cfc0e",
+      "definition_id": "spell.26a443625ff1b9a692cec08b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:06adabebc0aab8e4f34bbacef287d0052a64236ad2a886974ec7764fe61b928b",
+      "definition_id": "spell.201a0ff8cd2123ea9f2abf11",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b3249755e2a81aa225527e9d3164e80e62ea797e7bc1cb3148cb3117d73ab0e8",
+      "definition_id": "spell.74f926a93fd79074e6758250",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:506bcb581434d0e413bb1cc3e2d82625002cb886d999f473ed776a52a314d27a",
+      "definition_id": "spell.179f0f4fe46f7f4693133ad9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:54446d407e24de83be9807b53ba35556ada3b1c029d9a067bad6311bc64e1ba2",
+      "definition_id": "spell.0d19f3cc36a4f55cff112240",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:269444555804a180f730e150bce1c0f087e50f0bf4e06b3af2fe8473dffe793b",
+      "definition_id": "spell.f617b1da10ea87b5cdd675a9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:cf968215add3730eff966486295acce1df12d7f2b8844b1f0ff266421d99bb51",
+      "definition_id": "spell.d57195c455ae8c2bc95bec9f",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d3bc0344ec3f62b2b856e8c0ce46a9b8654b57149cb524d813a2972cf51867f3",
+      "definition_id": "spell.7e5bc0f3c892ceb1787fe180",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:32105ef1eca73a50d393f97b408db2d3979d8c1ebfdc1226f757ea3b09506bdf",
+      "definition_id": "spell.7f14b008c029cb0c0f795030",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bcf47c02224b0db7b64e0d13ef2bf41f0f19f02af447ca1be35cb43dd63ca44a",
+      "definition_id": "spell.43e4c92402890957e792ddb6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2a3d6626b8eb72a71500beb004221b4074fab2ee134eb04c5574431b39d5bb94",
+      "definition_id": "spell.3cb55c180fa40b478c7dae01",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:632957df8fc6b49fd5ce517f9f3d45a86ebf8a2dee9b36d3ffbac8a947386fa2",
+      "definition_id": "spell.1ec8dd0597b4a08127453000",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:2103cd3444f9e41940b39846536bb8590a8aea8545f5e8127ee2b4917365afa0",
+      "definition_id": "spell.6a3fc0fc15e6b15e229b9822",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b5b5fe0ac53d6861a66693df7c051892cad0766899bc86b2cbe867b5b45b7ce6",
+      "definition_id": "spell.1c3a2f368ef7a31c9753e6b1",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8e93ce238e762ce0834dccef90780f25891bac33327e596102e802ac6e709f0c",
+      "definition_id": "spell.8d67af81df1b02350de7333b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ac5c3b6551db10da21206af5c9ea8f596cba7c16fdcfb6fe3e8dbce32dabb2c9",
+      "definition_id": "spell.4ec5e090c5688a1c90dc1dc3",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:57f6193afc8ea9ec410862a6cf5b6cc243716c67340137395e57e04bfc5e42c0",
+      "definition_id": "spell.8b6c663950cc5a1217867216",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d5288118b39a34153bad10f0d0a0a6b64aaeaf1f06e9b1cac1445b7061874b21",
+      "definition_id": "spell.377c6f3ca535f98ff5974616",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:707cbd3daaedf6cb772aad3e410c7d4e5ac5238c7d04c2dd2fbf7090c942cabc",
+      "definition_id": "spell.ff5cda989d8a3493d97f04b0",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8c97b921c311b1e8c5ca2484ac57f320b71516818683ea4aa22dbf607786c2db",
+      "definition_id": "spell.9544bf9ddf8ecef22eab808e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:7976c6f36048a784cd9a0bfc64665ac358d1107bfa7d5d36479523312da3d724",
+      "definition_id": "spell.89d5706de35db5976f03b283",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:993accfd9ca4c50cbc59044f1f2fae806215779748a956d022756e8b9b1d9e3b",
+      "definition_id": "spell.93ddb715ae1d706d38bb745e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fbff61adf618dbe0f80cd26e7eb8e15681b5657899bee26c9896c3a78fb3f5f7",
+      "definition_id": "spell.620326a4af947671c8dd62de",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:bb159c42ffbd76ae2462a727b26937df9fd3e56ed515959ca17eebc4b0186448",
+      "definition_id": "spell.0fafe6d3d13f5dfb5b771e32",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:9fe6e1323d5f914c7e7b547d1ae77747992531db4452accbc83c19eb95739288",
+      "definition_id": "spell.b1db0a408eaabb76b94ab515",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:33f9e240008c960aecac51ca3e4e510b6d3b5c3b749b11d9d31607491eefdc01",
+      "definition_id": "spell.95887d47e6454d30bf662977",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e3b00b7b9c2cd677105b04a99965a50a6e891d3d8dc16957a8cab2ded38eae8b",
+      "definition_id": "spell.507809dd22b5297b51cdd5af",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c78aca23acd45dad4bced31469298e4380ff2461e2c5161d0ba5e66f491b280f",
+      "definition_id": "spell.446db06a3b45c103fb7a48de",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:83421bc26cc96939d4eab76d41c923f07b8eefa613488be00e34bfaa7de91f81",
+      "definition_id": "spell.6c5bd748c7a61857f6849f71",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:a08739b31d63f1e216638fdac4a9876a5e7bc870a25423d97e2c34879903911f",
+      "definition_id": "spell.fc9ff1cb6e6f5b64944cfaea",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:fb81cadd2d0f8cc994faa5101eeca6b4d8883e2b6dfb0e8c71f58483e6f21b67",
+      "definition_id": "spell.9f727c914b7eab77d41cf763",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:58633e94e83c9754fd8d58b4e04f8458fb10eafaf4877d1bb9429ee6c1bff210",
+      "definition_id": "spell.aa8925cb242c24c5d6e92307",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6ce54e305f7e99e6928c2c2152e73ab76b1af78e53d46e348397605a5dd907c5",
+      "definition_id": "spell.3c119d458e58d75e79ea2176",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b797d89c9768b906d2064a851b05c0d3485e36356de557160239cbf7bbe9861e",
+      "definition_id": "spell.8f5d92129811d10e089b8c84",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:ca69934e105591623ee6f4de0421256aad07fa03a89f2220527e4ee1220cb598",
+      "definition_id": "spell.c65801f288420c8a05783d95",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f547e0e8d0c87c9a4207a007553956ff22ece4123198983b3ee8c1abc7cf7554",
+      "definition_id": "spell.8d4312ecf8f484df669e2fbc",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:45dd6448831448d452cd3194f8cce5808572029e2b1f9520fda0077a2d17b915",
+      "definition_id": "spell.1dee141eb9e83d64836c4d16",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:427c0c4718efa8e3fa79a65b2206a4f8900c4923d5adf2f559581aaa064c88b8",
+      "definition_id": "spell.bba35388a0d38287a42d1831",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f77ddb7a2dd111e8daf59dfb7423bc1450d94cb2b2568ada846dfa7925a44076",
+      "definition_id": "spell.e7c76eec5490fe0883f34187",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:99eca87d809bfd73276ff5fe323a9300cb123b37ba077525a650440cebc87af9",
+      "definition_id": "spell.7ae141de151c8592f6488a51",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:77e9782f9a366665430da3c8262fbaa15747d1546cdd0769680a64e1b4381799",
+      "definition_id": "spell.04dc82e3dc2694be52bbfe31",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1306557cecec6e0cf3f0497b9052e572d8f325c0131465a7d7f19e5273db3c98",
+      "definition_id": "spell.44496c27201c070b056b2308",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:d730a6939b70e90117d80e80120c221a7741fc3ec9e78acc9e67bff5faeed218",
+      "definition_id": "spell.b7be4fb60c337543498ce58e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:1e8f0006cc5edf9db3a5d4e45dbed02fdee800b0d2d1f5463cede2789911d3c8",
+      "definition_id": "spell.97bac9ae3addcfe7ecfa7f9b",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:c052d5fe94ccf10ba2671cec59f1efbef1deb7fe0adeff61ec44cff3f2fe5c28",
+      "definition_id": "spell.507ee22e5d0e17f80eeaf064",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:6e282fa7965a0cfaaef3230a4428d23b0aeef869b60012fcb1425dafd22c80f4",
+      "definition_id": "spell.465fb6b5eff97ef14bf218b7",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:5da6a592de59f93129de061399af718c0e239e0c04a0288c8f30edf883e68bb8",
+      "definition_id": "spell.cb669fc51e491cb9a4fc178e",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:98a6e99241aba44e41f31207d0e596053c4836721a5461a2ba7d17f743b21559",
+      "definition_id": "spell.2b34986ddb263d48090fedc9",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0b49ac6b025d60023e921377429ff69c096a0d65d2a405c783ea915be38cd902",
+      "definition_id": "spell.6eea76f8ccc58691eee7a92c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b77fadc1799762afca477000a2915548211e998a20890bd3188931917d2ba16b",
+      "definition_id": "spell.f09c0e25604bc0a828270841",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f26298b34dc4dc4f805a68bf9e7d5978e7899768e4e39d01386774c6ee24cb83",
+      "definition_id": "spell.b11a2118afe889a79e6bd1ae",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:4735013aa5d5fb549c4c893151bb1bc2dbfc5d6cc8bc3234e17d533fec616a61",
+      "definition_id": "spell.b09b0ea934a4d84a61b97b1a",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:f2683de248e8232c77ebaa5b9e5a97a761a171f99a25e946e94cfbd481fa6ae8",
+      "definition_id": "spell.6467c313cdda791818c39c9c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:0a0443a700c6db1f95ecb87e88146bf9f9296a77142a277573bfb54c2085f4b4",
+      "definition_id": "spell.3b86432dc1d07864f1ecbd9c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8beac470321155a5b18b57d3fc66e97c849de3eb667fa21b0c7a0fca798610d2",
+      "definition_id": "spell.3e8041f6eecd4f00961f9b21",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:8bbc8ecdbdda5a6b66cf333448ddc6b3c3d428bb09e89c71de9f7c20875b273f",
+      "definition_id": "spell.5c12b76998f6f8ab5583bf2c",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:40b259e242d0bad14b2ea2eaa70780570b36fad5c3c84d707f37afa15ac86f77",
+      "definition_id": "spell.8cbcae9dd99230c00de28d37",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:b8ca14121006cb390cda46d6e5e78be83aa4d007c20f215518fc5172844eb6e7",
+      "definition_id": "spell.ae45bbf7c6eebb90c48ab7c6",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:daf8ef45178354b9df0c159276564101fbfce59d99a0f36d84c97446e8d2aeee",
+      "definition_id": "spell.2ada9c4918f7dad18ab6cdd4",
+      "definition_version": "1.0.0"
+    },
+    {
+      "content_fingerprint": "sha256:e81180006eb68be422f1f7674ecbfb60693146150873992e1c9087b4b8e6414f",
+      "definition_id": "spell.4bd89f68c988f6904324459e",
+      "definition_version": "1.0.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "artifact_id": "combat.cost_interpreter",
+      "content_fingerprint": "sha256:a6918e3b3b467a95707a3a10b7dbb70ea9e695e83c78dca1fe73e1e71e49f9ab",
+      "kind": "interpreter",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.budget",
+      "content_fingerprint": "sha256:a13c4eaec6d5743b265c1e48673fe92b351973f093c94f2f6d882cd44d45728a",
+      "kind": "resolver",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.resources",
+      "content_fingerprint": "sha256:aed88b8f96d4417de456e88827e1946b77acd55aca1fac10da66ff5ccb319fc5",
+      "kind": "interpreter",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.loader",
+      "content_fingerprint": "sha256:1b7beae971548728f6aa0a77bbcc3d9fd8c744a83a83f9f1097c40f8e932df5b",
+      "kind": "interpreter",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.schema",
+      "content_fingerprint": "sha256:40b8496b71e55234323156f377596286559602f21520c8ed744352a4c4b8ae74",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.matrix",
+      "content_fingerprint": "sha256:a26f60416df3d31b8f67fe725f2d388ff2d7ddd4f4ae3f8b9a60ecd6bb564e26",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.catalogue",
+      "content_fingerprint": "sha256:237ba4fc2a05c0170c8be332a3351227577ad75c9f3aea02e0413103b9cc58b5",
+      "kind": "interpreter",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.identity",
+      "content_fingerprint": "sha256:3c8da5f669597851ae0d51973b035a8d43f3b76a8314c980af71e8f09250de55",
+      "kind": "interpreter",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.definitions",
+      "content_fingerprint": "sha256:8c03f0548e9c85091a4a6878b5292780b1db6dbb8c813a0090b351856d072edf",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.policies",
+      "content_fingerprint": "sha256:ab550e85529f5b157ce7c3753f5a12b9f12a02c8506d322203a39371f2a10c70",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_b.rules",
+      "content_fingerprint": "sha256:f592e6af36f75958768b1496f2cc2e781b78b453d9b175e23ac45787c589cf32",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.bp_a.identity",
+      "content_fingerprint": "sha256:62cd54c7c5178b3a5822352391ae6d78df16d51e63b6db58695b677ef527f2a5",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.classes5e",
+      "content_fingerprint": "sha256:8d143d56db8b8ce1e080faa5c5b0dfdbb1c5b0ddbbc1f00da776e28b5e2ed7df",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.spells5e",
+      "content_fingerprint": "sha256:a25a7d231a962eb5e95bdb74c8855a9c8892197a26b3af9917af920b11e19c12",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.races5e",
+      "content_fingerprint": "sha256:775e4985fcffd5a9fc441cdba908bd0e90ae62a91b0ca48b5d4a61e462c32681",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.backgrounds5e",
+      "content_fingerprint": "sha256:6442789b3cd149c95a0093c6b17dd0df8fded9d52eb7b18d797f1e0de0136282",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.feats5e",
+      "content_fingerprint": "sha256:9c8cfee55117f887d300f0f0ba4b329b13dd0fbdb403317e8620d6818f54309d",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.equipment5e",
+      "content_fingerprint": "sha256:0cf3542c6c52d3afc67f16d5ec43eb9c529d44b38f1caa6595c30bc4c3c9c83f",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.packs.stormwreck.statblocks",
+      "content_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.packs.stormwreck.spatial",
+      "content_fingerprint": "sha256:9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.packs.stormwreck.encounters",
+      "content_fingerprint": "sha256:dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    },
+    {
+      "artifact_id": "combat.source.packs.stormwreck.map",
+      "content_fingerprint": "sha256:1d446f7cd2db96b06b1c4c9df0b0f226774804a30c7a1495689b4beeb5e77ad4",
+      "kind": "rule_data",
+      "version": "1.0.0"
+    }
+  ],
+  "effects": [
+    {
+      "effect_id": "budget.dash",
+      "implementation_fingerprint": "sha256:a13c4eaec6d5743b265c1e48673fe92b351973f093c94f2f6d882cd44d45728a",
+      "resolver_id": "budget.dash.v1",
+      "resolver_version": "1.0.0"
+    },
+    {
+      "effect_id": "budget.action_surge",
+      "implementation_fingerprint": "sha256:a13c4eaec6d5743b265c1e48673fe92b351973f093c94f2f6d882cd44d45728a",
+      "resolver_id": "budget.action_surge.v1",
+      "resolver_version": "1.0.0"
+    }
+  ],
+  "extension": null,
+  "interpreter_version": "1.0.0",
+  "kind": "ContentManifest",
+  "metadata_fingerprint": "sha256:4192522653f757ae8089abe9758b855fc0c820556cc4b5cee39cd2117b7a5419",
+  "ruleset_id": "dnd.bg3",
+  "spatial_contract_version": "1.1.0",
+  "variant": "normal",
+  "version": "1.0.0"
+}

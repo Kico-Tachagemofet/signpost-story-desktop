@@ -1,0 +1,201 @@
+{
+  "editorial_template_key": "stormwreck_kobold",
+  "label": "狗头人",
+  "english_name": "Kobold",
+  "not_runtime_protocol": true,
+  "stage": "SOURCE_BACKED_AUTHOR_TEMPLATE_NOT_MECHANICALLY_INSTALLED",
+  "source_evidence": [
+    {
+      "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+      "physical_page": 76,
+      "printed_page": 43,
+      "section": "Kobold",
+      "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+      "status": "actual PDF text read; relevant two-column pages visually checked separately"
+    }
+  ],
+  "rule_adoption": {
+    "basis": "Stormwreck scenario source-specific full block; supplements/corrects compressed local block, not a generic BG3 monster or player class",
+    "local_source_retained": true
+  },
+  "identity": {
+    "size_category": "Small",
+    "creature_type": "humanoid",
+    "pc_class": null,
+    "race_template": null
+  },
+  "reference_statistics": {
+    "armor_class": 12,
+    "hit_points": 5,
+    "hit_dice": "2d6-2",
+    "proficiency_bonus": 2,
+    "ability_scores": {
+      "STR": 7,
+      "DEX": 15,
+      "CON": 9,
+      "INT": 8,
+      "WIS": 7,
+      "CHA": 8
+    },
+    "ability_modifiers": {
+      "STR": -2,
+      "DEX": 2,
+      "CON": -1,
+      "INT": -1,
+      "WIS": -2,
+      "CHA": -1
+    },
+    "saving_throw_totals": {
+      "STR": -2,
+      "DEX": 2,
+      "CON": -1,
+      "INT": -1,
+      "WIS": -2,
+      "CHA": -1
+    },
+    "explicit_proficient_saves": {},
+    "skill_totals": {},
+    "speed_ft": {
+      "walk": 30
+    },
+    "initiative_modifier": 2,
+    "challenge_rating": "1/8"
+  },
+  "defenses": {
+    "damage_immunities": [],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": []
+  },
+  "senses": {
+    "darkvision_ft": 60,
+    "passive_perception": 8
+  },
+  "languages": [
+    "Common",
+    "Draconic"
+  ],
+  "traits": [
+    {
+      "key": "pack_tactics",
+      "label": "群战战术",
+      "effect": "攻击一个creature时，若至少一个本人的ally在该目标5ft内且非incapacitated，该次attack获advantage；不是自己身边有友军或任意集火就自动优势"
+    },
+    {
+      "key": "sunlight_sensitivity",
+      "label": "日光敏感",
+      "effect": "本人在sunlight中，attack与依赖视觉的WIS Perception check劣势；darkvision不抵消sunlight。一般灯光不自动算sunlight"
+    }
+  ],
+  "actions": [
+    {
+      "editorial_action_key": "dagger",
+      "label": "匕首",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 4,
+      "reach_ft": 5,
+      "ranged_ft": [
+        20,
+        60
+      ],
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "1d4+2",
+          "damage_type": "piercing"
+        }
+      ],
+      "sequence": [
+        "明确近战或远程匕首分支；远程需要本实例匕首可投且投后持有事实更新",
+        "对应范围/长射程劣势/效果线→attack→piercing伤害；不沿旧单按钮静默混投石"
+      ],
+      "on_miss": "no base damage or hit rider"
+    },
+    {
+      "editorial_action_key": "sling",
+      "label": "投石索",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 4,
+      "reach_ft": null,
+      "ranged_ft": [
+        30,
+        120
+      ],
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "1d4+2",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "sequence": [
+        "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+      ],
+      "on_miss": "no base damage or hit rider"
+    }
+  ],
+  "bonus_actions": [],
+  "reactions": [],
+  "growth_and_recovery": [
+    "固定该冒险怪物版本，无PC职业等级、法位或总等级戏法成长；HP/已用recharge/附着/免疫24h等实例事实须持久化",
+    "普通动作/bonus/reaction预算按统一生物基础规则；未列专属reaction不等于创建无来源职业能力",
+    "每个recharge在本人真实turn_start按源掷d6一次；已满不需重掷；短/长休恢复按原书附录B，不能共享组选中就刷新"
+  ],
+  "physical_body": {
+    "status": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+    "editorial_body_profile_key": "small_biped",
+    "not_runtime_body_protocol": true,
+    "source_fact": "来源size_category保留；下述是本软件碰撞包络，不是原书精确身高/宽度/占格，也不因creature_type自动套用",
+    "radius_u": 1000,
+    "height_u": 3500,
+    "squeezed_envelope": {
+      "radius_u": 700,
+      "height_u": 2500
+    },
+    "source_size_category": "Small",
+    "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+    "versioned_values_file": "templates/physical-profiles/stormwreck-body-v1.json",
+    "rationale": "来源Small、双足身体；主审Small通用表的显式选择",
+    "movement_policy": "整次所选子动作同一个已钉包络；挤行每ft额外1ft、与困难地形加价相加，实际结束不得自愿重叠；改变姿态不能免费位移/恢复预算",
+    "line_and_effect_origin": "默认沿已批BQ实际body中点，未自造眼高/俯仰/斜顶Area字段；具体breath有限厚度另走作者采用",
+    "request": "11个具体作者包络及固定挤行值已经主审批准；空间例仍NOT_RUN。正式使用须可信安装pin与实际入口核验，不由此status字符串授权；源size/速度/体重与行动权限不由包络反推。"
+  },
+  "local_source_differences": [
+    "旧“匕首/投石”合并1d4+2遗漏伤害类型与两种远程距离；完整书分两个action",
+    "旧库缺speed，不能所有怪物默认30ft；此模板30ft有书证"
+  ],
+  "semantic_cases": [
+    {
+      "kind": "positive",
+      "given": "ally距攻击目标4ft且未失能；狗头人自身远处",
+      "when": "投石索攻击目标",
+      "expected": "群战优势合法；不要求狗头人贴近ally",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "negative",
+      "given": "唯一ally失能或距目标6ft",
+      "when": "攻击",
+      "expected": "不给群战优势；若在sunlight仍有其独立劣势",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "range",
+      "given": "目标距本人40ft",
+      "when": "选择投石索与投匕首",
+      "expected": "投石索在30/120长射程；投匕首在20/60长射程；不能套同一个近战0档",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    }
+  ],
+  "execution_status": "NOT_RUN_K3_PENDING",
+  "source_refs": [
+    {
+      "source_path": "packs/stormwreck/statblocks.json",
+      "pointer": "/狗头人",
+      "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+      "value_fingerprint": "sha256:db57fec2daf4960194859873d8a16d753dd50612c28c5d1233f693c85e788565",
+      "bp_b_occurrence_id": "occ.d8bb0e903a5d3d283168e448414ee5a0761ccd7e87ac52a4fa6148319b8f5f59",
+      "source_value_canonical": "{\"ac\":12,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"softest\"},\"attack\":{\"bonus\":4,\"name\":\"匕首/投石\",\"weapon\":\"1d4+2\"},\"behavior\":\"战术\",\"cr\":\"1/8\",\"hp\":5,\"init\":2,\"note\":\"群战占优(贴身集火给优势)；日光劣势\"}"
+    }
+  ]
+}

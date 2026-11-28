@@ -1,0 +1,34 @@
+.extension-manager { color: var(--ink); display: grid; gap: 14px; padding: 4px 0 10px; }
+.extension-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.extension-head .settings-section-title { margin: 0 0 4px; }
+.extension-head .field-note { margin: 0; max-width: 54ch; }
+.extension-head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex: none; }
+.extension-card-list { display: grid; gap: 12px; }
+.extension-card, .extension-preview-card { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: rgba(184, 160, 121, 0.06); display: grid; gap: 10px; }
+.extension-preview-card { border-color: var(--wine, #805448); background: rgba(155, 113, 80, 0.08); }
+.extension-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.extension-card-title { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; min-width: 0; }
+.extension-card-title h4, .extension-preview-card h4 { font: 17px/1.4 var(--serif); margin: 0; color: var(--ink); }
+.extension-version-pill { font: 11px/1.4 var(--sans); color: var(--muted); padding: 2px 7px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.25); }
+.extension-badge { font: 11px/1.4 var(--sans); padding: 2px 9px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.extension-badge.is-running { color: #3d5d3a; background: rgba(94, 138, 86, 0.15); border-color: rgba(94, 138, 86, 0.35); }
+.extension-badge.is-restart { color: #835626; background: rgba(186, 135, 64, 0.16); border-color: rgba(186, 135, 64, 0.4); }
+.extension-badge.is-warn { color: #8f4338; background: rgba(173, 86, 71, 0.14); border-color: rgba(173, 86, 71, 0.35); }
+.extension-badge.is-idle { color: var(--muted); background: rgba(120, 110, 92, 0.1); border-color: var(--line); }
+.extension-card-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.extension-card-meta { margin: 0; font: 12px/1.6 var(--sans); color: var(--ink-soft, #6f6149); }
+.extension-advanced { border-top: 1px dashed var(--line); padding-top: 8px; font: 12px/1.6 var(--sans); }
+.extension-advanced > summary { cursor: pointer; color: var(--muted); font-size: 11.5px; user-select: none; }
+.extension-advanced-body { display: grid; gap: 9px; padding-top: 9px; }
+.extension-adv-line { margin: 0; font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.extension-maintenance { display: grid; gap: 8px; justify-items: start; }
+.extension-storage-dl { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 5px 12px; margin: 4px 0; font-size: 12px; width: 100%; }
+.extension-storage-dl dt { color: var(--muted); }
+.extension-storage-dl dd { margin: 0; overflow-wrap: anywhere; }
+.extension-migration-confirm { border: 1px solid var(--line); padding: 10px 12px; border-radius: 4px; background: rgba(255, 248, 232, 0.45); width: 100%; box-sizing: border-box; }
+.extension-migration-confirm p { margin: 0 0 8px; }
+.extension-page { flex: 1; min-height: 0; overflow: auto; }
+/* Page-slot extensions own their scroll area; existing story layout stays intact. */
+.journal-scroll.extension-host { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; }
+.journal-scroll.extension-host > .extension-page { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+@media (max-width: 700px) { .extension-storage-dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .extension-storage-dl dd { margin-bottom: 6px; } }

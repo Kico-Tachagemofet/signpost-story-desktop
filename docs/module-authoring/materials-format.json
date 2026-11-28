@@ -1,0 +1,1312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dnd:module-author:ma1",
+  "title": "MA/1 新模组作者材料与独立预期",
+  "description": "MA/1当前代码兼容格式，非新制作标准。现行v2见v2/materials-format.schema.json，工具尚待支持；原有MA/1约束保留供实现对照。",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/chapter"
+    },
+    {
+      "$ref": "#/$defs/expectations"
+    }
+  ],
+  "x-workflow": "new-module-workflow.md",
+  "x-cli": {
+    "entry": "python -X utf8 scripts/module_author.py",
+    "commands": {
+      "ingest": "--source <PDF|MD|TXT>（可重复） --module-id <slug> --out <全新候选> [--title ... --language ... --rules-version ... --source-version ... --assets map,npc,unique-monster]",
+      "read": "--project <候选> [--source-id s001] [--pages 1-8 | --find <逐字短句>] [--max-chars 24000] [--cursor <返回位置>]",
+      "render": "--project <候选> --source-id s001 --page 5 [--out <候选内PNG>]；原页阅读与美术导出选项分开",
+      "assemble": "--project <候选> --materials <章JSON|目录>（可重复）",
+      "preview": "--project <候选> [--entities <精确ID,ID>] [--units <精确ID,ID>] --view public|gm|character [--character-id <角色ID>] [--facts <JSON|本机JSON文件>] [--max-chars 60000]",
+      "assets": "--project <候选>；只执行已选类别的明确资产请求",
+      "check": "--project <候选> --expectations <独立原件预期JSON>",
+      "package": "--project <候选>；候选五文件或字段缺口，不安装",
+      "report": "--project <候选>；重建单页作者报告及接线交接",
+      "schema": "返回本文件与代理规程路径"
+    },
+    "exit_codes": {
+      "0": "操作成功；report/read 成功仍保 pending",
+      "2": "输入或执行错误，查看 detail",
+      "3": "check/package 尚缺必需材料、独立判据或实际断言失败"
+    }
+  },
+  "x-layer-statuses": {
+    "source_ingested": "物理页原文已留存；尚不代表版面顺序或语义复核",
+    "materials_candidate": "逐章语义候选；raw 页单元不代语义完成",
+    "source_review": "独立回原件复核的实际范围",
+    "visibility_adoption": "首次知情切分的采用状态",
+    "independent_checks": "真实独立分母、引用、结构与实际预览范围",
+    "pack_structure": "显式五文件候选与独立 validator 证据分开",
+    "runtime_reading": "演员／导演真实消费新书的证据；author preview 不自动推进",
+    "human_acceptance": "使用者执行真人 SOP 的证据"
+  },
+  "x-example-originals": {
+    "notice.txt": "渡桥向东。",
+    "hidden.txt": "桥柱内藏铜片。",
+    "ingest_order": "本文件全部例句完全自写。依次摄入 notice.txt、hidden.txt 后，各为一页，block ID 为 s001.p0001、s002.p0001。示例只说明两段文本及条件展示，不代表整本模组已制作。"
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "精确且稳定的本书 ID。章内各类型唯一；引用按类型精确匹配。"
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "bbox": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number"
+      },
+      "description": "PDF points [x0,y0,x1,y1]，正宽高；原页左上为起点。"
+    },
+    "source_ref": {
+      "type": "object",
+      "required": [
+        "block_id"
+      ],
+      "properties": {
+        "block_id": {
+          "$ref": "#/$defs/id"
+        },
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Unicode 字符范围，0<=start<=end<=原块长度，end不含。省略边界表示完整块。bbox 为图中证据定位，不能代文字范围。"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source_ref"
+      }
+    },
+    "correction": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "old",
+        "new",
+        "reason"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "old": {
+          "type": "string"
+        },
+        "new": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "针对 refs 用换行拼出的原拼接体；old须逐字相等，区间不重叠。保前后与依据，独立原页复核另记。"
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "refs": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/refs"
+            }
+          ],
+          "minItems": 1
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/correction"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "semantic 原文单元；正文由工具派生。raw 基础页单元由工具另建，ID=block_id。作者单位不用 text 覆盖原文。"
+    },
+    "entity": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "aliases",
+        "unit_ids",
+        "source_refs",
+        "depends_on",
+        "data"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "location",
+            "room",
+            "npc",
+            "object",
+            "quest",
+            "encounter",
+            "creature",
+            "item",
+            "rule",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "$ref": "#/$defs/ids"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "depends_on": {
+          "$ref": "#/$defs/ids",
+          "description": "仅其他 entity 精确 ID。使用 visited 防循环，不按姓名猜测。"
+        },
+        "data": {
+          "type": "object",
+          "description": "本书叙事、路线、空间、完整规则等扩展。来源事实与作者采用分别标。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "required": [
+        "id",
+        "from_id",
+        "to_id",
+        "kind",
+        "source_refs",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "故事／通路关系。只有 depends_on 和 co_read_groups 决定自动装配范围，普通人物关系不常驻整书。"
+    },
+    "mechanism_field": {
+      "type": "object",
+      "required": [
+        "value",
+        "origin",
+        "refs"
+      ],
+      "properties": {
+        "value": {},
+        "origin": {
+          "enum": [
+            "source",
+            "authored",
+            "inferred",
+            "open"
+          ]
+        },
+        "refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "source=原件，authored=本次作者采用，inferred=待审推断，open=开放项。null须note说明不适用或待补；source须原件refs。"
+    },
+    "consumer": {
+      "type": "object",
+      "required": [
+        "status",
+        "note",
+        "verification"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "automatic",
+            "reference_only",
+            "manual",
+            "unsupported",
+            "pending"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verification": {
+          "description": "实际验证范围／状态，可用文本或结构化证据；字符串声明不代游戏运行证据。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mechanism": {
+      "type": "object",
+      "required": [
+        "id",
+        "entity_ids",
+        "source_refs",
+        "fields",
+        "consumer"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "prerequisite": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "target": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "check": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "dc": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "dice": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "time": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "cost": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "success": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "failure": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "duration": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "end": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "reward": {
+              "$ref": "#/$defs/mechanism_field"
+            },
+            "repeat": {
+              "$ref": "#/$defs/mechanism_field"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/mechanism_field"
+          },
+          "description": "以上14字段均逐项整理，缺字段由工具列pending；本书额外字段可按相同证据形状扩展。"
+        },
+        "consumer": {
+          "$ref": "#/$defs/consumer"
+        }
+      },
+      "additionalProperties": false
+    },
+    "narrative": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "entity_ids",
+        "source_refs",
+        "summary",
+        "depends_on"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "派生整理，始终不作canonical正文。"
+        },
+        "depends_on": {
+          "$ref": "#/$defs/ids",
+          "description": "仅entity精确ID。entity_ids命中本次选择时才补这些显式依赖。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "producer": {
+      "type": "object",
+      "required": [
+        "status",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "existing",
+            "manual",
+            "pending",
+            "none"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "existing须实际入口path；复杂取得条件保自然语言，未接路径留manual/pending/none。"
+    },
+    "knowledge": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit_ids",
+        "source_refs",
+        "condition",
+        "producer",
+        "fact_id",
+        "recipients"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "producer": {
+          "$ref": "#/$defs/producer"
+        },
+        "fact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "recipients": {
+          "$ref": "#/$defs/ids",
+          "description": "shared/public或精确个人角色ID；保原件取得范围。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "visibility_segment": {
+      "type": "object",
+      "required": [
+        "start",
+        "end",
+        "audience"
+      ],
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "audience": {
+          "enum": [
+            "public",
+            "gm",
+            "character"
+          ]
+        },
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "gate_fact": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false,
+      "description": "最终canonical字符范围，start<end，区间不重叠。character须角色ID；gate_fact须精确匹配已知fact。"
+    },
+    "visibility": {
+      "type": "object",
+      "required": [
+        "unit_id",
+        "default",
+        "segments"
+      ],
+      "properties": {
+        "unit_id": {
+          "$ref": "#/$defs/id"
+        },
+        "default": {
+          "enum": [
+            "public",
+            "gm"
+          ]
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visibility_segment"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "未覆盖区间用default；未建profile整单元GM并列待切分。GM始终读完整原文。"
+    },
+    "co_read_group": {
+      "type": "object",
+      "required": [
+        "id",
+        "unit_ids",
+        "reason",
+        "source_refs"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        }
+      },
+      "additionalProperties": false,
+      "description": "任一单元被选即带全组；预算不足整组missing。"
+    },
+    "coverage": {
+      "type": "object",
+      "required": [
+        "inventory_id",
+        "unit_ids",
+        "status",
+        "note"
+      ],
+      "properties": {
+        "inventory_id": {
+          "$ref": "#/$defs/id"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "status": {
+          "enum": [
+            "represented",
+            "reference_only",
+            "unresolved"
+          ]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "对照独立原件分母；required项目reference_only/unresolved/raw_only仍待完成。"
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "source_id",
+        "page",
+        "entity_ids",
+        "visibility"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "map",
+            "npc",
+            "unique-monster"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bbox": {
+          "$ref": "#/$defs/bbox"
+        },
+        "xref": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "visibility": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "object",
+              "minProperties": 1
+            }
+          ]
+        },
+        "caption": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "只处理本次已选类别。无bbox/xref时保存原页，照实标page_render；图像的展示身份与正文知情分别保留。"
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_refs",
+        "status",
+        "note"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/refs"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "pack": {
+      "type": "object",
+      "properties": {
+        "manifest": {
+          "type": "object"
+        },
+        "map": {
+          "type": "object"
+        },
+        "encounters": {
+          "type": "object"
+        },
+        "statblocks": {
+          "type": "object"
+        },
+        "worldbook": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "可选显式旧五文件映射，逐字段由原件与确认采用建立；缺类/关键字段写pack-gaps，已有映射保留。具体旧格式以validate_pack.py与实际消费者为准，工具不造默认数值/假key。"
+    },
+    "chapter": {
+      "type": "object",
+      "required": [
+        "schema",
+        "module_id",
+        "chapter_id",
+        "units",
+        "entities",
+        "relations",
+        "mechanisms",
+        "narrative",
+        "knowledge",
+        "visibility",
+        "co_read_groups",
+        "coverage",
+        "assets",
+        "decisions"
+      ],
+      "properties": {
+        "schema": {
+          "const": "module-author-materials/1"
+        },
+        "module_id": {
+          "$ref": "#/$defs/id"
+        },
+        "chapter_id": {
+          "$ref": "#/$defs/id"
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unit"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "mechanisms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mechanism"
+          }
+        },
+        "narrative": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/narrative"
+          }
+        },
+        "knowledge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knowledge"
+          }
+        },
+        "visibility": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/visibility"
+          }
+        },
+        "co_read_groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/co_read_group"
+          }
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/asset"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/decision"
+          }
+        },
+        "pack": {
+          "$ref": "#/$defs/pack"
+        }
+      },
+      "additionalProperties": false,
+      "description": "assemble可接多个章JSON/目录，按文件名排序。schema/module须同本书，chapter_id唯一；空表表示待制作或待原件复核其适用范围。"
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "shared": {
+          "$ref": "#/$defs/ids"
+        },
+        "by_character": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ids"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "public只用shared，character用shared加本人；预览输入不作玩法已产生证据。"
+    },
+    "inventory_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "label",
+        "source_refs",
+        "required"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/refs"
+            }
+          ],
+          "minItems": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "asset_kind": {
+          "enum": [
+            "map",
+            "npc",
+            "unique-monster"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "独立从原件建立分母。已选图像项ID对应asset ID；未选图像项not_selected不进入缺漏统计。"
+    },
+    "case": {
+      "type": "object",
+      "required": [
+        "id",
+        "entity_ids",
+        "unit_ids",
+        "view",
+        "facts",
+        "source_refs",
+        "expect_contains",
+        "expect_absent"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "entity_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "unit_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "view": {
+          "enum": [
+            "public",
+            "gm",
+            "character"
+          ]
+        },
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "facts": {
+          "$ref": "#/$defs/facts"
+        },
+        "source_refs": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/refs"
+            }
+          ],
+          "minItems": 1
+        },
+        "expect_contains": {
+          "$ref": "#/$defs/ids"
+        },
+        "expect_absent": {
+          "$ref": "#/$defs/ids"
+        },
+        "expected_units": {
+          "$ref": "#/$defs/ids"
+        },
+        "expected_missing": {
+          "$ref": "#/$defs/ids"
+        },
+        "max_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 60000
+        }
+      },
+      "additionalProperties": false,
+      "description": "每例请求至少一个实体/单元，至少一个非空文字或ID断言。文字须在本例原件refs定位；expected_units及expected_missing为精确集合。预算共读缺失按成员unit IDs对账；未知实体无成员时按entity ID。"
+    },
+    "applicability_item": {
+      "type": "object",
+      "required": [
+        "status",
+        "source_refs",
+        "note"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "applicable",
+            "not_applicable"
+          ]
+        },
+        "source_refs": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/refs"
+            }
+          ],
+          "minItems": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "expectations": {
+      "type": "object",
+      "required": [
+        "schema",
+        "module_id",
+        "prepared_by",
+        "basis",
+        "inventory",
+        "cases"
+      ],
+      "properties": {
+        "schema": {
+          "const": "module-author-expectations/1"
+        },
+        "module_id": {
+          "$ref": "#/$defs/id"
+        },
+        "prepared_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "const": "original_source"
+        },
+        "inventory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/inventory_item"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/case"
+          }
+        },
+        "applicability": {
+          "type": "object",
+          "properties": {
+            "public_content": {
+              "$ref": "#/$defs/applicability_item"
+            },
+            "secret_content": {
+              "$ref": "#/$defs/applicability_item"
+            },
+            "personal_content": {
+              "$ref": "#/$defs/applicability_item"
+            },
+            "budget": {
+              "$ref": "#/$defs/applicability_item"
+            },
+            "cross_chapter": {
+              "$ref": "#/$defs/applicability_item"
+            }
+          },
+          "additionalProperties": false,
+          "description": "按本书/本批需要的可选适用声明。实际公共内容正例和实际敏感内容负例必核；个人/预算/跨章按明确适用范围核。未声明而未检查的类型如实列未覆盖，不强制凑数量。"
+        }
+      },
+      "additionalProperties": false
+    },
+    "external_evidence_status": {
+      "type": "object",
+      "required": [
+        "status",
+        "by",
+        "note",
+        "scope",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "partial",
+            "complete",
+            "passed",
+            "connected",
+            "adopted",
+            "not_connected",
+            "not_applicable"
+          ]
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "候选内实际存在的相对证据文件；责任人对其签核范围负责。"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "examples": [
+    {
+      "schema": "module-author-materials/1",
+      "module_id": "quiet-crossing",
+      "chapter_id": "crossing",
+      "units": [
+        {
+          "id": "quiet-crossing.notice",
+          "title": "渡桥告示",
+          "refs": [
+            {
+              "block_id": "s001.p0001"
+            }
+          ]
+        },
+        {
+          "id": "quiet-crossing.token",
+          "title": "桥柱内侧",
+          "refs": [
+            {
+              "block_id": "s002.p0001"
+            }
+          ]
+        }
+      ],
+      "entities": [
+        {
+          "id": "quiet-crossing.bridge",
+          "kind": "location",
+          "label": "木桥",
+          "aliases": [],
+          "unit_ids": [
+            "quiet-crossing.notice",
+            "quiet-crossing.token"
+          ],
+          "source_refs": [
+            {
+              "block_id": "s001.p0001"
+            },
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "depends_on": [],
+          "data": {
+            "example_scope": "仅两句自写文本"
+          }
+        }
+      ],
+      "relations": [],
+      "mechanisms": [],
+      "narrative": [
+        {
+          "id": "quiet-crossing.clue",
+          "kind": "clue",
+          "entity_ids": [
+            "quiet-crossing.bridge"
+          ],
+          "source_refs": [
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "summary": "铜片藏在桥柱内；这是派生索引。",
+          "depends_on": []
+        }
+      ],
+      "knowledge": [
+        {
+          "id": "quiet-crossing.find-token",
+          "unit_ids": [
+            "quiet-crossing.token"
+          ],
+          "source_refs": [
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "condition": "查明桥柱内侧后；具体取得动作由作者采用。",
+          "producer": {
+            "status": "pending",
+            "note": "演示条件展示；两句原文未给检定或实际产生入口。"
+          },
+          "fact_id": "quiet-crossing.token-known",
+          "recipients": [
+            "shared"
+          ]
+        }
+      ],
+      "visibility": [
+        {
+          "unit_id": "quiet-crossing.notice",
+          "default": "public",
+          "segments": []
+        },
+        {
+          "unit_id": "quiet-crossing.token",
+          "default": "gm",
+          "segments": [
+            {
+              "start": 0,
+              "end": 7,
+              "audience": "public",
+              "gate_fact": "quiet-crossing.token-known"
+            }
+          ]
+        }
+      ],
+      "co_read_groups": [],
+      "coverage": [
+        {
+          "inventory_id": "original.notice",
+          "unit_ids": [
+            "quiet-crossing.notice"
+          ],
+          "status": "represented",
+          "note": "完整保留第一句。"
+        },
+        {
+          "inventory_id": "original.token",
+          "unit_ids": [
+            "quiet-crossing.token"
+          ],
+          "status": "represented",
+          "note": "完整保留第二句。"
+        }
+      ],
+      "assets": [],
+      "decisions": [
+        {
+          "id": "quiet-crossing.acquisition-open",
+          "source_refs": [
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "status": "pending",
+          "note": "展示门控为作者候选；原文没有DC、时间或取得流程，继续保开放项。"
+        }
+      ]
+    },
+    {
+      "schema": "module-author-expectations/1",
+      "module_id": "quiet-crossing",
+      "prepared_by": "independent-original-reader",
+      "basis": "original_source",
+      "inventory": [
+        {
+          "id": "original.notice",
+          "kind": "scene",
+          "label": "渡桥告示",
+          "source_refs": [
+            {
+              "block_id": "s001.p0001"
+            }
+          ],
+          "required": true
+        },
+        {
+          "id": "original.token",
+          "kind": "secret",
+          "label": "桥柱铜片",
+          "source_refs": [
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "required": true
+        }
+      ],
+      "cases": [
+        {
+          "id": "public-before",
+          "entity_ids": [
+            "quiet-crossing.bridge"
+          ],
+          "unit_ids": [],
+          "view": "public",
+          "facts": {
+            "shared": [],
+            "by_character": {}
+          },
+          "source_refs": [
+            {
+              "block_id": "s001.p0001"
+            },
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "expect_contains": [
+            "渡桥向东。"
+          ],
+          "expect_absent": [
+            "桥柱内藏铜片。"
+          ],
+          "expected_units": [
+            "quiet-crossing.notice"
+          ],
+          "expected_missing": []
+        },
+        {
+          "id": "public-after",
+          "entity_ids": [
+            "quiet-crossing.bridge"
+          ],
+          "unit_ids": [],
+          "view": "public",
+          "facts": {
+            "shared": [
+              "quiet-crossing.token-known"
+            ],
+            "by_character": {}
+          },
+          "source_refs": [
+            {
+              "block_id": "s001.p0001"
+            },
+            {
+              "block_id": "s002.p0001"
+            }
+          ],
+          "expect_contains": [
+            "渡桥向东。",
+            "桥柱内藏铜片。"
+          ],
+          "expect_absent": [],
+          "expected_units": [
+            "quiet-crossing.notice",
+            "quiet-crossing.token"
+          ],
+          "expected_missing": []
+        }
+      ]
+    }
+  ],
+  "x-status": "legacy_runtime_contract",
+  "x-current-specification": "v2/materials-format.schema.json"
+}

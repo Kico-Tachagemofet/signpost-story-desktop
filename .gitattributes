@@ -1,0 +1,4 @@
+# Preserve exact byte-for-byte SHA-256 digests on ward seal & SVG plates across OS line-ending configs
+*.seal binary
+app/public/ward-plate.svg binary
+extension-build/sillytavern/ui/ward-plate.svg binary

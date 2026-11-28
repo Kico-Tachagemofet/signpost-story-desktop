@@ -1,0 +1,28 @@
+{
+  "name": "signpost-story-desktop",
+  "version": "0.1.0+dev",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "dev": "node scripts/dev.cjs",
+    "build": "vite build",
+    "build:extension:sillytavern": "vite build --config vite.extensions.config.js --mode sillytavern",
+    "test": "node --test tests/*.test.cjs",
+    "smoke:ui": "node testing/smoke-ui.cjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@codemirror/state": "6.6.0",
+    "@codemirror/view": "6.41.0",
+    "@codemirror/commands": "6.10.3"
+  },
+  "devDependencies": {
+    "electron": "44.9.1",
+    "vite": "8.3.4"
+  }
+}

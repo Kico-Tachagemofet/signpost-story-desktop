@@ -1,0 +1,30 @@
+{
+  "start": "dragons_rest",
+  "locations": {
+    "dragons_rest": {
+      "name": "巨龙憩所 Dragon's Rest",
+      "desc": "青铜龙 Runara 的庇护所，本岛安全基地。补给、休整、接任务都在这。",
+      "exits": ["drowned_sailors", "seagrow_caves", "cursed_shipwreck", "clifftop"]
+    },
+    "drowned_sailors": {
+      "name": "溺亡水手滩 Drowned Sailors",
+      "desc": "登岛的海滩，最初的遭遇。",
+      "exits": ["dragons_rest"]
+    },
+    "seagrow_caves": {
+      "name": "海藻洞窟 Seagrow Caves",
+      "desc": "枯萎之源；狗头人与红龙 Sharruth 的影响在此最浓。",
+      "exits": ["dragons_rest"]
+    },
+    "cursed_shipwreck": {
+      "name": "诅咒沉船 Cursed Shipwreck",
+      "desc": "携带 Orcus 护符诅咒的残骸。",
+      "exits": ["dragons_rest"]
+    },
+    "clifftop": {
+      "name": "崖顶观星台 Clifftop Observatory",
+      "desc": "高处观测站，被囚的青铜龙 Aidron 在此。",
+      "exits": ["dragons_rest"]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+ "_note": "假模型固定回复 05：战斗拍（她移动之后到再轮到她），停在她的下一回合。（棒 BN）",
+ "status": "ok",
+ "output": {
+  "narrator_contract": "narrator/1",
+  "call_id": "<call_id>",
+  "mode": "beat",
+  "prose": "你又往前压了半步，锈剑横在胸前。\n\n“Leon — the left one's yours.” “Leon——左边那个归你。”\n\n他没答，人已经贴到左边那具身后。僵尸们挤成一团，海水从它们的衣摆往下淌。\n\n又轮到你了。",
+  "stop": {
+   "reason": "check_or_engine",
+   "detail": "又轮到 Ada",
+   "awaiting": "ada"
+  },
+  "check_proposals": [],
+  "time_skip_proposal": null,
+  "encounter_proposal": null,
+  "options": [],
+  "action_suggestions": {
+   "ada": [],
+   "leon": []
+  },
+  "next_register": {
+   "occasion": "exploration",
+   "length": "short",
+   "mood": "海水从衣摆往下淌。"
+  },
+  "npc_lines": [
+   {
+    "npc_ref": "Ada",
+    "text": "“Leon — the left one's yours.” “Leon——左边那个归你。”",
+    "prose_span": {
+     "start": 18,
+     "end": 72
+    }
+   }
+  ],
+  "env_changes": [],
+  "new_facts": [],
+  "nothing_happened": false,
+  "sidequest_signal": null,
+  "sidequest_trigger": null
+ }
+}

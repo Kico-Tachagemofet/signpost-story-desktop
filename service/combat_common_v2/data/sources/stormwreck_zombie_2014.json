@@ -1,0 +1,209 @@
+{
+  "editorial_template_key": "stormwreck_zombie_2014",
+  "label": "僵尸",
+  "english_name": "Zombie",
+  "not_runtime_protocol": true,
+  "stage": "SOURCE_BACKED_AUTHOR_TEMPLATE_NOT_MECHANICALLY_INSTALLED",
+  "source_evidence": [
+    {
+      "path": "E:/My Grimoire/阅读/dnd/Stormwreck Isle/DD Starter Set - Dragons of Stormwreck Isle.pdf",
+      "physical_page": 81,
+      "printed_page": 48,
+      "section": "Zombie",
+      "edition": "Dragons of Stormwreck Isle 2022 / 2014 rules family",
+      "status": "actual PDF text read; relevant two-column pages visually checked separately"
+    },
+    {
+      "url": "https://www.dndbeyond.com/monsters/17077-zombie",
+      "observed_on": "2026-10-21",
+      "section": "Legacy Basic Rules (2014) p161, block only; comments excluded",
+      "purpose": "六属性/WIS总save/免疫/猛击/亡者坚韧与原书交叉核对"
+    }
+  ],
+  "rule_adoption": {
+    "basis": "Stormwreck scenario source-specific full block; supplements/corrects compressed local block, not a generic BG3 monster or player class",
+    "local_source_retained": true
+  },
+  "identity": {
+    "size_category": "Medium",
+    "creature_type": "undead",
+    "pc_class": null,
+    "race_template": null
+  },
+  "reference_statistics": {
+    "armor_class": 8,
+    "hit_points": 22,
+    "hit_dice": "3d8+9",
+    "proficiency_bonus": 2,
+    "ability_scores": {
+      "STR": 13,
+      "DEX": 6,
+      "CON": 16,
+      "INT": 3,
+      "WIS": 6,
+      "CHA": 5
+    },
+    "ability_modifiers": {
+      "STR": 1,
+      "DEX": -2,
+      "CON": 3,
+      "INT": -4,
+      "WIS": -2,
+      "CHA": -3
+    },
+    "saving_throw_totals": {
+      "STR": 1,
+      "DEX": -2,
+      "CON": 3,
+      "INT": -4,
+      "WIS": 0,
+      "CHA": -3
+    },
+    "explicit_proficient_saves": {
+      "WIS": 0
+    },
+    "skill_totals": {},
+    "speed_ft": {
+      "walk": 20
+    },
+    "initiative_modifier": -2,
+    "challenge_rating": "1/4"
+  },
+  "defenses": {
+    "damage_immunities": [
+      "poison"
+    ],
+    "damage_resistances": [],
+    "damage_vulnerabilities": [],
+    "condition_immunities": [
+      "poisoned"
+    ]
+  },
+  "senses": {
+    "darkvision_ft": 60,
+    "passive_perception": 8
+  },
+  "languages": [
+    "understands languages known in life; cannot speak"
+  ],
+  "traits": [
+    {
+      "key": "undead_fortitude",
+      "label": "亡者坚韧",
+      "timing": "damage would reduce this zombie to0; before death/removal is committed",
+      "eligibility": "实际受到非radiant且非critical damage，结算后本将到0HP；若免疫/临时HP使其未到0则不触发",
+      "resolution": "CON save，实际总加值+3；DC=5+本次实际damage taken，不是5+伤害骰原值或5+当前剩余HP",
+      "success": "该次到0替换为1HP；不是死后复活/治疗，不抹掉真实受伤/费用/来源",
+      "failure": "保持0HP并按该怪物生存规则死亡",
+      "exceptions": [
+        "radiant伤害或critical直接排除此trait，无CON骰",
+        "混合伤害中的radiant/critical标记须保留到统一零HP替换阶段，不能压成无类型总数后丢失"
+      ],
+      "replay": "同damage event只一次save；恢复必须保留save结果及替换是否消费"
+    },
+    {
+      "key": "unusual_nature",
+      "label": "异质天性",
+      "effect": "不需空气、食物、饮水或睡眠；不是所有undead无条件默认，来源为此怪物原书条款"
+    }
+  ],
+  "actions": [
+    {
+      "editorial_action_key": "slam",
+      "label": "猛击",
+      "action_cost": "1 action unless explicitly selected inside this template Multiattack; not a PC Attack grant",
+      "attack_bonus": 3,
+      "reach_ft": 5,
+      "ranged_ft": null,
+      "target": "one target",
+      "damage_parts": [
+        {
+          "dice": "1d6+1",
+          "damage_type": "bludgeoning"
+        }
+      ],
+      "sequence": [
+        "合法目标/范围/效果线→attack→命中伤害→统一受伤/专注/生存hooks"
+      ],
+      "on_miss": "no base damage or hit rider"
+    }
+  ],
+  "bonus_actions": [],
+  "reactions": [],
+  "growth_and_recovery": [
+    "固定该冒险怪物版本，无PC职业等级、法位或总等级戏法成长；HP/已用recharge/附着/免疫24h等实例事实须持久化",
+    "普通动作/bonus/reaction预算按统一生物基础规则；未列专属reaction不等于创建无来源职业能力",
+    "每个recharge在本人真实turn_start按源掷d6一次；已满不需重掷；短/长休恢复按原书附录B，不能共享组选中就刷新"
+  ],
+  "physical_body": {
+    "status": "ROOT_APPROVED_AUTHOR_PROFILE_NOT_MECHANICALLY_TESTED",
+    "editorial_body_profile_key": "medium_biped",
+    "not_runtime_body_protocol": true,
+    "source_fact": "来源size_category保留；下述是本软件碰撞包络，不是原书精确身高/宽度/占格，也不因creature_type自动套用",
+    "radius_u": 1500,
+    "height_u": 6000,
+    "squeezed_envelope": {
+      "radius_u": 1000,
+      "height_u": 4500
+    },
+    "source_size_category": "Medium",
+    "review_record": "handoffs/2026-10-21-T057-K4B2-独验记录.md",
+    "versioned_values_file": "templates/physical-profiles/stormwreck-body-v1.json",
+    "rationale": "来源Medium、双足尸体形态；用主审已批准Medium双足作者表，不从undead枚举推所有不死体积",
+    "movement_policy": "整次所选子动作同一个已钉包络；挤行每ft额外1ft、与困难地形加价相加，实际结束不得自愿重叠；改变姿态不能免费位移/恢复预算",
+    "line_and_effect_origin": "默认沿已批BQ实际body中点，未自造眼高/俯仰/斜顶Area字段；具体breath有限厚度另走作者采用",
+    "request": "11个具体作者包络及固定挤行值已经主审批准；空间例仍NOT_RUN。正式使用须可信安装pin与实际入口核验，不由此status字符串授权；源size/速度/体重与行动权限不由包络反推。"
+  },
+  "local_source_differences": [
+    "本地note笼统“倒地存活检定”不可用PC死亡豁免代替亡者坚韧",
+    "本地遗漏六属性/感知熟练save/两类毒免疫/触及/钝击类型/异质天性；这些由原书完整块补足，原始local value不改"
+  ],
+  "semantic_cases": [
+    {
+      "kind": "positive",
+      "given": "僵尸5HP、无tempHP；非暴击普通钝击实际8伤",
+      "when": "伤害将到0",
+      "expected": "DC13 CON+3；成功保留1HP、失败0HP死亡；不能先删实体再补回",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "negative",
+      "given": "僵尸5HP，8radiant或任一critical伤害将到0",
+      "when": "结算",
+      "expected": "无亡者坚韧save，保持0并死亡",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "save_profile",
+      "given": "僵尸分别作CON与WIS save",
+      "when": "读取真实模板",
+      "expected": "CON+3、WIS+0；不是全部0，也不是WIS-2",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "immunity",
+      "given": "僵尸受poison伤害且有人试挂poisoned",
+      "when": "统一伤害/状态链",
+      "expected": "毒伤0且中毒不挂；两项分别核验，不扩成所有状态免疫",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    },
+    {
+      "kind": "replay",
+      "given": "DC13 save成功已落账，本root恢复",
+      "when": "重放同damage event",
+      "expected": "仍1HP；不新掷、不再次扣攻击/slot",
+      "execution_status": "NOT_RUN_K3_PENDING"
+    }
+  ],
+  "execution_status": "NOT_RUN_K3_PENDING",
+  "source_refs": [
+    {
+      "source_path": "packs/stormwreck/statblocks.json",
+      "pointer": "/僵尸",
+      "file_fingerprint": "sha256:4411e00c9e02f8eb3d395ce8bfae5e9aba5bb8d8106ce5c47f52e4facd3b0f51",
+      "value_fingerprint": "sha256:f77ec45bfd05f6311ac2451ea6a4853be476832f7ae34e9dd9b9b9b45ef2f432",
+      "bp_b_occurrence_id": "occ.daf233d088b014be34e228abcb9755706a0e3d00d67d0bc491fb393fba83ea62",
+      "source_value_canonical": "{\"ac\":8,\"ai\":{\"guard_radius_ft\":0,\"move\":\"engage\",\"preferred_range_ft\":{\"max\":0,\"min\":0},\"schema\":1,\"target\":\"nearest\"},\"attack\":{\"bonus\":3,\"name\":\"猛击\",\"weapon\":\"1d6+1\"},\"behavior\":\"无脑\",\"cr\":\"1/4\",\"hp\":22,\"init\":-2,\"note\":\"溺亡水手；慢、不放弃目标(倒地存活检定)\",\"speed\":20}"
+    }
+  ]
+}

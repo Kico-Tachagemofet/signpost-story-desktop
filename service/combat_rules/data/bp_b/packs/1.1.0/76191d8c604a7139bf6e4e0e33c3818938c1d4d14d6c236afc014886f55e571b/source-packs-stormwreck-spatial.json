@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "location_defaults": {},
+  "scenes": {
+    "cursed_shipwreck.lower_deck": {
+      "mechanics": {
+        "model": "graph",
+        "step_ft": 5,
+        "nodes": {
+          "companionway": { "name": "舱梯口" },
+          "central_deck": { "name": "下层甲板中部" },
+          "port_storage": { "name": "左舷堆放区" },
+          "starboard_storage": { "name": "右舷堆放区" },
+          "aft_deck": { "name": "船尾甲板" }
+        },
+        "edges": [
+          { "id": "aft-companionway", "from": "aft_deck", "to": "companionway", "cost_ft": 25 },
+          { "id": "aft-port", "from": "aft_deck", "to": "port_storage", "cost_ft": 15 },
+          { "id": "port-companionway", "from": "port_storage", "to": "companionway", "cost_ft": 15 },
+          { "id": "port-central", "from": "port_storage", "to": "central_deck", "cost_ft": 30 },
+          { "id": "companionway-starboard", "from": "companionway", "to": "starboard_storage", "cost_ft": 10 },
+          { "id": "companionway-central", "from": "companionway", "to": "central_deck", "cost_ft": 25 },
+          { "id": "starboard-central", "from": "starboard_storage", "to": "central_deck", "cost_ft": 25 }
+        ],
+        "starts": { "party": "companionway", "foes": "central_deck" }
+      },
+      "environment": { "exits": [] },
+      "visual": {
+        "schema": 1,
+        "node_positions": {
+          "companionway": { "x": 0.31, "y": 0.43 },
+          "central_deck": { "x": 0.57, "y": 0.48 },
+          "port_storage": { "x": 0.34, "y": 0.20 },
+          "starboard_storage": { "x": 0.35, "y": 0.72 },
+          "aft_deck": { "x": 0.16, "y": 0.50 }
+        }
+      }
+    },
+    "seagrow_caves.main": {
+      "mechanics": {
+        "model": "graph",
+        "step_ft": 5,
+        "nodes": {
+          "tide_mouth": { "name": "潮口" },
+          "tide_steps": { "name": "潮汐水道" },
+          "fungus_south": { "name": "菌圃南缘" },
+          "fungus_pool": { "name": "菌圃水池" },
+          "fungus_upper": { "name": "瀑布上层" },
+          "larder_entry": { "name": "腐殖洞入口" },
+          "larder_nest": { "name": "腐殖堆" },
+          "ring_south": { "name": "菌环南廊" },
+          "ring_center": { "name": "菌环大厅" },
+          "sanctuary": { "name": "彩晶静室" },
+          "crystal_entry": { "name": "晶洞入口" },
+          "crystal_core": { "name": "晶洞深处" }
+        },
+        "edges": [
+          { "id": "tide-mouth-steps", "from": "tide_mouth", "to": "tide_steps", "cost_ft": 20 },
+          { "id": "tide-steps-fungus-south", "from": "tide_steps", "to": "fungus_south", "cost_ft": 20 },
+          { "id": "fungus-south-pool", "from": "fungus_south", "to": "fungus_pool", "cost_ft": 25 },
+          { "id": "fungus-pool-upper", "from": "fungus_pool", "to": "fungus_upper", "cost_ft": 20 },
+          { "id": "fungus-pool-larder", "from": "fungus_pool", "to": "larder_entry", "cost_ft": 30 },
+          { "id": "larder-entry-nest", "from": "larder_entry", "to": "larder_nest", "cost_ft": 20 },
+          { "id": "larder-ring-south", "from": "larder_entry", "to": "ring_south", "cost_ft": 20 },
+          { "id": "fungus-upper-ring-south", "from": "fungus_upper", "to": "ring_south", "cost_ft": 25 },
+          { "id": "ring-south-center", "from": "ring_south", "to": "ring_center", "cost_ft": 25 },
+          { "id": "ring-center-sanctuary", "from": "ring_center", "to": "sanctuary", "cost_ft": 40 },
+          { "id": "ring-center-crystal-entry", "from": "ring_center", "to": "crystal_entry", "cost_ft": 45 },
+          { "id": "crystal-entry-core", "from": "crystal_entry", "to": "crystal_core", "cost_ft": 25 }
+        ],
+        "starts": { "party": "tide_mouth", "foes": "tide_steps" }
+      },
+      "environment": { "exits": [] },
+      "visual": {
+        "schema": 1,
+        "node_positions": {
+          "tide_mouth": { "x": 0.68, "y": 0.82 },
+          "tide_steps": { "x": 0.74, "y": 0.75 },
+          "fungus_south": { "x": 0.79, "y": 0.72 },
+          "fungus_pool": { "x": 0.78, "y": 0.56 },
+          "fungus_upper": { "x": 0.78, "y": 0.41 },
+          "larder_entry": { "x": 0.62, "y": 0.57 },
+          "larder_nest": { "x": 0.49, "y": 0.56 },
+          "ring_south": { "x": 0.55, "y": 0.43 },
+          "ring_center": { "x": 0.54, "y": 0.30 },
+          "sanctuary": { "x": 0.68, "y": 0.11 },
+          "crystal_entry": { "x": 0.38, "y": 0.31 },
+          "crystal_core": { "x": 0.23, "y": 0.31 }
+        }
+      }
+    },
+    "clifftop_observatory.surface": {
+      "mechanics": {
+        "model": "graph",
+        "step_ft": 5,
+        "nodes": {
+          "rotunda_west": { "name": "废墟广场西缘" },
+          "rotunda_center": { "name": "星仪广场" },
+          "camp_bridge": { "name": "西北木桥" },
+          "camp_ruins": { "name": "西北塔房" },
+          "tower_bridge": { "name": "高塔栈桥" },
+          "tower_floor": { "name": "观星高塔" }
+        },
+        "edges": [
+          { "id": "rotunda-west-center", "from": "rotunda_west", "to": "rotunda_center", "cost_ft": 30 },
+          { "id": "rotunda-west-camp-bridge", "from": "rotunda_west", "to": "camp_bridge", "cost_ft": 20 },
+          { "id": "camp-bridge-ruins", "from": "camp_bridge", "to": "camp_ruins", "cost_ft": 15 },
+          { "id": "rotunda-center-tower-bridge", "from": "rotunda_center", "to": "tower_bridge", "cost_ft": 35 },
+          { "id": "tower-bridge-floor", "from": "tower_bridge", "to": "tower_floor", "cost_ft": 20 }
+        ],
+        "starts": { "party": "rotunda_west", "foes": "camp_ruins" }
+      },
+      "environment": { "exits": [] },
+      "visual": {
+        "schema": 1,
+        "node_positions": {
+          "rotunda_west": { "x": 0.43, "y": 0.52 },
+          "rotunda_center": { "x": 0.57, "y": 0.48 },
+          "camp_bridge": { "x": 0.40, "y": 0.34 },
+          "camp_ruins": { "x": 0.31, "y": 0.19 },
+          "tower_bridge": { "x": 0.69, "y": 0.33 },
+          "tower_floor": { "x": 0.76, "y": 0.18 }
+        }
+      }
+    },
+    "dragons_rest.cloister": {
+      "mechanics": {
+        "model": "graph",
+        "step_ft": 5,
+        "nodes": {
+          "harbor_dock": { "name": "海湾栈桥" },
+          "garden_path": { "name": "花圃山径" },
+          "living_gallery": { "name": "居住回廊" },
+          "lower_switchback": { "name": "山道转折" },
+          "winch_house": { "name": "绞盘房" },
+          "dining_hall": { "name": "餐厅与厨房" },
+          "library": { "name": "藏书室" },
+          "upper_stairs": { "name": "上层石阶" },
+          "temple": { "name": "山顶圣堂" }
+        },
+        "edges": [
+          { "id": "dock-garden-path", "from": "harbor_dock", "to": "garden_path", "cost_ft": 50 },
+          { "id": "garden-living-gallery", "from": "garden_path", "to": "living_gallery", "cost_ft": 55 },
+          { "id": "living-lower-switchback", "from": "living_gallery", "to": "lower_switchback", "cost_ft": 90 },
+          { "id": "switchback-winch-house", "from": "lower_switchback", "to": "winch_house", "cost_ft": 60 },
+          { "id": "winch-dining-hall", "from": "winch_house", "to": "dining_hall", "cost_ft": 45 },
+          { "id": "dining-library", "from": "dining_hall", "to": "library", "cost_ft": 55 },
+          { "id": "library-upper-stairs", "from": "library", "to": "upper_stairs", "cost_ft": 70 },
+          { "id": "upper-stairs-temple", "from": "upper_stairs", "to": "temple", "cost_ft": 40 }
+        ],
+        "starts": { "party": "harbor_dock", "foes": "living_gallery" }
+      },
+      "environment": { "exits": [] },
+      "visual": {
+        "schema": 1,
+        "node_positions": {
+          "harbor_dock": { "x": 0.04, "y": 0.91 },
+          "garden_path": { "x": 0.18, "y": 0.69 },
+          "living_gallery": { "x": 0.40, "y": 0.57 },
+          "lower_switchback": { "x": 0.70, "y": 0.47 },
+          "winch_house": { "x": 0.91, "y": 0.31 },
+          "dining_hall": { "x": 0.81, "y": 0.17 },
+          "library": { "x": 0.62, "y": 0.14 },
+          "upper_stairs": { "x": 0.40, "y": 0.20 },
+          "temple": { "x": 0.17, "y": 0.18 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "stormwreck-consequences-policy/1",
+  "morning": {
+    "hour": 8,
+    "minute": 0,
+    "strictly_after_vent": true,
+    "kind": "author_default",
+    "source": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+      "uid": 10,
+      "pointer": "/entries/10/content"
+    },
+    "adoption": "The source says by next morning, not a clock hour. Root approved strictly the next 08:00 as this version's changeable production default."
+  },
+  "crystal": {
+    "object_id": "object.B6.orange_crystal",
+    "room_id": "room.B6",
+    "location_id": "seagrow_caves",
+    "fixed_operation": "one_strong_melee_blow",
+    "source": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+      "uid": 28,
+      "pointer": "/entries/28/content"
+    },
+    "numeric_AC_HP_DC": null,
+    "guard_encounter_id": "stormwreck.B6.guards",
+    "guard_template": "stormwreck_fume_drake",
+    "guard_count": 2,
+    "guard_count_source": {
+      "path": "packs/stormwreck/encounters.json",
+      "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424",
+      "pointer": "/seagrow_caves/3/count"
+    },
+    "pending_template": "stormwreck_fire_snake",
+    "pending_source_pointer": "/火蛇",
+    "pending_count": 1
+  },
+  "templates": {
+    "stormwreck_fume_drake": {
+      "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_fume_drake.json",
+      "sha256": "4fe6e231266da74edf11d65f614c1f10ea413585a04ee472f9ee953252480ac9",
+      "template_fingerprint": "sha256:39a524223bd27f22dcac5daf3f0257aed23871870ec74e0c53b297e28d1f275b",
+      "label": "烟雾龙崽"
+    },
+    "stormwreck_fire_snake": {
+      "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_fire_snake.json",
+      "sha256": "b64e275150d169db71566480e6746e499663024195eae6b5d381fb87e9acca25",
+      "template_fingerprint": "sha256:e3c9e4383a57573fdfc0f73de7a67670532b77804da96b3054f9aa510ae9d7fa",
+      "label": "火蛇"
+    },
+    "stormwreck_harpy": {
+      "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_harpy.json",
+      "sha256": "647b1da1fa6bde6c4cdac246cb71c8ade507d8068714f9c80aa77e61a24d2d0b",
+      "template_fingerprint": "sha256:620fcfe3fd6c51b4d67a218d67b583a42570f6b8764a595fead4c343fd69f44a",
+      "label": "鹰身女妖"
+    },
+    "stormwreck_blue_wyrmling": {
+      "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_blue_wyrmling.json",
+      "sha256": "d5a95bfd2e0ce7594f3a2cc4f6a709aef83640ec66d95458a446bc6e4342bc97",
+      "template_fingerprint": "sha256:6db9a88013822f9e035294b696314f3c790280553c0fa4782905e47d9f42076c",
+      "label": "蓝龙幼龙"
+    },
+    "stormwreck_bronze_wyrmling": {
+      "path": "service/combat_content/source_recipes/templates/stormwreck/stormwreck_bronze_wyrmling.json",
+      "sha256": "191931631e150555511212bccb2776a11bd935fc639492fcd3f73f1a77a511e4",
+      "template_fingerprint": "sha256:0a86032ec3fee8d2113a6bd0d9eb9274cdbed8b0fdf1ebdac0baba31b4a9be1b",
+      "label": "青铜龙幼龙"
+    }
+  },
+  "battle_roles": {
+    "stormwreck.B6.guards": {
+      "location_id": "seagrow_caves",
+      "room_id": "room.B6",
+      "template": "stormwreck_fume_drake",
+      "count": 2,
+      "fact": "B6_guards_cleared"
+    },
+    "stormwreck.shipwreck.harpy": {
+      "location_id": "cursed_shipwreck",
+      "room_id": "room.C1",
+      "template": "stormwreck_harpy",
+      "count": 1,
+      "fact": "harpy_resolved"
+    },
+    "stormwreck.observatory.sparkrender": {
+      "location_id": "clifftop",
+      "room_id": "room.D5",
+      "template": "stormwreck_blue_wyrmling",
+      "count": 1,
+      "fact": "observatory_safe_interaction"
+    }
+  },
+  "npc_names": {
+    "npc.tarak": [
+      "Tarak 塔拉克",
+      "Tarak"
+    ],
+    "npc.runara": [
+      "Runara 卢纳拉",
+      "Runara"
+    ],
+    "npc.sinensa": [
+      "Sinensa",
+      "Sinensa 与真菌人"
+    ],
+    "npc.aidron": [
+      "Aidron"
+    ],
+    "npc.varnoth": [
+      "Varnoth 瓦诺斯",
+      "Varnoth"
+    ]
+  },
+  "npc_rooms": {
+    "npc.tarak": [
+      "room.A1",
+      "room.A4"
+    ],
+    "npc.runara": [
+      "room.A4",
+      "room.A5"
+    ],
+    "npc.sinensa": [
+      "room.B5"
+    ],
+    "npc.aidron": [
+      "room.D6",
+      "room.A1"
+    ],
+    "npc.varnoth": [
+      "room.A1",
+      "room.A4"
+    ]
+  },
+  "gifts": {
+    "ruby_morel": {
+      "entitlement_id": "gift.sinensa.ruby_morel",
+      "npc_ref": "npc.sinensa",
+      "item": "红羊肚菌",
+      "qty": 1,
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 27,
+        "pointer": "/entries/27/content"
+      }
+    },
+    "morel_exchange": {
+      "entitlement_id": "exchange.tarak.ruby_morel",
+      "npc_ref": "npc.tarak",
+      "input_item": "红羊肚菌",
+      "item": "健康灵药",
+      "qty": 1,
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 7,
+        "pointer": "/entries/7/content"
+      }
+    },
+    "key": {
+      "entitlement_id": "reward.moonstone_key",
+      "npc_ref": "npc.runara",
+      "item": "月光石钥匙",
+      "qty": 1,
+      "party_minimum_level": 3,
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 17,
+        "pointer": "/entries/17/content"
+      }
+    },
+    "ending": {
+      "entitlement_id": "reward.ending",
+      "npc_ref": "npc.runara",
+      "per_member": [
+        {
+          "item": "治疗药水",
+          "qty": 1
+        },
+        {
+          "item": "珍珠",
+          "qty": 1,
+          "value_gp": 100
+        }
+      ],
+      "source": {
+        "path": "packs/stormwreck/worldbook.json",
+        "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+        "uid": 43,
+        "pointer": "/entries/43/content"
+      },
+      "value_source": {
+        "path": "packs/stormwreck/track.md",
+        "sha256": "ce5c16e8e87b4f6908bb867e48e77de61c0d789b7e958c322ba68430f6a5a2ff",
+        "adoption": "100gp pearl/person; no direct gold grant."
+      }
+    }
+  },
+  "aidron": {
+    "ordinary_source": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+      "uid": 43,
+      "pointer": "/entries/43/content"
+    },
+    "willing_escort_source": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+      "uid": 12,
+      "pointer": "/entries/12/content"
+    },
+    "normal_exit_facts": [
+      "secret_stair_open",
+      "D6_wall_cleared"
+    ],
+    "ritual_fact": "observatory_ritual_active",
+    "ritual_status": "requires_actual_budgeted_chain_producer",
+    "no_automatic_ritual_start": true
+  },
+  "missing_real_producers": [
+    "C_fire_snake_resolver_and_once_begin",
+    "C_fume_guard_source_battle",
+    "C_harpy_source_battle_or_real_noncombat_outcome",
+    "C_observatory_and_real_room_entry",
+    "A_actual_NPC_presence_and_publication"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "_note": "假模型固定回复 04：战斗拍（她出手之后到再轮到她），register 由引擎定为 combat/short；不写具体数字（假模型不知道这一局的骰子），停在她的下一回合。（棒 BN）",
+ "status": "ok",
+ "output": {
+  "narrator_contract": "narrator/1",
+  "call_id": "<call_id>",
+  "mode": "beat",
+  "prose": "你和最前面那具之间只剩一臂，锈刃带起一串海水。它晃了一下，泡白的手又抬了起来。\n\n另外两具拖着腿围上来，湿沙被踩出一个个水坑。\n\n“Keep your feet, darling. They're slow, not stupid.” “站稳，亲爱的。它们慢，不是傻。”\n\n又轮到你了。",
+  "stop": {
+   "reason": "check_or_engine",
+   "detail": "又轮到 Ada",
+   "awaiting": "ada"
+  },
+  "check_proposals": [],
+  "time_skip_proposal": null,
+  "encounter_proposal": null,
+  "options": [],
+  "action_suggestions": {
+   "ada": [],
+   "leon": []
+  },
+  "next_register": {
+   "occasion": "exploration",
+   "length": "short",
+   "mood": "三具湿透的身体挤成一团。"
+  },
+  "npc_lines": [
+   {
+    "npc_ref": "Leon",
+    "text": "“Keep your feet, darling. They're slow, not stupid.” “站稳，亲爱的。它们慢，不是傻。”",
+    "prose_span": {
+     "start": 65,
+     "end": 135
+    }
+   }
+  ],
+  "env_changes": [
+   {
+    "description": "湿沙被踩出一个个水坑",
+    "prose_span": {
+     "start": 52,
+     "end": 62
+    }
+   }
+  ],
+  "new_facts": [],
+  "nothing_happened": false,
+  "sidequest_signal": null,
+  "sidequest_trigger": null
+ }
+}

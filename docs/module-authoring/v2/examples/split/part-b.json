@@ -1,0 +1,190 @@
+{
+  "schema": "module-author-materials/2",
+  "module_id": "small-gate-example",
+  "draft_id": "sample-b",
+  "scope": {
+    "mode": "sample",
+    "source_refs": [
+      {
+        "block_id": "s001.p0001",
+        "start": 74,
+        "end": 100
+      },
+      {
+        "block_id": "s001.p0001",
+        "start": 101,
+        "end": 122
+      },
+      {
+        "block_id": "s001.p0001",
+        "start": 123,
+        "end": 149
+      },
+      {
+        "block_id": "s001.p0001",
+        "start": 150,
+        "end": 179
+      }
+    ],
+    "purpose": "共同规则、祝福和未取得的外部附录"
+  },
+  "units": [
+    {
+      "id": "unit.common",
+      "title": "祝福通则",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 74,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "id": "unit.wind",
+      "title": "风之祝福",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 101,
+          "end": 122
+        }
+      ]
+    },
+    {
+      "id": "unit.water",
+      "title": "水之祝福",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 123,
+          "end": 149
+        }
+      ]
+    },
+    {
+      "id": "unit.seal",
+      "title": "缺失附录的规则引用",
+      "refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 150,
+          "end": 179
+        }
+      ]
+    }
+  ],
+  "read_bindings": [
+    {
+      "id": "read.common",
+      "unit_id": "unit.common"
+    },
+    {
+      "id": "read.wind",
+      "unit_id": "unit.wind"
+    },
+    {
+      "id": "read.water",
+      "unit_id": "unit.water"
+    },
+    {
+      "id": "read.seal",
+      "unit_id": "unit.seal"
+    }
+  ],
+  "mechanisms": [
+    {
+      "id": "mechanism.seal",
+      "label": "启封规则待补",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 150,
+          "end": 179
+        }
+      ],
+      "open_items": [
+        {
+          "question": "被引用附录规定的开启条件是什么？",
+          "impact": "可保存和查阅本条来源，暂不能据它结算启封。"
+        }
+      ]
+    }
+  ],
+  "co_reads": [
+    {
+      "id": "group.wind",
+      "trigger_bindings": [
+        "read.wind"
+      ],
+      "required_bindings": [
+        "read.common"
+      ],
+      "reason": "本项祝福与接受通则共同读取。",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 101,
+          "end": 122
+        },
+        {
+          "block_id": "s001.p0001",
+          "start": 74,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "id": "group.water",
+      "trigger_bindings": [
+        "read.water"
+      ],
+      "required_bindings": [
+        "read.common"
+      ],
+      "reason": "本项祝福与接受通则共同读取。",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 123,
+          "end": 149
+        },
+        {
+          "block_id": "s001.p0001",
+          "start": 74,
+          "end": 100
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "item_id": "original.common",
+      "unit_ids": [
+        "unit.common"
+      ],
+      "status": "handled"
+    },
+    {
+      "item_id": "original.wind",
+      "unit_ids": [
+        "unit.wind"
+      ],
+      "status": "handled"
+    },
+    {
+      "item_id": "original.water",
+      "unit_ids": [
+        "unit.water"
+      ],
+      "status": "handled"
+    },
+    {
+      "item_id": "original.seal",
+      "unit_ids": [
+        "unit.seal"
+      ],
+      "status": "handled"
+    }
+  ]
+}

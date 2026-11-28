@@ -1,0 +1,27 @@
+.memory-tool { color: var(--text, #e5ded1); border: 1px solid var(--border, #52615c); background: transparent; border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; white-space: nowrap; }
+.memory-tool:hover { background: #8caa9b1a; }
+.memory-tool:focus-visible, .memory-panel button:focus-visible { outline: 2px solid #c7b78a; outline-offset: 3px; }
+.memory-tool:disabled { opacity: .5; cursor: default; }
+.memory-panel { color: var(--ink, #292e27); line-height: 1.7; }
+.memory-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.memory-heading h3 { margin: 0; font-size: 19px; }
+.memory-heading p, .memory-action p { margin: 4px 0 0; }
+.memory-muted, .memory-action p { color: var(--muted, #726b57); font-size: 13px; }
+.memory-counts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
+.memory-counts > div { background: #5772480a; border: 1px solid var(--line, #b7a883); border-radius: 9px; padding: 12px 14px; }
+.memory-counts dt { font-size: 12px; color: var(--muted, #726b57); }
+.memory-counts dd { margin: 3px 0 0; color: #5c4529; font-size: 20px; }
+.memory-notice, .memory-receipt, .memory-warning, .memory-error { padding: 12px 15px; border-radius: 8px; margin: 16px 0; background: #57724812; }
+.memory-receipt { border: 1px solid #63784b70; }
+.memory-receipt p { margin: 5px 0; }
+.memory-warning { background: #a6873e18; color: #6b4b23; }
+.memory-error { background: #ad655c20; color: #893e34; }
+.memory-plans { list-style: none; margin: 20px 0; padding: 0; max-height: 28vh; overflow: auto; }
+.memory-plans li { display: flex; gap: 13px; align-items: flex-start; border-bottom: 1px solid #b7a88370; padding: 14px 0; }
+.memory-plans li strong { font-weight: 500; }
+.memory-plans li p { margin: 3px 0; font-size: 13px; color: var(--muted, #726b57); }
+.memory-badge { flex-shrink: 0; font-size: 12px; padding: 1px 7px; border-radius: 5px; border: 1px solid #627c506b; color: #40573a; }
+.memory-badge.awaiting_replacement, .memory-badge.needs_review { color: #6b4b23; border-color: #92773780; }
+.memory-action { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding-top: 8px; }
+.memory-panel .dialog-actions { margin-top: 26px; }
+@media (max-width: 650px) { .memory-counts { grid-template-columns: repeat(2, 1fr); } .memory-action { align-items: flex-start; flex-direction: column; } }

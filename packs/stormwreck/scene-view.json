@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "scenes": {
+    "cursed_shipwreck.lower_deck": {
+      "audience": "player",
+      "topology": "all",
+      "location": "cursed_shipwreck",
+      "title": "沉船下层",
+      "background": {
+        "file": "maps/compass-rose-lower-deck-player-v1.webp",
+        "alt": "罗盘玫瑰号沉船下层积水甲板"
+      }
+    },
+    "seagrow_caves.main": {
+      "audience": "player",
+      "topology": "all",
+      "location": "seagrow_caves",
+      "title": "海藻洞窟",
+      "background": {
+        "file": "maps/seagrow-caves-player-v1.webp",
+        "alt": "潮汐水道与发光菌丛交错的海藻洞窟"
+      }
+    },
+    "clifftop_observatory.surface": {
+      "audience": "player",
+      "topology": "all",
+      "location": "clifftop",
+      "title": "崖顶观星台",
+      "background": {
+        "file": "maps/clifftop-observatory-player-v1.webp",
+        "alt": "海上玄武岩柱之间的崖顶观星台遗址"
+      }
+    },
+    "dragons_rest.cloister": {
+      "audience": "player",
+      "topology": "all",
+      "location": "dragons_rest",
+      "title": "巨龙憩所",
+      "background": {
+        "file": "maps/dragons-rest-player-v1.webp",
+        "alt": "沿海崖而建的巨龙憩所回廊与山顶圣堂"
+      }
+    }
+  }
+}

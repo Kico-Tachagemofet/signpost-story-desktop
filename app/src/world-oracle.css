@@ -1,0 +1,255 @@
+.world-oracle-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.world-oracle-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.oracle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #d8cfc2);
+  background: var(--surface, rgba(255, 253, 249, 0.92));
+  color: var(--ink, #2b241d);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.oracle-pill:hover:not(:disabled) {
+  border-color: var(--accent, #8b5a2b);
+}
+
+.oracle-pill.is-open {
+  border-color: var(--accent, #8b5a2b);
+  background: rgba(139, 90, 43, 0.1);
+  font-weight: 600;
+}
+
+.oracle-pill-badge {
+  font-style: normal;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent, #8b5a2b);
+  color: #fff;
+}
+
+.world-oracle-drawer {
+  border: 1px solid var(--border, #d8cfc2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: rgba(252, 249, 243, 0.96);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.oracle-drawer-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding-bottom: 6px;
+}
+
+.oracle-head-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.oracle-model-select {
+  max-width: 240px;
+  font-size: 12px;
+}
+
+.oracle-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.oracle-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.oracle-input-row input {
+  flex: 1;
+}
+
+.oracle-kind-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oracle-kind-btn {
+  padding: 3px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border, #d8cfc2);
+  background: transparent;
+  cursor: pointer;
+}
+
+.oracle-kind-btn.is-active {
+  background: var(--accent, #8b5a2b);
+  border-color: var(--accent, #8b5a2b);
+  color: #fff;
+}
+
+.oracle-result-card,
+.oracle-sq-card {
+  border: 1px solid rgba(139, 90, 43, 0.22);
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oracle-omen-prose {
+  margin: 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.oracle-sign-quote {
+  margin: 0;
+  padding-left: 8px;
+  border-left: 2px solid var(--accent, #8b5a2b);
+  color: var(--muted, #6b5e51);
+  font-size: 12.5px;
+}
+
+.oracle-result-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.oracle-ok-tag {
+  color: #2c6e49;
+  font-weight: 500;
+}
+
+.oracle-fold-details {
+  font-size: 12px;
+  color: var(--muted, #6b5e51);
+}
+
+.oracle-fold-raw {
+  margin: 4px 0 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.04);
+  white-space: pre-wrap;
+  font-size: 11.5px;
+}
+
+.oracle-locked-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.oracle-lock-chip {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgba(139, 90, 43, 0.12);
+}
+
+.oracle-hook-line,
+.oracle-note,
+.oracle-meta-line {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted, #6b5e51);
+}
+
+.oracle-sq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.oracle-sq-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.oracle-sq-options,
+.oracle-sq-actions,
+.oracle-sq-resolve-row,
+.oracle-sq-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.oracle-sq-resolve-row input {
+  flex: 1;
+}
+
+.oracle-seal-pill {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(43, 36, 29, 0.08);
+}
+
+.oracle-reveal-box {
+  border-top: 1px dashed rgba(0, 0, 0, 0.14);
+  padding-top: 6px;
+  font-size: 12.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oracle-reveal-box p {
+  margin: 0;
+}
+
+.oracle-reveal-box ul {
+  margin: 4px 0 0 16px;
+  padding: 0;
+}
+
+.oracle-error {
+  margin: 0;
+  color: #a63429;
+  font-size: 12.5px;
+}
+
+.spirit-yin-downgrade {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}

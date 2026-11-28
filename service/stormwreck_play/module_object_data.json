@@ -1,0 +1,13 @@
+{
+  "schema": "stormwreck-module-objects/1",
+  "source_worldbook_sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321",
+  "objects": [
+    {"id":"object.D4.hidden_cache","name":"墙面暗格","room_id":"room.D4","location_id":"clifftop","uid":41,"knowledge_key":"knowledge.D4.cache_found","public_text":"已找到的暗格里有一瓶抗闪电药水和10枚金币。","items":[{"item":"抗闪电药水","qty":1}],"gold":10},
+    {"id":"object.D6.battleaxe_plus1","name":"+1战斧","room_id":"room.D6","location_id":"clifftop","uid":43,"knowledge_key":"knowledge.D6.battleaxe_located","public_text":"书库碎物中已找到的一把+1战斧。","items":[{"item":"+1战斧","qty":1}],"gold":0},
+    {"id":"object.D6.hold_person_scroll","name":"定人术法术卷轴","room_id":"room.D6","location_id":"clifftop","uid":43,"knowledge_key":"knowledge.D6.scroll_located","public_text":"书库碎物中已找到的一份定人术法术卷轴。","items":[{"item":"定人术法术卷轴","qty":1}],"gold":0}
+  ],
+  "ordinary_D6_search_order":["object.D6.battleaxe_plus1","object.D6.hold_person_scroll"],
+  "ordinary_D6_search_order_kind":"root_approved_author_default_book_listing_order",
+  "mechanical_use_supported":false,
+  "pending_mechanical_ports":["actual_item_definition_equipment","scroll_consumption","potion_effect"]
+}

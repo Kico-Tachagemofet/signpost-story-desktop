@@ -1,0 +1,234 @@
+{
+  "schema": "demo-mechanics/1",
+  "party": {
+    "Ada": {
+      "entity_id": "entity-000001",
+      "role": "Bard 5 / Lore",
+      "controller": "player",
+      "auto": false,
+      "hp": 38,
+      "max": 38,
+      "temp_hp": 0,
+      "ac": 13,
+      "init": 2,
+      "con_save": 2,
+      "speed": 30,
+      "attack": {
+        "name": "刺剑",
+        "bonus": 5,
+        "weapon": "1d8+2",
+        "mode": "d20"
+      },
+      "spell_dc": 15,
+      "spell_mod": 4,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 2
+      },
+      "slots_max": {
+        "1": 4,
+        "2": 3,
+        "3": 2
+      },
+      "spells": [
+        "治疗真言",
+        "不谐低语",
+        "匕首之云",
+        "恶意嘲笑",
+        "妖火",
+        "塔莎狂笑",
+        "定人术",
+        "小幻象"
+      ],
+      "bardic": {
+        "left": 4,
+        "max": 4,
+        "die": "d8"
+      },
+      "saves": {
+        "力量": 0,
+        "敏捷": 5,
+        "体质": 2,
+        "智力": 1,
+        "感知": 0,
+        "魅力": 7
+      },
+      "abilities": {
+        "力量": 0,
+        "敏捷": 2,
+        "体质": 2,
+        "智力": 1,
+        "感知": 0,
+        "魅力": 4
+      },
+      "skills": {
+        "游说": 7,
+        "表演": 7,
+        "洞悉": 3,
+        "调查": 4
+      },
+      "conditions": {},
+      "notes": "中性演示角色；旅途中收集故事的吟游诗人。",
+      "behavior": "战术",
+      "ai": {
+        "schema": 1,
+        "target": "softest",
+        "move": "engage",
+        "preferred_range_ft": {
+          "min": 0,
+          "max": 0
+        },
+        "guard_radius_ft": 0
+      },
+      "build": {
+        "race": "Half-Elf",
+        "classes": [
+          {
+            "class": "Bard",
+            "subclass": "Lore",
+            "level": 5
+          }
+        ],
+        "scores": {
+          "力量": 10,
+          "敏捷": 14,
+          "体质": 14,
+          "智力": 12,
+          "感知": 10,
+          "魅力": 18
+        },
+        "attack_mode": "d20"
+      }
+    },
+    "Leon": {
+      "entity_id": "entity-000002",
+      "role": "Rogue 5 / Thief",
+      "controller": "autonomous_player",
+      "auto": true,
+      "hp": 38,
+      "max": 38,
+      "temp_hp": 0,
+      "ac": 15,
+      "init": 4,
+      "con_save": 2,
+      "speed": 30,
+      "cunning_action": true,
+      "attack": {
+        "name": "短剑",
+        "bonus": 7,
+        "weapon": "1d6+4",
+        "sneak": "3d6",
+        "mode": "d20"
+      },
+      "spells": [
+        "小幻象"
+      ],
+      "saves": {
+        "力量": 0,
+        "敏捷": 7,
+        "体质": 2,
+        "智力": 4,
+        "感知": 1,
+        "魅力": 0
+      },
+      "abilities": {
+        "力量": 0,
+        "敏捷": 4,
+        "体质": 2,
+        "智力": 1,
+        "感知": 1,
+        "魅力": 0
+      },
+      "skills": {
+        "隐匿": 7,
+        "巧手": 7,
+        "察觉": 4,
+        "调查": 4
+      },
+      "conditions": {},
+      "notes": "中性演示角色；谨慎观察道路与遗迹的独立探路者。",
+      "behavior": "战术",
+      "ai": {
+        "schema": 1,
+        "target": "softest",
+        "move": "engage",
+        "preferred_range_ft": {
+          "min": 0,
+          "max": 0
+        },
+        "guard_radius_ft": 0
+      },
+      "build": {
+        "race": "High Elf",
+        "classes": [
+          {
+            "class": "Rogue",
+            "subclass": "Thief",
+            "level": 5
+          }
+        ],
+        "scores": {
+          "力量": 10,
+          "敏捷": 18,
+          "体质": 14,
+          "智力": 12,
+          "感知": 12,
+          "魅力": 10
+        },
+        "attack_mode": "d20"
+      }
+    }
+  },
+  "selected_party": {
+    "format": "neutral-demo-party/1",
+    "party": {
+      "entity-000001": {
+        "name": "Ada",
+        "race": "Half-Elf",
+        "class": "Bard",
+        "subclass": "Lore",
+        "armor": "皮甲",
+        "feats": [],
+        "gear": [],
+        "weapons": [
+          "刺剑"
+        ],
+        "spells": [
+          "治疗真言",
+          "不谐低语",
+          "匕首之云",
+          "恶意嘲笑",
+          "妖火",
+          "塔莎狂笑",
+          "定人术",
+          "小幻象"
+        ]
+      },
+      "entity-000002": {
+        "name": "Leon",
+        "race": "High Elf",
+        "class": "Rogue",
+        "subclass": "Thief",
+        "armor": "皮甲",
+        "feats": [],
+        "gear": [],
+        "weapons": [
+          "短剑",
+          "匕首",
+          "短弓"
+        ],
+        "spells": [
+          "小幻象"
+        ]
+      }
+    },
+    "rule_adoption": "Fresh neutral demo using the installed Bard/Rogue adapters and standard d20 attacks.",
+    "source_refs": [
+      {
+        "path": "party/demo-mechanics.json",
+        "purpose": "Fresh application-owned demo mechanical definitions"
+      }
+    ]
+  }
+}

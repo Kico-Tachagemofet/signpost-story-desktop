@@ -1,0 +1,273 @@
+{
+  "schema": "module-author-acceptance/2",
+  "module_id": "small-gate-example",
+  "scope": {
+    "mode": "sample",
+    "source_refs": [
+      {
+        "block_id": "s001.p0001"
+      }
+    ],
+    "purpose": "用中性短例说明稀疏字段、同源入口、个人发现与定向共读。"
+  },
+  "basis": "original_source",
+  "prepared_by": "v2文档作者；这是与材料同时编写的合成教学样例，不是独立验收证据。",
+  "inventory": [
+    {
+      "id": "original.room",
+      "label": "room",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ]
+    },
+    {
+      "id": "original.lock",
+      "label": "lock",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 43,
+          "end": 73
+        }
+      ]
+    },
+    {
+      "id": "original.common",
+      "label": "common",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 74,
+          "end": 100
+        }
+      ]
+    },
+    {
+      "id": "original.wind",
+      "label": "wind",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 101,
+          "end": 122
+        }
+      ]
+    },
+    {
+      "id": "original.water",
+      "label": "water",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 123,
+          "end": 149
+        }
+      ]
+    },
+    {
+      "id": "original.seal",
+      "label": "缺失附录的规则引用",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 150,
+          "end": 179
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "room-public",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001"
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.room"
+        ],
+        "view": "public"
+      },
+      "expect": {
+        "contains": [
+          "东门旁站着守门人莉拉，墙上挂着一把铜钥匙。"
+        ],
+        "absent": [
+          "一只鹭鸟"
+        ]
+      }
+    },
+    {
+      "id": "person-context",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001"
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.lila"
+        ],
+        "view": "public"
+      },
+      "expect": {
+        "contains": [
+          "守门人莉拉"
+        ],
+        "absent": [
+          "东门旁",
+          "铜钥匙"
+        ]
+      }
+    },
+    {
+      "id": "observer-after",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001"
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.room"
+        ],
+        "view": "character",
+        "character_id": "observer",
+        "facts": {
+          "by_character": {
+            "observer": [
+              "key.mark-seen"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "contains": [
+          "钥匙柄刻着一只鹭鸟"
+        ]
+      }
+    },
+    {
+      "id": "other-not-observer",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001"
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.room"
+        ],
+        "view": "character",
+        "character_id": "other",
+        "facts": {
+          "by_character": {
+            "observer": [
+              "key.mark-seen"
+            ]
+          }
+        }
+      },
+      "expect": {
+        "contains": [
+          "东门旁站着守门人莉拉，墙上挂着一把铜钥匙。"
+        ],
+        "absent": [
+          "一只鹭鸟"
+        ]
+      }
+    },
+    {
+      "id": "one-gift",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001"
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.wind"
+        ],
+        "view": "gm"
+      },
+      "expect": {
+        "contains": [
+          "接受一种祝福前须自愿触碰石碑；每种祝福只能接受一次。",
+          "风之祝福让接受者飞行10分钟；结束时降落。"
+        ],
+        "absent": [
+          "水之祝福让接受者在水下呼吸10分钟；结束时恢复常态。"
+        ]
+      }
+    },
+    {
+      "id": "one-gift-budget",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 101,
+          "end": 122
+        },
+        {
+          "block_id": "s001.p0001",
+          "start": 74,
+          "end": 100
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.wind"
+        ],
+        "view": "gm",
+        "max_chars": 1
+      },
+      "expect": {
+        "missing_binding_ids": [
+          "read.wind",
+          "read.common"
+        ],
+        "excluded_unit_ids": [
+          "unit.wind",
+          "unit.common",
+          "unit.water"
+        ]
+      }
+    },
+    {
+      "id": "two-entrances-one-source",
+      "source_refs": [
+        {
+          "block_id": "s001.p0001",
+          "start": 0,
+          "end": 42
+        }
+      ],
+      "request": {
+        "binding_ids": [
+          "read.room",
+          "read.lila"
+        ],
+        "view": "public",
+        "max_chars": 21
+      },
+      "expect": {
+        "exact_text": "东门旁站着守门人莉拉，墙上挂着一把铜钥匙。",
+        "returned_chars": 21,
+        "included_unit_ids": [
+          "unit.room"
+        ],
+        "missing_count": 0,
+        "fulfilled_binding_ids": [
+          "read.room",
+          "read.lila"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "schema": "prompt-toolbox-resources/1",
+  "version": "2026-11-01",
+  "sources": [
+    {
+      "source_id": "resident.expression",
+      "revision": "1",
+      "name": "常驻写作与抗机械化",
+      "file": "resident.expression.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-26-bhaal-positive-v0.4.2\\01_文学叙述预设_v0.4.2_正向版.md",
+        "lines": [
+          3,
+          22
+        ],
+        "source_version": "v0.4.2",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "shared.detail-selection",
+      "revision": "1",
+      "name": "具体细节与艺术选择",
+      "file": "shared.detail-selection.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-26-bhaal-positive-v0.4.2\\01_文学叙述预设_v0.4.2_正向版.md",
+        "lines": [
+          36,
+          40
+        ],
+        "source_version": "v0.4.2",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "place-anomaly.heading",
+      "revision": "1",
+      "name": "场所与异常标题",
+      "file": "place-anomaly.heading.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-26-craft-fewshot-v0.5\\01_文学叙述预设_v0.5_含手法短例.md",
+        "lines": [
+          1,
+          2
+        ],
+        "source_version": "v0.5",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "place-anomaly.intro",
+      "revision": "1",
+      "name": "初见旁观与手法共用说明",
+      "file": "place-anomaly.intro.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-26-craft-fewshot-v0.5\\01_文学叙述预设_v0.5_含手法短例.md",
+        "lines": [
+          24,
+          37
+        ],
+        "source_version": "v0.5",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "place-anomaly.methods",
+      "revision": "1",
+      "name": "场所与异常方法及全部原例",
+      "file": "place-anomaly.methods.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-26-craft-fewshot-v0.5\\01_文学叙述预设_v0.5_含手法短例.md",
+        "lines": [
+          43,
+          146
+        ],
+        "source_version": "v0.5",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "social.adapter",
+      "revision": "1",
+      "name": "世情表达伴随说明",
+      "file": "social.adapter.md",
+      "editable": true,
+      "provenance": {
+        "path": "service\\prompts\\styles\\sultan_adapter.md",
+        "lines": null,
+        "source_version": "T063-approved",
+        "approved_removals": [
+          "实际仍只输出底层规定的 narrator/1 JSON；",
+          "以设置中冻结的文风选择为准，"
+        ]
+      }
+    },
+    {
+      "source_id": "social.narrative",
+      "revision": "1",
+      "name": "世情叙事全文",
+      "file": "social.narrative.md",
+      "editable": true,
+      "provenance": {
+        "path": "service\\prompts\\styles\\sultan.md",
+        "lines": null,
+        "source_version": "T063-approved",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "npc.portrayal",
+      "revision": "1",
+      "name": "NPC塑造技法全文",
+      "file": "npc.portrayal.md",
+      "editable": true,
+      "provenance": {
+        "path": "handoffs\\style-tool-tests\\2026-10-27-npc-shaping-v0.1\\01_NPC塑造技法_v0.1.md",
+        "lines": [
+          1,
+          61
+        ],
+        "source_version": "v0.1",
+        "approved_removals": []
+      }
+    },
+    {
+      "source_id": "system.expression-scope",
+      "revision": "1",
+      "name": "文学材料交付作用域",
+      "file": "system.expression-scope.md",
+      "editable": false,
+      "provenance": {
+        "path": "handoffs/2026-11-01-prompt-diy-integration/s0-text-seams.md",
+        "source_version": "Ada-approved-2026-11-01",
+        "lines": null
+      }
+    }
+  ],
+  "packages": [
+    {
+      "package_id": "package.place-anomaly",
+      "revision": "1",
+      "name": "场所与异常",
+      "purpose": "普通初见、陌生经验、认知变化；高异常时由导演突出场面重点。",
+      "prerequisites": "",
+      "readers": [
+        "director",
+        "actor"
+      ],
+      "source_ids": [
+        "place-anomaly.heading",
+        "place-anomaly.intro",
+        "shared.detail-selection",
+        "place-anomaly.methods"
+      ]
+    },
+    {
+      "package_id": "package.social-narrative",
+      "revision": "1",
+      "name": "世情叙事",
+      "purpose": "人物事务、来意、底线、真诚与实际后果；不限于交易。",
+      "prerequisites": "",
+      "readers": [
+        "director",
+        "actor"
+      ],
+      "source_ids": [
+        "social.adapter",
+        "social.narrative"
+      ]
+    },
+    {
+      "package_id": "package.npc-portrayal",
+      "revision": "1",
+      "name": "NPC塑造",
+      "purpose": "当前场景重点是某位模组NPC，其故事与人设需要充分、复杂完整展现。",
+      "prerequisites": "",
+      "readers": [
+        "director",
+        "actor"
+      ],
+      "source_ids": [
+        "npc.portrayal"
+      ]
+    }
+  ],
+  "resident_sources": [
+    "resident.expression",
+    "shared.detail-selection"
+  ],
+  "technical_sources": [
+    "system.expression-scope"
+  ]
+}

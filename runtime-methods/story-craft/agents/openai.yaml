@@ -1,0 +1,4 @@
+interface:
+  display_name: "故事创作手法"
+policy:
+  allow_implicit_invocation: false

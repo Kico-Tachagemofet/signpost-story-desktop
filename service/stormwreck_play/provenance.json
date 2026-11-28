@@ -1,0 +1,233 @@
+{
+  "schema": "stormwreck-private-provenance/1",
+  "sources": {
+    "manifest.json": {
+      "path": "packs/stormwreck/manifest.json",
+      "sha256": "a042511db372060f0ee3a1f3d91639161af8f495c7bc4a4031c67a2f02592917"
+    },
+    "map.json": {
+      "path": "packs/stormwreck/map.json",
+      "sha256": "1d446f7cd2db96b06b1c4c9df0b0f226774804a30c7a1495689b4beeb5e77ad4"
+    },
+    "world.md": {
+      "path": "packs/stormwreck/world.md",
+      "sha256": "123355e9949f5461f12c73cf36eb777a2541322c80e144d2c5b35d241001ad6e"
+    },
+    "track.md": {
+      "path": "packs/stormwreck/track.md",
+      "sha256": "ce5c16e8e87b4f6908bb867e48e77de61c0d789b7e958c322ba68430f6a5a2ff"
+    },
+    "hooks.json": {
+      "path": "packs/stormwreck/hooks.json",
+      "sha256": "19e93854e4f9bc88ec1449060cb3f034129072b29b00817d7e4f5c11638ad632"
+    },
+    "encounters.json": {
+      "path": "packs/stormwreck/encounters.json",
+      "sha256": "dc38f969e356fcd40152077e3458b5d0e8800ef67c61c04dcc61587384be5424"
+    },
+    "worldbook.json": {
+      "path": "packs/stormwreck/worldbook.json",
+      "sha256": "4959dbc6be5afcd534deb0df78b7f05fde2401ab75dfbc0bad091f8942abd321"
+    },
+    "spatial.json": {
+      "path": "packs/stormwreck/spatial.json",
+      "sha256": "9fe5db4508ed4b6000488c74b39fceef56096bdbc3705d6706def00d8d58eda8"
+    },
+    "scene-view.json": {
+      "path": "packs/stormwreck/scene-view.json",
+      "sha256": "c90156b8f314555a6e2b7fce4291811fa9b4eeca14c0bd95eb7d5ecaba21619d"
+    }
+  },
+  "entries": {
+    "6": {
+      "uid": 6,
+      "comment": "NPC Runara",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc name=\"Elder Runara\" key_area=\"Dragon's Rest\">\nSurface: the calm, wise, elderly keeper of Dragon's Rest — weathered brown skin, white hair in tight braids, kindly hazel eyes, a simple white robe. Greets newcomers: \"Welcome to Dragon's Rest. May Bahamut's guidance lead you to whatever you seek.\" Her mission: help those whose lives were shaped by violence find a path to peace; ultimately she dreams of chromatic and metallic dragons coexisting.\nAttitude: starts indifferent; turns friendly the moment the party shows it cares for the cloister (fighting the beach zombies, taking a quest); turns hostile if they harm any resident, and demands amends.\n[GM-ONLY · reveal only when earned] She is an adult BRONZE DRAGON in disguise. Centuries ago she slew a blue-dragon rival (Sparkrender's grandsire) at the observatory; now weary of strife. She keeps a secret lair in an undersea cave, entering and leaving only in the open ocean out of sight. The residents know her nature but never speak of it to visitors. She reveals herself (\"a flash like silent lightning\") only after the party has dealt with the zombies, the myconids, and the shipwreck — then asks them to save the lost bronze wyrmling Aidron and hands them the MOONSTONE KEY (a 3-inch hexagonal moonstone prism with a dragon's head on one end).\n[Safety net] She will not fight the party's battles, but she watches over them — see the \"Saved by Runara\" reset. She withholds the moonstone key and observatory directions until the party is ready (level 3).\n</npc>\n<%_ } _%>"
+    },
+    "7": {
+      "uid": 7,
+      "comment": "NPC Tarak (Seagrow quest-giver)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc name=\"Tarak\" key_area=\"Dragon's Rest\">\nA human man in late middle age — freckled skin tanned dark, graying auburn hair and beard, gray-blue eyes, faded abstract tattoos climbing his neck. An avid botanist who tends the cloister's garden plots; soft-spoken, generous with herb-lore. He starts friendly.\nHidden past: he was once a ruthless poisoner for a thieves' guild, the Gilded Gallows of Elturgard (a gold hangman's noose hides in his tattoos). His last job killed his own lover; he fled, and now spends his life atoning. Pry into his past and he cools to indifferent, then cold and avoidant if pushed; he opens up only to trusted friends.\n[Quest — SEAGROW CAVES] He trades with the myconids of the sea caves for heart-cap mushrooms (which he brews into potions of healing), but a fearsome fungal-octopus guardian has turned him away. He asks the party to find out what's wrong, gives them a foul-smelling sack of food scraps as a peace-offering to the myconids, and two potions of healing. He can turn heart-cap mushrooms into potions of healing and a ruby morel into an elixir of health.\n</npc>\n<%_ } _%>"
+    },
+    "8": {
+      "uid": 8,
+      "comment": "NPC Varnoth (Shipwreck quest-giver)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc name=\"Varnoth\" key_area=\"Dragon's Rest\">\nA human WOMAN, her once-muscled frame thinned with age — close-cropped black hair, scarred light-brown skin, a milky blind left eye, an elegant wood-and-metal prosthetic right leg below the knee. Gruff, but observant and empathetic; above all she believes in second chances. She keeps a set of mason's tools and maintains the temple.\nOnce she was the feared General Varnoth Wender of the mercenary company the Azure Wolves. She starts indifferent but warms to friendly over talk of history, ethics, and how one person's actions shape the world.\n[Quest — CURSED SHIPWRECK] She and the kobold Rix recently watched a ship abruptly veer off course and smash on the northern rocks. She suspects the wrecks are linked to the island's troubles and asks the party to investigate; Runara points them to the old wreck of Compass Rose for the answer.\n</npc>\n<%_ } _%>"
+    },
+    "9": {
+      "uid": 9,
+      "comment": "NPC Myla & the kobolds",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc_group name=\"Dragon's Rest kobolds\">\nNine lawful-good kobolds, utterly devoted to Runara and sharing her ideals of justice and compassion. Sensitive to sunlight, they work by night. Initially friendly; good for comic relief, a grounded perspective, or a nudge when the players are stuck — pick one or two to bring to life, don't juggle all nine.\n- MYLA — a winged kobold tinkerer, brilliant with alchemy, engineering, and magic; she sells the party any standard equipment. Stirges maimed her wings; Runara nursed her back. Her brothers MEK and MINN abandoned her for dead and now serve Sparkrender at the observatory.\n- RIX — pious, tends the temple as Runara's assistant, adores puns; she witnessed the recent shipwreck.\n- Others (flavor): Agga (terse, keeps order), Blepp (sure he's supernaturally lucky, prizes an ordinary \"magic\" dagger), Frub (boundless energy, endless questions), Kilnip (insomniac, tired but chatty), Laylee (tinkerer, Myla's helper — no longer allowed near the alchemical fire), Mumpo (stole a copper from Runara's hoard, thinks she never noticed; she did), Zark (rude, fond of colorful insults).\n</npc_group>\n<%_ } _%>"
+    },
+    "10": {
+      "uid": 10,
+      "comment": "NPC Sinensa & the myconids",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc_group name=\"Seagrow myconids\">\nA colony of myconids — fungus-folk who live by dim bioluminescence and cannot abide sunlight. They once traded rare fungi to Tarak for the cloister's food scraps. Now a BLIGHT (fumes from Sharruth's tomb, vented through their crystal cave) is poisoning them, twisting their gardens, and has laid low their leader.\n- SINENSA — the colony's leader, fallen unconscious after going into the crystal cave to investigate the foul smell; two adults keep Sinensa alive with spores from a glowing red \"ruby morel,\" but it is a losing battle. Only ending the blight can save Sinensa.\n- Communication: adults speak mind-to-mind through Rapport Spores (telepathy across language; carries raw emotion, not invasive). Wounded myconids release Distress Spores that summon the others.\n- Disposition: start hostile-but-not-malicious — they warn intruders to leave before they fight. Mentioning Tarak or showing his offering eases them; defeating the violet fungi in the fungus farm earns an escort and turns the colony indifferent; shattering the orange crystal (ending the blight) turns them friendly and wakes Sinensa by next morning.\n</npc_group>\n<%_ } _%>"
+    },
+    "11": {
+      "uid": 11,
+      "comment": "NPC Sparkrender (villain)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc name=\"Sparkrender\" key_area=\"Clifftop Observatory\">\nAn arrogant young BLUE dragon wyrmling (lightning, NOT red) — grandson of the blue rival Runara slew. Lithe, lightning arcing around his horns; he lairs in the observatory tower atop his fledgling hoard. He boasts in the name of Tiamat and chromatic supremacy (\"Bow down to the children of Tiamat!\"). Like his ancestor he covets the destructive magic lingering at the site; like Runara he has gathered kobolds (lawful evil, cruel) to serve him.\nPlan: a ritual timed to the comet called the King-Killer Star — to awaken the spirits of the five dead dragons of the isle and bind them to his will, at the COST of the captive Aidron's life, transforming himself into a draconic avatar.\nIn combat: he opens with his lightning breath and uses it whenever it is ready. If the ritual has NOT begun, he fights until badly wounded, then swears vengeance and flees the island (\"I swear by Eldenemir the Raging Storm and the five heads of Tiamat...\"). If the ritual IS underway, he fights to the death — too much is riding on it. (His stats and breath come from the engine.)\n</npc>\n<%_ } _%>"
+    },
+    "12": {
+      "uid": 12,
+      "comment": "NPC Aidron (captive ally)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<npc name=\"Aidron\" key_area=\"Clifftop Observatory\">\nA BRONZE dragon wyrmling about the size of a bear, greenish-bronze metal — Runara's former student. Five days before the party arrived he rejected her teaching of peace, stormed off to the observatory, clashed with Sparkrender, and was overpowered and imprisoned (bound or walled into the secret library below the tower). He hates chromatic dragons more than he ever disagreed with Runara.\nFreed, he is grateful, eager, and ashamed he couldn't beat Sparkrender alone; he will fly up and fight the blue wyrmling at the party's side (too weak to win alone — he needs them). He can shove Sparkrender back with his repulsion breath. Once it's over he gladly returns to Dragon's Rest with the party.\n</npc>\n<%_ } _%>"
+    },
+    "13": {
+      "uid": 13,
+      "comment": "地点 Dragon's Rest (hub)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<location name=\"Dragon's Rest\" role=\"hub\">\nA tiny clifftop cloister on the island's north side — a haven where the world-weary come for peace and reconciliation, led by Elder Runara and home to nine kobolds plus Tarak and Varnoth. An open-air temple crowns the cliff; a long path winds up from a rickety dock and rowboat, doorways cut into the rock along the way. This is the party's HOME BASE: all the island's sites are within a few miles, and they can return any time to rest, heal, buy gear from Myla, and gather information. Rooms are keyed A1-A5. (Reach the other sites by the cloister's rowboat or on foot.)\n</location>\n<%_ } _%>"
+    },
+    "14": {
+      "uid": 14,
+      "comment": "地点 Drowned Sailors (arrival beach)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<location name=\"Drowned Sailors\" chapter=\"1-opening\">\nThe arrival beach below the cloister. As the party leaves the sand to start the climb, three drowned-sailor zombies shamble up from the water's edge (animated corpses tied to the shipwreck curse). The party can fight — the first, light combat of the game — or simply outpace the slow zombies up the path. If they skip it, the zombies return later to menace residents (Blepp and Tarak), forcing a rescue. If the party is ever overwhelmed here, Runara drives the zombies off and guides them up. Sets the tone, leads into the hub. (Creature types: drowned-sailor zombies; counts from the engine.)\n</location>\n<%_ } _%>"
+    },
+    "15": {
+      "uid": 15,
+      "comment": "地点 Seagrow Caves (overview)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<location name=\"Seagrow Caves\" chapter=\"2\">\nSea caves on the SW coast, home to the myconid colony — now sealed off by a guardian because a blight is poisoning them. The blight's root is the entombed red dragon SHARRUTH: toxic volcanic fumes that normally vent out through the back \"crystal cave\" (area B6) are now plugged by a glowing orange crystal (secretly a fire-elemental egg), so the fumes spill into the colony. GOAL: reach B6 and shatter the orange crystal — the fumes escape, the blight ends, Sinensa wakes, the myconids turn friendly. → level up.\nReaching it: by the cloister's rowboat around the west end (~5 mi), or on foot along the coast (the low tide-pool route is open only at low tide; tides turn every 6 hours). At high tide the entrance tunnel (B1) floods to B2 — wait for low tide, or row/swim in.\nFeatures: 20-ft cavern ceilings (15-ft tunnels), dim bioluminescent light, climbable basalt-column walls, a sulfur reek that strengthens toward B6 (a long rest in the caves before venting B6 risks poisoning). Stirges also nest here — harmless singly, dangerous in numbers. Rooms keyed B1-B6.\n</location>\n<%_ } _%>"
+    },
+    "16": {
+      "uid": 16,
+      "comment": "地点 Cursed Shipwreck (overview)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<location name=\"Cursed Shipwreck\" chapter=\"3\">\nThe wreck of COMPASS ROSE, lodged on a spur of sharp rocks and gold-dragon bones ~2.5 miles north (rowboat, ~1h40m). It still rides above water on the ancient bones; climb aboard via the rigging on the south side (to the main deck, C1) or swim in through the stern hole (to the hold, C9).\nTwo troubles: (1) a HARPY has laired in the crow's nest, its luring song drawing fresh ships onto the rocks; (2) drowned sailors keep rising as zombies. ROOT cause: a cursed talisman in the hold. Forty years ago Compass Rose wrecked here; the dying passenger Aleitha clutched a talisman (locks of her and her husband Brastos's hair, braided around two finger-bones) and prayed to ORCUS, prince of undeath, to be reunited with Brastos — who had pledged his service to the dragon at Dragon's Rest. Her prayer animates the drowned. The captain's journal (in the sunken iron chest) tells all.\nGOAL: drive off / defeat the harpy (stops new wrecks) AND break the curse — carry the talisman to Brastos's grave (the clifftop cemetery NW of the cloister) and bury or burn it (fog rises, the wreck and zombies vanish), or destroy the talisman aboard. → level up. Rooms keyed C1-C9.\n</location>\n<%_ } _%>"
+    },
+    "17": {
+      "uid": 17,
+      "comment": "地点 Clifftop Observatory (climax)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<location name=\"Clifftop Observatory\" chapter=\"4\" role=\"climax\">\nThe finale: a ruined magical observatory on basalt spires off the SE tip, wrecked centuries ago when Runara battled her blue-dragon rival. Crumbled towers on separate islets, once linked by shimmering energy bridges that the MOONSTONE KEY reactivates. Runara gives the key only after the caves and shipwreck are done (level 3).\nNow the lair of SPARKRENDER (blue wyrmling) and his cruel lawful-evil kobolds; the bronze wyrmling AIDRON is held captive in the sealed library below the tower. Sparkrender's ritual (timed to the King-Killer Star comet) means to bind the five dead dragons' spirits at the cost of Aidron's life.\nReaching it: rowboat around the east (~5 mi), coast walk (~6 mi), or the fastest overland path (~3.5 mi, difficult terrain). The party will glimpse Sparkrender flying home without spotting them. His kobolds start hostile but warn before they attack and can be talked or intimidated down. Rooms keyed D1-D6. KEY CHOICE for the party: wake and fight Sparkrender head-on, OR sneak past → free Aidron first → fight together (easier). Both work — make sure the players see the choice.\n</location>\n<%_ } _%>"
+    },
+    "18": {
+      "uid": 18,
+      "comment": "房间 A1 Path & Monastic Cells",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"A1\" site=\"Dragon's Rest\" name=\"Path and Monastic Cells\">\nThe long path climbs from the dock up the cliff, lined low down with well-tended garden plots (flowers, herbs, vegetables). About 30 ft up it widens into a plaza where a serene stone dragon statue gazes down the path, with six open doorways cut into the cliff.\n- The statue depicts a bronze dragon — ASTALAGAN, who \"died on these cliffs centuries ago.\" (GM-only: he was Runara's father; she won't say so.)\n- The doorways are simple monastic cells (bed, nightstand, desk, chair). The westernmost is vacant — offered to the party. Then Tarak's cell, then Varnoth's, then Myla's (cluttered with junk and tools); the last two are strung with hammocks for the kobolds.\n</room>\n<%_ } _%>"
+    },
+    "19": {
+      "uid": 19,
+      "comment": "房间 A2 Winch House",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"A2\" site=\"Dragon's Rest\" name=\"Winch House\">\nA small free-standing building halfway up the path, peaked roof, weathered door. Beneath it a rope-wrapped wooden pallet hangs on an iron chain against the cliff. Inside is a winch that lowers the pallet to the water 50 ft below to haul supplies up and down. A lever locks the winch; pull it and the pallet drops to float on the water — winching it back up is slow (10 ft per pull).\n</room>\n<%_ } _%>"
+    },
+    "20": {
+      "uid": 20,
+      "comment": "房间 A3 Kitchen",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"A3\" site=\"Dragon's Rest\" name=\"Kitchen & Dining\">\nA doorway opens into a dining room with a long table, two benches, and a single chair at its head; a short hall leads to a small, tidy kitchen. The residents share three communal meals a day and take turns cooking — everyone's quietly favorite days are when Tarak cooks.\n</room>\n<%_ } _%>"
+    },
+    "21": {
+      "uid": 21,
+      "comment": "房间 A4 Library",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"A4\" site=\"Dragon's Rest\" name=\"Library\">\nThe only doorway with an actual door — sturdy oak banded with iron, swinging open easily onto a spacious library. Bookshelves line the walls, three free-standing shelves stand in the west half, and a table with benches, writing tools, book-stands, and glass-shielded lamps fills the east. The collection runs to theology and history. Runara spends nearly half her time here studying and annotating; Tarak and Varnoth read here too. A good place for the party to learn the island's lore.\n</room>\n<%_ } _%>"
+    },
+    "22": {
+      "uid": 22,
+      "comment": "房间 A5 Temple of Bahamut",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"A5\" site=\"Dragon's Rest\" name=\"Temple of Bahamut\">\nThe cloister's highest point: an open-air temple overhanging the cliff on stone struts, open to the sea on three pillared sides. At its center stands a statue of a kind-looking old man with seven canaries perched on him — BAHAMUT the Platinum Dragon in mortal disguise, the seven birds the gold dragons who travel with him. Offerings of incense sit at the four cardinal points of the pedestal; a deep serenity fills the place.\n- That serenity is real protective magic: a non-evil creature making a saving throw here rolls a small bonus (a faint aura the detect magic spell reveals). GM-only: it lingers from the death of Runara's father Astalagan on this site.\n- This is where the party wakes if \"Saved by Runara,\" and where Runara summons them to reveal her true form and give the moonstone key.\n</room>\n<%_ } _%>"
+    },
+    "23": {
+      "uid": 23,
+      "comment": "房间 B1 Entrance Tunnel",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B1\" site=\"Seagrow Caves\" name=\"Entrance Tunnel\">\nA tunnel walled in multicolored bioluminescent fungus; the water's surface swirls with faintly glowing spores. At high tide it floods (approach by boat or swim); at low tide, walkways formed by the tops of stone columns line the sides, leading up natural steps to B2.\n- Guardian: a SPORE SERVANT OCTOPUS lurks in the water and attacks any non-myconid that enters, whatever the tide — the leader created it before falling unconscious. (Counts/stats from the engine.) It can be slipped past or reasoned around as much as fought.\n</room>\n<%_ } _%>"
+    },
+    "24": {
+      "uid": 24,
+      "comment": "房间 B2 Fungus Farm",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B2\" site=\"Seagrow Caves\" name=\"Fungus Farm\">\nA 50-ft cavern, a forest of multicolored fungi from filaments to tree-sized mushrooms; a stone-column stair climbs 10 ft to a higher cave with a waterfall and pool. A sulfur stink hangs in the air, and many mushrooms are sickly, shriveled, and black-blotched — the blight, with no obvious source.\n- Myconids here (sprouts Molen and Kraz below, adults Hipsiz and Rugoso tending the upper pool) are oblivious to the real danger: VIOLET FUNGI hidden among the harmless mushrooms. One stirs and lashes out with rotting tendrils when the party nears; the others stay still until approached. They're slow — easy to out-range — and the real challenge is spotting them (many harmless mushrooms also look sickly). Defeating them earns the myconids' trust (they turn indifferent and escort the party).\n- Treasure: heart-cap mushrooms (reddish, unsettlingly heart-like) can be harvested with a careful search — Tarak brews each into a potion of healing.\n</room>\n<%_ } _%>"
+    },
+    "25": {
+      "uid": 25,
+      "comment": "房间 B3 Larder",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B3\" site=\"Seagrow Caves\" name=\"Larder\">\nA cave reeking of rot, its floor deep in decaying vegetation, where three myconid sprouts (Bispo, Valup, Popple) gather fertilizer for the farm. A bulbous, cart-sized mass glistening like jelly clings to the SW wall and ceiling: a STIRGE NEST. Push more than a few feet in and a swarm of stirges bursts out to attack while the sprouts flee toward B4. (Stirge counts from the engine — dangerous in numbers.)\n</room>\n<%_ } _%>"
+    },
+    "26": {
+      "uid": 26,
+      "comment": "房间 B4 Circle Chamber",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B4\" site=\"Seagrow Caves\" name=\"Circle Chamber\">\nSix clusters of giant mushrooms ring this cavern; the sulfur smell is stronger here. Six myconid adults are within — two (Agric, Omphalo) tending four others (Craterel, Pleuro, Subrufus, Virosa) who stand stock-still in a shared dream-trance called a \"meld.\" All six are ill and fatigued from the blight and take turns resting here. The two conscious ones move to confront — and fight — any intruder not escorted by other myconids.\n</room>\n<%_ } _%>"
+    },
+    "27": {
+      "uid": 27,
+      "comment": "房间 B5 Sinensa's Sanctum",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B5\" site=\"Seagrow Caves\" name=\"Sinensa's Sanctum\">\nA smaller cave glowing with fungus and colorful crystals. At its center two myconid adults (Auranta, Enok) tend a larger, shriveled, purple-blotched myconid that does not move: SINENSA, the colony's unconscious leader. They keep Sinensa alive by puffing spores from a barrel-sized, brain-like glowing red fungus — a RUBY MOREL — around the leader's head, but it is a losing battle; only ending the blight will truly help. They defend Sinensa fiercely against any unescorted intruder.\n- Treasure: bring the ruby morel back to Tarak and he makes an elixir of health. (If the party ends the blight, Sinensa gives it to them freely on waking.)\n</room>\n<%_ } _%>"
+    },
+    "28": {
+      "uid": 28,
+      "comment": "房间 B6 Crystal Cave (key)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"B6\" site=\"Seagrow Caves\" name=\"Crystal Cave\">\nThe source of the blight. Air choked with brimstone smoke lit by flickering orange light; no fungus, only crystals. A cluster of purple crystals juts from one wall; a glowing ORANGE crystal wedged in a fissure on the far wall is the light source, with soot streaks tracing between them. Noxious fumes from Sharruth's tomb seep up around the purple vein — the fissure that should vent them is plugged by the orange crystal (secretly a fire-elemental egg case from the Plane of Fire).\n- Guardians: FUME DRAKES (little dragons of greenish smoke, elemental) lurk in the fumes and rush anyone who enters; they never leave the cave. (Counts/stats from the engine.)\n- THE FIX: one strong blow shatters the orange crystal → the fumes vent out and the blight ends. But a smoldering obsidian sphere falls from it and cracks open, hatching a FIRE SNAKE that attacks at once; and refracted sunlight floods the cave (why the myconids avoid it).\n- Treasure: the broken egg leaves ~25 small obsidian chunks worth a little each.\n</room>\n<%_ } _%>"
+    },
+    "29": {
+      "uid": 29,
+      "comment": "房间 C1 Main Deck & Crow's Nest",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C1\" site=\"Cursed Shipwreck\" name=\"Main Deck & Crow's Nest\">\nThe moldering main deck, slick with algae and seaweed; amid the wreckage lie boots, bones, and gore far fresher than the old wreck. Stairs lead to fore and aft upper decks and down into cabins; a staircase by the mast and a port-side hatch both drop to the hold. The intact mainmast is topped by a crow's nest — a 50-ft climb up a sway-but-secure rope ladder.\n- The crow's nest is the HARPY's lair (wood shavings, dry grass, shredded sail-canvas, bones, hair, baubles). The harpy is out hunting at first; it returns once the party has spent time aboard or finished a rest — see \"Harpy's Return.\"\n- Treasure in the nest: a small gold bracelet, a gold hoop earring, two tiger-eye gems, and a bloodstone.\n</room>\n<%_ } _%>"
+    },
+    "30": {
+      "uid": 30,
+      "comment": "房间 C2 Forecastle",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C2\" site=\"Cursed Shipwreck\" name=\"Forecastle\">\nThe broken foremast leans across a smashed railing, rigging and tattered canvas trailing down to the rocks and dragon bones below. A rusted, rotting ballista stands by the mast — it no longer works. Nothing else of interest here. (If a second harpy is present, it perches on this ballista.)\n</room>\n<%_ } _%>"
+    },
+    "31": {
+      "uid": 31,
+      "comment": "房间 C3 Quarterdeck",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C3\" site=\"Cursed Shipwreck\" name=\"Quarterdeck\">\nA splintered mast juts from this rear deck like a broken spear; the ship's wheel hangs askew, dislodged from its mechanism. The wheel bears the ship's name — COMPASS ROSE — engraved and inlaid with mother-of-pearl. Turn it and it snaps free and falls; a quick hand can catch it, but if it hits the deck the loud thud rouses the zombies in the captain's quarters (C4), who start crashing against their door.\n</room>\n<%_ } _%>"
+    },
+    "32": {
+      "uid": 32,
+      "comment": "房间 C4 Captain's Quarters",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C4\" site=\"Cursed Shipwreck\" name=\"Captain's Quarters\">\nThe door is barricaded from inside by a half-rotten wooden bar (force it open). Within, a once-luxurious cabin: a half-collapsed bookcase of waterlogged books, a polished desk leaning on three legs with an ornate compass set in its center, a sagging rotted bed, and a jagged hole in the floor beside it. Two drowned-sailor ZOMBIES are inside (by the door if alerted, else shuffling aimlessly) and attack at once.\n- The floor-hole was punched by the captain's sea chest falling through — it drops through the lower deck (C8) all the way to the hold (C9).\n- Treasure: in the desk drawers, a pouch of coins, a set of cartographer's tools, and a dagger; the inset compass pries free as a valuable.\n</room>\n<%_ } _%>"
+    },
+    "33": {
+      "uid": 33,
+      "comment": "房间 C5 Galley",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C5\" site=\"Cursed Shipwreck\" name=\"Galley\">\nA long-dead, headless skeleton sits propped against a counter — but it seems to twitch. It's only small, harmless crabs crawling over the bones, creating the illusion of movement. The galley is otherwise empty.\n</room>\n<%_ } _%>"
+    },
+    "34": {
+      "uid": 34,
+      "comment": "房间 C6 Crew Quarters",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C6\" site=\"Cursed Shipwreck\" name=\"Crew Quarters\">\nSix double bunks line this cabin, personal effects strewn about, a faded portrait on one wall: a young couple embracing, captioned \"Aleitha and Brastos — together forever\" (a black-haired woman in a sailor's uniform like the zombies wear, a blond man in a merchant's fine clothes). This names the couple behind the curse.\n- Hidden: one floorboard sits slightly raised. Lifting it springs a poison-dart trap (safer to pry from a distance) — but beneath lies a sack heavy with gold.\n</room>\n<%_ } _%>"
+    },
+    "35": {
+      "uid": 35,
+      "comment": "房间 C7 Mess Hall",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C7\" site=\"Cursed Shipwreck\" name=\"Mess Hall\">\nA long table fills most of this cabin, ringed by decaying chairs, the floor littered with broken glass and crockery. Once the crew's mess. Nothing of interest to find here.\n</room>\n<%_ } _%>"
+    },
+    "36": {
+      "uid": 36,
+      "comment": "房间 C8 Lower Deck",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C8\" site=\"Cursed Shipwreck\" name=\"Lower Deck\">\nA chilly, wet descent; seawater sloshes shin-deep (deeper to the north — difficult terrain), decaying crates and barrels float or stack in corners. A ZOMBIE wades toward the party — but the real danger is a cunning GHOUL lurking aft, waiting until the party is busy to lunge, paralyze someone with its claws, and drag them off. (Counts/stats from the engine.)\n- The captain's chest punched holes here: one in the NW ceiling up to C4, a matching one in the floor down to the hold (C9).\n- Treasure: some crates still hold value (pry them open) — wine, spices, silver bars, carved dragon candlesticks, a fine lute, or a sealed spell scroll of command.\n</room>\n<%_ } _%>"
+    },
+    "37": {
+      "uid": 37,
+      "comment": "房间 C9 Hold (the curse)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"C9\" site=\"Cursed Shipwreck\" name=\"Hold\">\nThe submerged hold — cold water, colorful seaweed over the shattered hull, fish darting through debris, a gaping hole in the stern. No real time pressure: the party can surface to breathe at the floor-hole or the stair to C8.\n- The captain's heavy iron CHEST lies where it fell. Opening it releases an air bubble and a wax-sealed packet that floats up. Inside the chest: coins, turquoise stones, and a pair of BOOTS OF ELVENKIND. The packet holds the captain's JOURNAL, a braid of hair marking its last entry — it tells how the dying Aleitha prayed to Orcus to be reunited with her husband Brastos, and how the talisman (their braided hair knotted around two finger-bones) rose the drowned as zombies. The TALISMAN itself radiates necromancy. This is the key to breaking the curse (carry it to Brastos's grave, or destroy it).\n- When the party comes up from the hold, the harpy lands above — \"Harpy's Return.\"\n</room>\n<%_ } _%>"
+    },
+    "38": {
+      "uid": 38,
+      "comment": "房间 D1 Overlook",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D1\" site=\"Clifftop Observatory\" name=\"Overlook\">\nA broken, overgrown path ends at the cliff edge, marked by two gold-veined marble dragon statues with mouths open in a silent roar. A small hexagonal indentation at each base is sized exactly for Runara's MOONSTONE KEY. Insert the key and light sparks in the statues' mouths and a shimmering iridescent energy bridge extends across to the rotunda ruins (D2) — sturdy until the key is removed.\n</room>\n<%_ } _%>"
+    },
+    "39": {
+      "uid": 39,
+      "comment": "房间 D2 Rotunda Ruins",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D2\" site=\"Clifftop Observatory\" name=\"Rotunda Ruins\">\nA broken marble plaza of shattered statues and fallen pillars. At its center a tall sculpture of rusted planets and gilded stars turns in jerky mimicry of the heavens — an old astronomical model of Toril, its moon Selûne, the sun, seven planets, and one comet on an eccentric orbit. Studying it reveals the comet (the King-Killer Star) will soon pass close — the moment Sparkrender awaits for his ritual.\n- Encounter: a swarm of STIRGES is mobbing two winged kobolds with blue-painted snouts — MEK and MINN, Myla's brothers, Sparkrender's servants. Help them and they turn friendly (they'll fetch the moonstone key, introduce the party to their leader — but won't fight Sparkrender). Mention Myla is alive and they warm too. (Stirge counts from the engine.)\n- The five DRAGON EFFIGIES (crude painted rubble, names etched) stand to be arranged around the sculpture for the ritual: Astalagan (bronze), Clyssavar (gold), Eldenemir (blue), Sharruth (red), Turadaer (brass).\n- Bridge anchors: a pair of dragon statues on the west side bridges back to the overlook (D1); a pair on the SW bridges to the isolated study (D4) when the moonstone key is used.\n</room>\n<%_ } _%>"
+    },
+    "40": {
+      "uid": 40,
+      "comment": "房间 D3 Kobold Camp",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D3\" site=\"Clifftop Observatory\" name=\"Kobold Camp\">\nA rickety driftwood-and-rope bridge spans the gap from the rotunda to this ruined tower, its gaps patched with planks and threadbare cloth. Skittering and whispers come from within: kobolds (Ekrash, Erp, Hev) and winged kobolds (Nuhro, Snirke) polishing sling bullets, killing time until the ritual. They start hostile and try to scare the party off, but they fold to a firm threat (intimidation). From here the caved-in wall at the base of the observatory tower (the back way into D6) is visible — Sparkrender forbade them to clear it.\n</room>\n<%_ } _%>"
+    },
+    "41": {
+      "uid": 41,
+      "comment": "房间 D4 Isolated Study",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D4\" site=\"Clifftop Observatory\" name=\"Isolated Study\">\nA cramped tower across a wide gap from the rotunda — no bridge unless the moonstone key activates the D2 energy bridge (or the party finds a clever crossing: a winged kobold fetching the key, a swim-and-climb, a misty step). Part of the floor has collapsed into a chamber below; collapsed bookcases and moldering books lie everywhere.\n- The prize is a small black SCHOLAR'S JOURNAL with an ornate, arcane-trapped lock (a rune above the keyhole; disarm by scratching it out before picking or breaking the lock, or it spews poison gas). Inside, an underlined passage in archaic Common: \"To ye four scholars: point your eyes toward the Dragon's light, for it guides your descent into knowledge.\" — the clue to the hidden entrance in the tower (D5).\n- Treasure: a loose brick in the NW wall hides a potion of resistance (lightning) and some coin.\n</room>\n<%_ } _%>"
+    },
+    "42": {
+      "uid": 42,
+      "comment": "房间 D5 Observatory Tower (Sparkrender)",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D5\" site=\"Clifftop Observatory\" name=\"Observatory Tower\">\nThe tallest spire, its floor 15 ft above the rotunda (kobolds rigged a rough pulley lift). A shattered stained-glass dome scatters iridescent light over a gilded star-map floor; four 10-ft alabaster SCHOLAR STATUES stand around the room, each pointing a different way. Curled in the NE corner amid his coin-and-jewel hoard sleeps SPARKRENDER, the blue wyrmling, lightning arcing around his horns.\n- THE CHOICE: wake and fight him now, OR sneak past (move quietly — keep the noise down, especially turning the statues nearest him) → reach the secret library (D6) and free Aidron → fight together. Make the players see both work.\n- If woken he's hostile and threatens in Draconic; a Draconic-speaker may briefly stall him into boasting, but naming Aidron or Runara makes him strike. He opens with lightning breath and uses it whenever ready (the statues give cover). Badly wounded, he swears vengeance and flees the island (unless the ritual is underway → fights to the death). (His stats/breath come from the engine.)\n- HIDDEN ENTRANCE: rotate each of the four statues to point at the \"Dragon of Dawn\" constellation in the SE of the floor map (the D4 clue). When all four align, a section of floor glows and sinks into a spiral stair down to the library (D6); turning any statue back reseals it.\n- Treasure: Sparkrender's hoard — heaps of coin, pale-blue quartz and blue-jasper gems, a painted blue silk fan, and oddments he liked (a crude flute, an hourglass of sparkling sand, a set of candlesticks).\n</room>\n<%_ } _%>"
+    },
+    "43": {
+      "uid": 43,
+      "comment": "房间 D6 Secret Library & Ritual",
+      "original_value": "<%_ if ((getvar('stat_data.世界信息.$世界观')||'').includes('Stormwreck')) { _%>\n<room id=\"D6\" site=\"Clifftop Observatory\" name=\"Secret Library\">\nThe hidden archive below the tower — shelves of old tomes and yellowing scrolls, toppled shattered glass cases. Reach it by the D5 hidden stair, or by clearing the caved-in wall (slow alone, faster together; clearing it quietly risks waking Sparkrender). Within, an agitated bronze wyrmling the size of a bear picks himself out of a smashed desk: AIDRON, walled in by Sparkrender. Freed, he's grateful and eager to fight Sparkrender at the party's side (he can't win alone).\n- Treasure: a careful search (Aidron can point the way) turns up a +1 battleaxe or a spell scroll of hold person.\n[THE RITUAL — if the party leaves and returns, or flees and Sparkrender heals] Colored light streams from the five effigies (red/gold/brass/blue/bronze) around the golden sculpture; Sparkrender perches atop it loosing lightning skyward while Aidron lies bound by three heavy chains at its base, in agony. To stop it, beat Sparkrender (he fights to the death now) — ideally after freeing Aidron (undo the three chain-clasps, one action each). Each round a random \"Dragon Spirits\" effect flares from the swirling lights (heals, fire bursts, a breath recharge, or a boon — the engine resolves it). The party can also disrupt the ritual by manipulating or destroying the effigies, or distracting Sparkrender by meddling with the sculpture.\n[ENDING] Return with Aidron to Dragon's Rest; Runara rewards each of them a potion of healing and a fine pearl, and welcomes them to stay. If Sparkrender died, she grieves another dragon's death but doesn't condemn them.\n</room>\n<%_ } _%>"
+    }
+  }
+}

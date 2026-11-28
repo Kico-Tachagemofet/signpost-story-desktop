@@ -1,0 +1,114 @@
+{
+  "contract": "selected-capability-adoption/1",
+  "decision_id": "root.20261027.hold_person.priority",
+  "runtime": "2.1.0",
+  "rules": {
+    "symbolic_hit": "Always one actual cup. YIN miss/no damage die. HOLY full; LAUGH half after legal critical weapon/Sneak dice and flat modifiers. Never alter cup probability.",
+    "hold_person_bg3": "Actual observed/effect-line/source weapon range first; ordinary d20 attacks auto-success through this active source. Actual hit within10000u may critical; no fabricated nat20.",
+    "other_paralysis": "Ghoul and other adopted non-Hold paralysis retain their own5000u critical reach; effect sources end independently."
+  },
+  "source_refs": [
+    {
+      "path": "dnd5e.py",
+      "sha256": "sha256:ca128a5bc2c737247d49b160ea147f6cb0cbee2f91a3fd5cda867dc7e4e0d8b5",
+      "lines": [
+        {
+          "line": 210,
+          "text": "    net_adv = bool(adv_src) and not bool(dis_src)"
+        },
+        {
+          "line": 211,
+          "text": "    net_dis = bool(dis_src) and not bool(adv_src)"
+        },
+        {
+          "line": 212,
+          "text": "    res[\"adv_src\"], res[\"dis_src\"], res[\"autocrit_src\"] = adv_src, dis_src, _cond_reasons(T, \"melee_autocrit\")"
+        },
+        {
+          "line": 213,
+          "text": "    res[\"_consume_once\"] = [c for c, v in (A.get(\"conditions\") or {}).items()"
+        },
+        {
+          "line": 214,
+          "text": "                            if isinstance(v, dict) and v.get(\"once\")]"
+        },
+        {
+          "line": 215,
+          "text": ""
+        },
+        {
+          "line": 216,
+          "text": "    if want_tone is True or (want_tone == \"auto\" and mode == \"jiaobei\"):"
+        },
+        {
+          "line": 217,
+          "text": "        res[\"tone\"] = tone()"
+        },
+        {
+          "line": 218,
+          "text": ""
+        },
+        {
+          "line": 219,
+          "text": "    if mode == \"jiaobei\":"
+        },
+        {
+          "line": 220,
+          "text": "        code = _jiaobei()"
+        },
+        {
+          "line": 221,
+          "text": "        res[\"jiaobei\"] = CUPS.get(code, code)"
+        },
+        {
+          "line": 222,
+          "text": "        if code == \"YIN_CUP\":"
+        },
+        {
+          "line": 223,
+          "text": "            res.update(hit=False, damage=0, crit=False)"
+        },
+        {
+          "line": 224,
+          "text": "        else:"
+        },
+        {
+          "line": 225,
+          "text": "            crit = autocrit                      # 茭杯命中 + 目标麻痹/昏迷 → 视为必暴(翻骰)"
+        },
+        {
+          "line": 226,
+          "text": "            wr = dice.roll(_double_dice(weapon) if crit else weapon)"
+        },
+        {
+          "line": 227,
+          "text": "            dmg = wr[\"total\"]; res[\"weapon_roll\"] = wr[\"rolls\"]"
+        },
+        {
+          "line": 228,
+          "text": "            if sneak and atk.get(\"sneak\"):"
+        },
+        {
+          "line": 229,
+          "text": "                sr = dice.roll(_double_dice(atk[\"sneak\"]) if crit else atk[\"sneak\"])"
+        },
+        {
+          "line": 230,
+          "text": "                dmg += sr[\"total\"]; res[\"sneak_roll\"] = sr[\"rolls\"]"
+        },
+        {
+          "line": 231,
+          "text": "            if code == \"LAUGHING_CUP\":"
+        },
+        {
+          "line": 232,
+          "text": "                dmg //= 2; res[\"scale\"] = \"笑杯·半\""
+        },
+        {
+          "line": 233,
+          "text": "            res.update(hit=True, damage=dmg, crit=crit)"
+        }
+      ]
+    }
+  ]
+}
